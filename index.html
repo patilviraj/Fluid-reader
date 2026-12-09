@@ -88,6 +88,10 @@ main.nodoc .docs,main.nows .ws{display:none}
 .aer{display:flex;gap:6px;align-items:center}
 .aer small{margin-left:auto;color:var(--mut);font-size:12px}
 .aeb{display:flex;justify-content:flex-end;gap:6px}
+#hdg{position:fixed;z-index:60;max-width:280px;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:8px;box-shadow:0 12px 30px -10px rgba(0,0,0,.45);font:13px/1.35 var(--serif);color:var(--ink);pointer-events:none;opacity:.85;transform:rotate(-1deg)}
+#hdg.ok{opacity:1}body.hdrag,body.hdrag *{cursor:grabbing!important;user-select:none}
+#ws.dropok{box-shadow:inset 0 0 0 2px var(--acc)}
+svg.an g.lq rect[fill-opacity=".5"]{stroke:var(--acc);stroke-width:.6;stroke-dasharray:2 1.5}
 .aeq{margin:0;font:14px/1.4 var(--serif);color:var(--mut);max-height:5.6em;overflow:hidden}
 .cml{list-style:none;margin:0;padding:8px 12px}
 .cml button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px}
@@ -715,8 +719,9 @@ docs.addEventListener('click',e=>{if(e.target.closest('[data-pick]'))return $('#
   const t=e.target.closest('[data-term]');if(t)termPop(t.dataset.term,t.getBoundingClientRect())});
 docs.addEventListener('contextmenu',e=>{const s=readSel();if(s){e.preventDefault();tb.style.display='none';popMenu(selItems(s.r),{x:e.clientX,y:e.clientY});return}
   const ps=selRects();if(ps){e.preventDefault();$('#ptb').style.display='none';popMenu(pageItems(ps,true),{x:e.clientX,y:e.clientY})}});
-docs.addEventListener('dragstart',e=>{let s=readSel();if(!s){const ps=selRects();const r=ps&&mapText(DOC[ps.doc],ps.first,ps.text);if(r)s={r}}if(!s)return;dragSel=s.r;e.dataTransfer.setData('text/plain',rtext(s.r));$('#ptb').style.display='none';e.dataTransfer.effectAllowed='copy';tb.style.display='none'});
-docs.addEventListener('dragend',()=>setTimeout(()=>dragSel=null,50));
+let dragPs=null;
+docs.addEventListener('dragstart',e=>{dragPs=null;let s=readSel();if(!s){const ps=selRects();const r=ps&&mapText(DOC[ps.doc],ps.first,ps.text);if(r){s={r};dragPs=ps}else if(ps){e.preventDefault();toast('This text could not be matched to the document text. Try a shorter selection, or use Text view.',5000);return}}if(!s)return;dragSel=s.r;e.dataTransfer.setData('text/plain',rtext(s.r));$('#ptb').style.display='none';e.dataTransfer.effectAllowed='copy';tb.style.display='none'});
+docs.addEventListener('dragend',()=>{dropLine(null);setTimeout(()=>{dragSel=null;dragPs=null},50)});
 docs.addEventListener('dragover',e=>{if(!dragSel&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();docs.classList.add('over')}});
 docs.addEventListener('dragleave',e=>{if(!docs.contains(e.relatedTarget))docs.classList.remove('over')});
 docs.addEventListener('drop',e=>{docs.classList.remove('over');if(e.dataTransfer.files.length){e.preventDefault();importFiles(e.dataTransfer.files)}});
@@ -736,8 +741,10 @@ function termPop(t,rect){const tm=TERMS.find(x=>x.t===t);if(!tm)return;const use
   $('#tNext').onclick=()=>{const u=uses[termIdx++%uses.length];goSource(u);$('#tNext').textContent=`Next use (${(termIdx-1)%uses.length+1} of ${uses.length})`}}
 
 /* ---------- workspace events ---------- */
-wsEl.addEventListener('dragover',e=>{if(dragSel){e.preventDefault();e.dataTransfer.dropEffect='copy'}else if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
-wsEl.addEventListener('drop',e=>{e.preventDefault();if(!dragSel){if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files);return}const r=wsEl.getBoundingClientRect();if(nbOn())makeEx(dragSel,null,nbTarget(e.clientY));else makeEx(dragSel,{x:(e.clientX-r.left-S.v.x)/S.v.k-130,y:(e.clientY-r.top-S.v.y)/S.v.k-20});dragSel=null;getSelection().removeAllRanges()});
+wsEl.addEventListener('dragover',e=>{if(dragSel){e.preventDefault();e.dataTransfer.dropEffect='copy';dropLine(e.clientY)}else if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+wsEl.addEventListener('dragleave',e=>{if(!wsEl.contains(e.relatedTarget))dropLine(null)});
+wsEl.addEventListener('drop',e=>{e.preventDefault();dropLine(null);if(!dragSel){if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files);return}const {pt,where}=dropAt(e.clientX,e.clientY);
+  if(dragPs){const ps=dragPs;dragPs=null;quotePdf(ps.doc,ps.first,ps.text,()=>newHl(ps),pt,where)}else makeEx(dragSel,pt,where);dragSel=null;getSelection().removeAllRanges()});
 const ptr=new Map();let act=null;
 wsEl.addEventListener('pointerdown',e=>{if(nbOn())return nbDown(e);if(e.button===2||e.target.closest('button,input,[contenteditable]'))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptr.size===2){const [a,b]=[...ptr.values()];act={t:'pinch',d:Math.hypot(a.x-b.x,a.y-b.y)};return}
@@ -986,6 +993,7 @@ const help=()=>modal('How to use Fluid Reader',`<ul>
 <li><b>Focus mode:</b> <kbd class="k">Ctrl+.</kbd> hides the top bar so only the document and your notes are left. <kbd class="k">Esc</kbd> brings it back.</li>
 <li><b>Notebook:</b> your notes and quotes read top to bottom like a page. + Heading adds a heading; press Enter in a heading to start a note under it. Drag the ⠿ handle to move an item, or press <kbd class="k">Alt+Shift+↑</kbd> / <kbd class="k">↓</kbd>. New items go just below the one you selected. The numbers in the document's margin show where notes and quotes come from; click one to see them.</li>
 <li><b>Quote:</b> select text and choose Quote, or drag it onto the notes. The quote keeps its citation; click the citation to go back to the source.</li>
+<li><b>PDF highlights to notes:</b> drag a highlight from the page into the notebook or onto the board, or click it and choose Quote into notes. Quoting from a PDF also highlights the passage. A highlight that is in your notes has a dotted outline; click it and choose Show in notes to find the quote.</li>
 <li><b>Comment:</b> select text and choose Comment to write a note tied to it. To tie a note to more passages, choose Link to… in the note's ⋯ menu, then select text and choose Attach to note.</li>
 <li><b>Highlight:</b> select text and choose Highlight. The ⋯ next to it has the colours, Remove highlight and Fold the text in between. Right-click a selection for every option.</li>
 <li><b>PDF pages:</b> the toolbar has Select, Highlight, Note, a ▾ for more tools (underline, strike, text, box, arrow, pen) and the colour. Page number and zoom are at the bottom of the page; <kbd class="k">Ctrl</kbd> + scroll zooms. With Select, click a mark to recolour, edit or delete it.</li>
@@ -1160,8 +1168,8 @@ async function assignPages(d,pdf){const ok=c=>/[\p{L}\p{N}]/u.test(c),norm=t=>[.
   if(hit){rebuild();save();renderWS()}}
 function annSVG(a,sel){const c=COLORS[a.c]||COLORS[0],cls=`a${sel?' sel':''}`,hit=w=>`stroke="transparent" stroke-width="${w}" fill="none"`;
   switch(a.t){
-    case 'hl':return `<g class="${cls}" data-a="${a.id}">${a.rects.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${c}" fill-opacity=".5"/>`).join('')}</g>`;
-    case 'ul':case 'st':return `<g class="${cls}" data-a="${a.id}">${a.rects.map(r=>{const y=a.t==='ul'?r[1]+r[3]-.6:r[1]+r[3]*.56;return `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="#fff" fill-opacity=".01"/><line x1="${r[0]}" x2="${r[0]+r[2]}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="1.4"/>`}).join('')}</g>`;
+    case 'hl':return `<g class="${cls}${liveQ(a)?' lq':''}" data-a="${a.id}"><title>${liveQ(a)?'In your notes. Click to show it, or drag into the notes to quote it again.':'Click for options, or drag into the notes to quote it.'}</title>${a.rects.map(r=>`<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="${c}" fill-opacity=".5"/>`).join('')}</g>`;
+    case 'ul':case 'st':return `<g class="${cls}${liveQ(a)?' lq':''}" data-a="${a.id}"><title>Click for options, or drag into the notes to quote it.</title>${a.rects.map(r=>{const y=a.t==='ul'?r[1]+r[3]-.6:r[1]+r[3]*.56;return `<rect x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" fill="#fff" fill-opacity=".01"/><line x1="${r[0]}" x2="${r[0]+r[2]}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="1.4"/>`}).join('')}</g>`;
     case 'box':return `<g class="${cls}" data-a="${a.id}"><rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" ${hit(10)}/><rect x="${a.x}" y="${a.y}" width="${a.w}" height="${a.h}" fill="none" stroke="${c}" stroke-width="2"/></g>`;
     case 'arrow':{const ang=Math.atan2(a.y2-a.y1,a.x2-a.x1),h=11,p1=[a.x2-h*Math.cos(ang-.45),a.y2-h*Math.sin(ang-.45)],p2=[a.x2-h*Math.cos(ang+.45),a.y2-h*Math.sin(ang+.45)];
       return `<g class="${cls}" data-a="${a.id}"><line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" ${hit(10)}/><line x1="${a.x1}" y1="${a.y1}" x2="${a.x2}" y2="${a.y2}" stroke="${c}" stroke-width="2" stroke-linecap="round"/><polygon points="${a.x2},${a.y2} ${p1} ${p2}" fill="${c}"/></g>`}
@@ -1173,6 +1181,30 @@ function annSVG(a,sel){const c=COLORS[a.c]||COLORS[0],cls=`a${sel?' sel':''}`,hi
 function refreshAnn(pane){pageMarkers(pane);const list=S.ann[pane.dataset.doc]||[];pane.querySelectorAll('.pg').forEach(pg=>{const n=+pg.dataset.pg;pg.querySelector('svg.an').innerHTML=list.filter(a=>a.pg===n).map(a=>annSVG(a,S.asel&&S.asel.id===a.id)).join('')})}
 function annChanged(){renderDocs();save()}
 function addAnn(doc,a){(S.ann[doc]=S.ann[doc]||[]).push(a);annChanged()}
+/* Linking PDF marks to the notes: a quote made from a mark (or from selected PDF text) keeps a link both ways */
+const QTXT=a=>['hl','ul','st'].includes(a.t)&&a.text;
+function liveQ(a){return a&&a.q&&S.items.some(i=>i.id===a.q)?a.q:null}
+function newHl(ps){return Object.entries(ps.pages).map(([k,rects])=>{const a={id:uid(),t:'hl',pg:+k,rects,c:S.color,text:ps.text.replace(/\s+/g,' ').trim().slice(0,4000)};(S.ann[ps.doc]=S.ann[ps.doc]||[]).push(a);return a})}
+function quotePdf(doc,pg,text,getAnns,pt,where){const r=mapText(DOC[doc],pg,text);if(!r){toast('This text could not be matched to the document text. Try a shorter selection, or use Text view.',5000);return null}
+  if(S.spf>=1)setLay(.5,true);const it=makeEx(r,pt,where);getAnns().forEach(a=>a.q=it.id);annChanged();return it}
+function showQ(q){if(S.spf>=1)setLay(.5,true);requestAnimationFrame(()=>panTo(q))}
+function dropAt(x,y){const r=wsEl.getBoundingClientRect();return nbOn()?{where:nbTarget(y)}:{pt:{x:(x-r.left-S.v.x)/S.v.k-130,y:(y-r.top-S.v.y)/S.v.k-20}}}
+function overWs(x,y){const r=wsEl.getBoundingClientRect();return S.spf<1&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom}
+function dropLine(y){wsEl.classList.toggle('dropok',y!=null);const dl=nbEl.querySelector('.nbdrop');if(!dl)return;if(y==null||!nbOn()){dl.style.display='none';return}
+  const t=nbTarget(y),inn=nbEl.querySelector('.nbin'),ib=inn.getBoundingClientRect(),yy=t.el?t.el.getBoundingClientRect().top:Math.max(...[...inn.children].filter(c=>c.matches('.card,.nbh')).map(c=>c.getBoundingClientRect().bottom),ib.top);
+  dl.style.display='block';dl.style.top=(yy-ib.top)+'px'}
+/* Drag a highlight from the page into the notes */
+let hd=null,hdClick=false;
+docs.addEventListener('pointerdown',e=>{const g=e.target.closest('svg.an .a');if(!g||e.button!==0||S.tool!=='select')return;const pane=g.closest('.pane'),doc=pane.dataset.doc,a=(S.ann[doc]||[]).find(x=>x.id===g.dataset.a);if(!a||!QTXT(a))return;
+  e.preventDefault();hd={doc,a,pid:e.pointerId,x0:e.clientX,y0:e.clientY,moved:false}});
+addEventListener('pointermove',e=>{if(!hd||e.pointerId!==hd.pid)return;if(!hd.moved){if(Math.hypot(e.clientX-hd.x0,e.clientY-hd.y0)<6)return;hd.moved=true;closeAE(true);
+    const gh=document.createElement('div');gh.id='hdg';gh.textContent=hd.a.text.length>140?hd.a.text.slice(0,140)+'…':hd.a.text;document.body.appendChild(gh);document.body.classList.add('hdrag')}
+  const gh=$('#hdg');gh.style.left=(e.clientX+14)+'px';gh.style.top=(e.clientY+12)+'px';const on=overWs(e.clientX,e.clientY);gh.classList.toggle('ok',on);dropLine(on?e.clientY:null);
+  if(on&&nbOn()){const r=nbEl.getBoundingClientRect();if(e.clientY<r.top+50)nbEl.scrollTop-=14;else if(e.clientY>r.bottom-50)nbEl.scrollTop+=14}});
+function hdEnd(e){if(!hd||e.pointerId!==hd.pid)return;const d=hd;hd=null;if(!d.moved)return;hdClick=true;setTimeout(()=>hdClick=false,300);$('#hdg')?.remove();document.body.classList.remove('hdrag');dropLine(null);
+  if(e.type==='pointerup'&&overWs(e.clientX,e.clientY)){const {pt,where}=dropAt(e.clientX,e.clientY);if(quotePdf(d.doc,d.a.pg,d.a.text,()=>[d.a],pt,where))toast('Quoted into the notes')}}
+addEventListener('pointerup',hdEnd);addEventListener('pointercancel',hdEnd);
+docs.addEventListener('click',e=>{if(hdClick&&e.target.closest('svg.an')){e.stopPropagation();e.preventDefault();hdClick=false}},true);
 function delAnn(doc,id){snap();S.ann[doc]=(S.ann[doc]||[]).filter(a=>a.id!==id);if(S.asel&&S.asel.id===id)S.asel=null;closeAE(true);annChanged();toast('Mark deleted',6000,['Undo',doUndo])}
 function toPt(svg,e){const b=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return {x:(e.clientX-b.left)/b.width*vb.width,y:(e.clientY-b.top)/b.height*vb.height}}
 function selRects(){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;const rg=s.getRangeAt(0),st=rg.startContainer,el=st.nodeType===1?st:st.parentElement,pg0=el&&el.closest('.pg');
@@ -1186,7 +1218,8 @@ function mapText(d,pg,text){if(!d)return null;const ok=c=>/[\p{L}\p{N}]/u.test(c
   for(const i of idx){const t=d.p[i].t;for(let k=0;k<t.length;k++)if(ok(t[k])){big+=t[k].toLowerCase();map.push([i,k])}}
   let s=big.indexOf(target),e;if(s>-1)e=s+target.length-1;else{const L=Math.min(24,target.length),a=big.indexOf(target.slice(0,L));if(a<0)return null;const b=big.indexOf(target.slice(-L),a);if(b<0||b-a>target.length*1.5+40)return null;s=a;e=b+L-1}
   return {doc:d.id,p0:map[s][0],o0:map[s][1],p1:map[e][0],o1:map[e][1]+1}}
-function markup(t,ps){snap();for(const [k,rects] of Object.entries(ps.pages))(S.ann[ps.doc]=S.ann[ps.doc]||[]).push({id:uid(),t,pg:+k,rects,c:S.color,text:ps.text.replace(/\s+/g,' ').trim().slice(0,600)});getSelection().removeAllRanges();$('#ptb').style.display='none';annChanged()}
+function markup(t,ps){snap();const made=[];for(const [k,rects] of Object.entries(ps.pages)){const a={id:uid(),t,pg:+k,rects,c:S.color,text:ps.text.replace(/\s+/g,' ').trim().slice(0,4000)};made.push(a);(S.ann[ps.doc]=S.ann[ps.doc]||[]).push(a)}getSelection().removeAllRanges();$('#ptb').style.display='none';annChanged();
+  toast(t==='hl'?'Highlighted':t==='ul'?'Underlined':'Struck through',4000,['Quote into notes',()=>{if(quotePdf(ps.doc,ps.first,ps.text,()=>made.filter(a=>(S.ann[ps.doc]||[]).includes(a))))toast('Quoted into the notes')}])}
 let psel=null;
 function pageSel(){const ps=selRects();if(!ps)return;if(['hl','ul','st'].includes(S.tool))return markup(S.tool,ps);
   if(S.tool!=='select')return;psel=ps;const t=$('#ptb');t.style.display='flex';const w=t.offsetWidth,h=t.offsetHeight;let x=ps.rect.left+ps.rect.width/2-w/2,y=ps.rect.top-h-10;if(y<8)y=ps.rect.bottom+10;
@@ -1195,7 +1228,8 @@ $('#ptb').addEventListener('pointerdown',e=>e.preventDefault());
 function pageItems(ps,all){const go=a=>()=>pageAct(a,ps);return [...(all?[{label:'Quote into notes',fn:go('ex')},{label:'Comment',fn:go('cm')},0,{label:'Highlight',fn:go('hl')}]:[]),{label:'Underline',fn:go('ul')},{label:'Strike through',fn:go('st')}]}
 $('#ptb').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||!psel)return;const a=b.dataset.pa,ps=psel;if(a==='more')return popMenu(pageItems(ps),b);psel=null;pageAct(a,ps)});
 function pageAct(a,ps){
-  if(a==='ex'||a==='cm'){const r=mapText(DOC[ps.doc],ps.first,ps.text);$('#ptb').style.display='none';if(!r)return toast('This text could not be matched to the document text. Try a shorter selection, or use Text view.',5000);getSelection().removeAllRanges();selAct(a,r)}
+  if(a==='ex'){$('#ptb').style.display='none';if(quotePdf(ps.doc,ps.first,ps.text,()=>newHl(ps))){getSelection().removeAllRanges();toast('Quoted into the notes and highlighted')}}
+  else if(a==='cm'){const r=mapText(DOC[ps.doc],ps.first,ps.text);$('#ptb').style.display='none';if(!r)return toast('This text could not be matched to the document text. Try a shorter selection, or use Text view.',5000);getSelection().removeAllRanges();selAct(a,r)}
   else markup(a,ps)}
 function pageClick(e,pane){const t=e.target;
   const v=t.closest('[data-view]');if(v){S.view[pane.dataset.doc]=v.dataset.view;S.asel=null;closeAE(true);renderDocs();save();return true}
@@ -1229,7 +1263,7 @@ docs.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;const pane=e
 function openAE(doc,id,anchorEl,fresh){const a=(S.ann[doc]||[]).find(x=>x.id===id);if(!a)return;aeCur={doc,id,fresh};S.asel={doc,id};document.querySelectorAll('.pane').forEach(p=>{if(p.dataset.doc===doc&&p._n)refreshAnn(p)});
   anchorEl=document.querySelector(`.pane svg.an [data-a="${id}"]`)||anchorEl;
   const ae=$('#ae'),txt=a.t==='note'||a.t==='text';
-  ae.innerHTML=`<div class="aer">${COLORS.map((c,i)=>`<button class="swc" data-ac="${i}" aria-pressed="${a.c===i}" style="background:${c}" aria-label="${CNAME[i]}" title="${CNAME[i]}"></button>`).join('')}<small>${TNAME[a.t]}, page ${a.pg}</small></div>${txt?`<textarea id="aeT" placeholder="${a.t==='note'?'Write a comment':'Type the text to put on the page'}">${esc(a.text||'')}</textarea>`:a.text?`<p class="aeq">${esc(a.text)}</p>`:''}<div class="aeb"><button class="btn" data-ad>Delete</button><button class="btn pri" data-ok>Done</button></div>`;
+  ae.innerHTML=`<div class="aer">${COLORS.map((c,i)=>`<button class="swc" data-ac="${i}" aria-pressed="${a.c===i}" style="background:${c}" aria-label="${CNAME[i]}" title="${CNAME[i]}"></button>`).join('')}<small>${TNAME[a.t]}, page ${a.pg}</small></div>${txt?`<textarea id="aeT" placeholder="${a.t==='note'?'Write a comment':'Type the text to put on the page'}">${esc(a.text||'')}</textarea>`:a.text?`<p class="aeq">${esc(a.text)}</p>`:''}${QTXT(a)&&S.items.some(i=>i.id===S.armed&&i.type==='note')?'<div class="aeb"><button class="btn" data-aatt>Attach to the selected note</button></div>':''}<div class="aeb">${QTXT(a)?`<button class="btn" data-aq style="margin-right:auto">${liveQ(a)?'Show in notes':'Quote into notes'}</button>`:''}<button class="btn" data-ad>Delete</button><button class="btn pri" data-ok>Done</button></div>`;
   ae.style.display='flex';const r=(anchorEl&&anchorEl.getBoundingClientRect())||{left:innerWidth/2,right:innerWidth/2,top:innerHeight/3,bottom:innerHeight/3};
   let x=r.right+10;if(x+ae.offsetWidth>innerWidth-8)x=Math.max(8,r.left-ae.offsetWidth-10);ae.style.left=x+'px';ae.style.top=Math.max(8,Math.min(innerHeight-ae.offsetHeight-8,r.top))+'px';
   const ta=$('#aeT');if(ta){ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)}}
@@ -1240,6 +1274,9 @@ $('#ae').addEventListener('input',e=>{if(e.target.id!=='aeT'||!aeCur)return;if(!
 $('#ae').addEventListener('click',e=>{if(!aeCur)return;const a=S.ann[aeCur.doc].find(x=>x.id===aeCur.id);if(!a)return;
   const c=e.target.closest('[data-ac]');if(c){snap();a.c=+c.dataset.ac;$('#ae').querySelectorAll('[data-ac]').forEach(b=>b.setAttribute('aria-pressed',b===c));document.querySelectorAll('.pane').forEach(p=>{if(p.dataset.doc===aeCur.doc&&p._n)refreshAnn(p)});save();return}
   if(e.target.closest('[data-ad]'))return delAnn(aeCur.doc,aeCur.id);
+  if(e.target.closest('[data-aq]')){const doc=aeCur.doc,q=liveQ(a);closeAE(true);if(q){annChanged();showQ(q)}else if(quotePdf(doc,a.pg,a.text,()=>[a]))toast('Quoted into the notes');return}
+  if(e.target.closest('[data-aatt]')){const doc=aeCur.doc,n=S.items.find(i=>i.id===S.armed),r=mapText(DOC[doc],a.pg,a.text);closeAE(true);if(!n||!r){annChanged();return toast('This text could not be matched to the document text.',5000)}
+    snap();n.anchors.push(r);a.q=a.q||n.id;S.armed=null;renderAll();save();showQ(n.id);toast('Passage attached to the note');return}
   if(e.target.closest('[data-ok]'))closeAE()});
 $('#ae').addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))closeAE()});
 document.addEventListener('pointerdown',e=>{if($('#ae').style.display==='flex'&&!e.target.closest('#ae,svg.an .a'))closeAE()},true);
