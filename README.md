@@ -8,6 +8,7 @@ A reading and note-taking app for legal documents. Read a document on one side, 
 - **Quick notes.** Press N while reading; the note remembers the page. Type @ in a note to link it to another note or quote. Simple formatting: bold, italic, lists and checklists.
 - **Margin markers.** Show where your notes and quotes come from in the document.
 - **PDF mark-up with the mouse.** Highlight, underline, strike through, sticky notes, text boxes, boxes, arrows and pen. Save a copy of the PDF with your marks, including Hindi (Devanagari) text.
+- **PDF highlights to notes.** Drag a highlight from the page into the notebook or onto the board, or click it and choose Quote into notes. Quoting PDF text also highlights it, and a linked highlight takes you back to its quote.
 - **Many documents in one project.** PDF, DOCX and text files, search across documents and notes, defined terms, folding and comparing two documents side by side.
 - **Projects and history.** Several projects, automatic saving, and restoring an earlier version.
 - **Export.** A DOCX or Markdown outline in notebook order, with every citation.
