@@ -92,6 +92,76 @@ main.nodoc .docs,main.nows .ws{display:none}
 #hdg.ok{opacity:1}body.hdrag,body.hdrag *{cursor:grabbing!important;user-select:none}
 #ws.dropok{box-shadow:inset 0 0 0 2px var(--acc)}
 svg.an g.lq rect[fill-opacity=".5"]{stroke:var(--acc);stroke-width:.6;stroke-dasharray:2 1.5}
+.qg{position:absolute;right:10px;bottom:-13px;display:flex;align-items:center;gap:1px;padding:1px 4px;background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 8px -3px rgba(0,0,0,.3);font:600 10px var(--ui);color:var(--mut);opacity:0;transition:opacity .12s;z-index:3;white-space:nowrap}
+.card.ex:hover .qg,.card.ex:focus-within .qg,.qg:focus-within{opacity:1}
+.plane .card.ex:hover,.plane .card.ex:focus-within{z-index:4}
+.qg span{padding:0 3px 0 4px;letter-spacing:.02em}
+.qg i{width:1px;height:14px;background:var(--line);margin:0 3px}
+.qg button{border:0;background:none;color:var(--ink);font:700 14px/1 var(--ui);width:22px;height:22px;border-radius:11px;padding:0;cursor:pointer}
+.qg button:hover,.qg button:focus-visible{background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.nb .card .bx{position:relative}
+.nb .card .qg{bottom:auto;top:0;right:0;box-shadow:none}
+#qpk{position:fixed;z-index:31;display:none;flex-direction:column;width:min(440px,calc(100vw - 16px));max-height:min(420px,70vh);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 12px 32px -12px rgba(0,0,0,.45)}
+#qpk header{display:flex;gap:8px;align-items:baseline;padding:10px 14px 6px;font:13px var(--ui);border-bottom:1px solid var(--line)}
+#qpk header span{color:var(--mut);margin-left:auto}
+#qpk .qpb{overflow:auto;padding:4px 14px;font:14px/1.55 var(--serif)}
+#qpk .qpb p,#qpk .qpb h5{margin:8px 0}
+#qpk .qpb h5{font:600 13px var(--ui)}
+#qpk .qpb .ctx{color:var(--mut)}
+#qpk .qpb b{font:600 12px var(--ui);color:var(--mut)}
+#qpk mark{background:color-mix(in srgb,var(--acc) 22%,transparent);color:inherit;border-radius:2px;padding:0 1px}
+#qpk footer{display:flex;gap:6px;padding:8px 14px 10px;border-top:1px solid var(--line)}
+.qfl{position:absolute;pointer-events:none;z-index:3;border-radius:3px;background:color-mix(in srgb,var(--acc) 30%,transparent);outline:2px solid var(--acc);animation:qfl 1.8s ease-out forwards}
+@keyframes qfl{0%,45%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.qfl{animation:none}}
+#lk line.lkx{stroke:transparent;stroke-width:16;stroke-dasharray:none;pointer-events:stroke;cursor:pointer}
+#lk line.lkx:hover{stroke:color-mix(in srgb,var(--acc) 22%,transparent)}
+#lkd{position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:7}
+#lkd line{stroke:var(--acc);stroke-width:2.5;stroke-linecap:round}#lkd circle{fill:var(--acc)}
+.lkh{position:absolute;z-index:6;width:22px;height:22px;margin:-11px 0 0 -11px;padding:0;border-radius:50%;border:2px solid var(--acc);background:var(--card);color:var(--acc);display:none;place-items:center;cursor:crosshair;box-shadow:0 2px 8px -3px rgba(0,0,0,.4)}
+.lkh.on{display:grid}.lkh:hover,.lkh.drag{background:var(--acc);color:#fff;transform:scale(1.15)}
+.card.lktg{outline:3px solid var(--acc);outline-offset:3px}.card.lksrc{outline:2px dashed var(--acc);outline-offset:2px}
+.card.msel{outline:2px solid var(--acc);outline-offset:2px;box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent),0 8px 18px -10px rgba(16,30,110,.45)}
+.msrect{position:absolute;display:none;z-index:6;border:1.5px dashed var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:4px;pointer-events:none}
+.msb{position:absolute;left:12px;top:10px;z-index:5;display:none;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 4px 4px 12px;box-shadow:0 8px 22px -10px rgba(0,0,0,.45);font-size:13px;color:var(--ink)}
+.msb.on{display:flex}.msb #msn{font-weight:600;margin-right:6px;white-space:nowrap}.msb .btn{height:30px;padding:0 10px;font-size:13px}.msb .ib{width:30px;padding:0}
+.ws.nbv .msb,.ws.nbv .lkh{display:none}
+.pg.pfh{display:none}
+.pg[data-ct] .pmm{top:calc(var(--ct) + 6px)}
+.pgc .pmm{display:none}
+.pfb{position:relative;z-index:5;flex:none;display:flex;align-items:center;gap:10px;max-width:100%;min-width:220px;height:30px;padding:0 4px;border:0;background:none;color:var(--mut);font:12px var(--ui);cursor:pointer}
+.pfb i{flex:1;height:0;border-top:2px dashed var(--line)}
+.pfb span{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.pfb:hover span,.pfb:focus-visible span{border-color:var(--acc);color:var(--ink)}
+.pfb:hover i{border-color:var(--acc)}
+.pfmk{position:absolute;left:0;right:0;height:0;border-top:2px dashed var(--acc);z-index:5;pointer-events:none}
+.pfmk span{position:absolute;right:6px;top:2px;font:11px var(--ui);background:var(--acc);color:#fff;border-radius:4px;padding:2px 6px}
+#ptb .pfto{color:var(--acc)}
+#ptb [hidden]{display:none}
+.plm{position:absolute;right:-38px;width:24px;height:22px;padding:0;display:grid;place-items:center;border-radius:6px;border:1.5px solid var(--acc);background:var(--card);color:var(--acc);cursor:pointer;z-index:4;box-sizing:border-box}
+.plm:hover,.plm:focus-visible{background:var(--ws)}
+article h3:has(.plm){position:relative}
+.pg .plm{right:6px;background:#fff;color:#2346ff;border-color:#2346ff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.plm.flash{animation:fl 1.4s ease-out}
+svg.an .plf rect{fill:none;stroke:#2346ff;stroke-width:2.5;animation:plfa 1.8s ease-out forwards}
+@keyframes plfa{0%,55%{stroke-opacity:1}100%{stroke-opacity:0}}
+#tb .plk,#ptb .plk{display:none;align-items:center;gap:6px;color:var(--acc)}
+body.plinking #tb .plk,body.plinking #ptb .plk{display:flex}
+#plh{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:35;display:flex;align-items:center;gap:10px;max-width:min(640px,calc(100vw - 24px));padding:8px 8px 8px 14px;background:var(--card);color:var(--ink);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);font-size:14px}
+#plh svg{color:var(--acc);flex:none}#plh .btn{height:30px}
+.amh{position:sticky;top:0;background:var(--bg);padding:10px 14px 8px;border-bottom:1px solid var(--line);display:grid;gap:8px;z-index:1}
+#amq{height:34px;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--bg);color:var(--ink);font-size:14px}
+.amcs{display:flex;flex-wrap:wrap;gap:6px}
+.amc{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:none;color:var(--ink);border-radius:20px;height:28px;padding:0 11px;font-size:13px}
+.amc i{width:12px;height:12px;border-radius:50%;display:block;border:1px solid #0002}
+.amc[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:light-dark(#fff,#0b1024)}
+.amd{margin:14px 14px 2px;font:600 13px var(--ui);color:var(--mut)}
+.aml{list-style:none;margin:0;padding:0 8px}
+.aml li{display:flex;align-items:center;gap:8px;border-radius:6px}.aml li:hover{background:var(--ws)}
+.amj{flex:1;min-width:0;display:flex;gap:10px;align-items:flex-start;text-align:left;border:0;background:none;color:var(--ink);padding:8px 6px;border-radius:6px;font-size:14px;line-height:1.4}
+.amj small{display:block;color:var(--mut);font-size:12px}
+.amsw{flex:none;width:12px;height:12px;border-radius:3px;margin-top:4px;display:grid;place-items:center}.amlk{width:16px;height:16px;margin-top:2px;color:var(--acc)}
+.amb{height:30px;font-size:13px;margin-right:6px}
 .aeq{margin:0;font:14px/1.4 var(--serif);color:var(--mut);max-height:5.6em;overflow:hidden}
 .cml{list-style:none;margin:0;padding:8px 12px}
 .cml button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px}
@@ -640,7 +710,7 @@ function overlay(){if(nbOn())return;
     const x0=Math.min(...m.map(b=>b.x))-14,y0=Math.min(...m.map(b=>b.y))-48,x1=Math.max(...m.map(b=>b.x+b.w))+14,y1=Math.max(...m.map(b=>b.y+b.h))+14;
     return `<div class="grp" data-g="${g.id}" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px"><input value="${esc(g.name)}" placeholder="Name this group" aria-label="Group name" data-gn="${g.id}"></div>`}).join('');
   const c=id=>{const it=S.items.find(i=>i.id===id);if(!it)return null;const b=box(it);return [b.x+b.w/2,b.y+b.h/2]};
-  $('#lk').innerHTML=S.links.map(([a,b])=>{const p=c(a),q=c(b);return p&&q?`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`:''}).join('')}
+  $('#lk').innerHTML=S.links.map(([a,b])=>{const p=c(a),q=c(b);return p&&q?`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><line class="lkx" data-a="${a}" data-b="${b}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`:''}).join('')}
 function renderAll(){$('#proj').value=S.name;renderDocs();renderWS()}
 function status(){}
 
@@ -670,7 +740,7 @@ function tidy(){if(nbOn()||wsEl.getBoundingClientRect().width<60)return;const W=
   renderWS();fit()}
 
 function goSource(r,id){if(!DOC[r.doc])return toast('That document was removed from the project');if(S.spf<=0)setLay(.5,true);let pi=S.split&&S.panes[1]===r.doc?1:0;S.panes[pi]=r.doc;S.marked[pi]=false;
-  if(isPages(DOC[r.doc])){renderDocs();save();const pane=document.querySelector(`.pane[data-pi="${pi}"]`);const q=DOC[r.doc].p[r.p0];pane._jump=(q&&q.pg)||pageOfText(r)||1;jumpIfReady(pane);return}
+  if(isPages(DOC[r.doc])){renderDocs();save();const pane=document.querySelector(`.pane[data-pi="${pi}"]`);const q=DOC[r.doc].p[r.p0];pane._jump=(q&&q.pg)||pageOfText(r)||1;jumpIfReady(pane);if(id)qFlashPdf(pi,r,id);return}
   S.fold[r.doc]=(S.fold[r.doc]||[]).filter(f=>f[1]<r.p0||f[0]>r.p1);renderDocs();save();
   const sc=document.querySelector(`.pane[data-pi="${pi}"] .sc`),el=sc&&sc.querySelector(`[data-p="${r.p0}"]`);if(!el)return;
   el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -693,7 +763,7 @@ function selAct(a,r){
   else if(a==='fold'){if(r.p1-r.p0<2){toast('Select from one passage to another at least two paragraphs apart');return}snap();addFold(r.doc,r.p0+1,r.p1-1);hideSel();renderDocs();save()}}
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&cur)selAct(b.dataset.c?'h'+b.dataset.c:b.dataset.a,cur)});
 const HLN=[['Yellow',1],['Pink',2],['Green',3],['Blue',4]];
-function selItems(r){return [{label:'Quote into notes',fn:()=>selAct('ex',r)},{label:'Comment',fn:()=>selAct('cm',r)},...(S.items.find(i=>i.id===S.armed&&i.type==='note')?[{label:'Attach to the note',fn:()=>selAct('att',r)}]:[]),0,
+function selItems(r){return [{label:'Quote into notes',fn:()=>selAct('ex',r)},{label:'Comment',fn:()=>selAct('cm',r)},...(S.items.find(i=>i.id===S.armed&&i.type==='note')?[{label:'Attach to the note',fn:()=>selAct('att',r)}]:[]),...plItems(()=>({...r})),0,
   ...HLN.map(([l,c])=>({label:l+' highlight',sw:`var(--h${c})`,fn:()=>selAct('h'+c,r)})),{label:'Remove highlight',fn:()=>selAct('clear',r)},0,{label:'Fold the text in between',dis:r.p1-r.p0<2,fn:()=>selAct('fold',r)},{label:'Copy',kbd:'Ctrl+C',fn:()=>{navigator.clipboard.writeText(rtext(r)).catch(()=>{})}}]}
 function selMore(r,btn){popMenu(selItems(r).filter(x=>!x||!/^(Quote|Comment|Attach)/.test(x.label)).filter((x,i,a)=>x||(i>0&&a[i-1])),btn)}
 function done(){hideSel();renderDocs();save()}
@@ -751,7 +821,7 @@ wsEl.addEventListener('pointerdown',e=>{if(nbOn())return nbDown(e);if(e.button==
   const card=e.target.closest('.card'),grp=e.target.closest('.grp');
   if(card&&S.armed&&S.armed!==card.dataset.id){toggleLink(S.armed,card.dataset.id);ptr.delete(e.pointerId);return}
   select(card?card.dataset.id:null);
-  let ids=null;if(card){const it=S.items.find(i=>i.id===card.dataset.id);ids=it.g?S.items.filter(i=>i.g===it.g).map(i=>i.id):[it.id]}else if(grp)ids=S.items.filter(i=>i.g===grp.dataset.g).map(i=>i.id);
+  let ids=null;if(card){const it=S.items.find(i=>i.id===card.dataset.id);ids=msDragIds(it.id)||(it.g?S.items.filter(i=>i.g===it.g).map(i=>i.id):[it.id])}else if(grp)ids=S.items.filter(i=>i.g===grp.dataset.g).map(i=>i.id);
   act=ids?{t:'drag',ids,sx:e.clientX,sy:e.clientY,o:ids.map(id=>{const i=S.items.find(x=>x.id===id);return [i.x,i.y]}),moved:false}:{t:'pan',sx:e.clientX,sy:e.clientY,vx:S.v.x,vy:S.v.y};
   wsEl.setPointerCapture(e.pointerId)});
 wsEl.addEventListener('pointermove',e=>{if(nbd&&e.pointerId===nbd.pid)return nbMove(e);if(!ptr.has(e.pointerId)||!act)return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -785,7 +855,7 @@ wsEl.addEventListener('click',e=>{const wv=e.target.closest('[data-wsv]');if(wv)
   const b=e.target.closest('[data-act],.chip');if(!b)return;const card=b.closest('.card');if(!card)return;const id=card.dataset.id,it=S.items.find(i=>i.id===id);if(!it)return;
   if(b.dataset.lk)return panTo(b.dataset.lk);if(b.hasAttribute('data-at'))return goAt(it.at,id);
   if(b.classList.contains('chip'))return goSource(it.anchors[+b.dataset.anc],id);cardAct(b.dataset.act,id)});
-function cardItems(it){const id=it.id,nb=nbOn();return [...(it.c?[{label:`Written ${fmtT(it.c)}${it.m&&it.m-it.c>60e3?' · edited '+fmtT(it.m):''}`,dis:true,fn:()=>{}},0]:[]),...(it.type==='ex'?[{label:'Go to source',fn:()=>cardAct('src',id)}]:[]),...(it.anchors||[]).map(a=>({label:'Go to '+cite(a),fn:()=>goSource(a,id)})),...(it.at&&DOC[it.at.doc]?[{label:'Go to '+atCite(it.at),fn:()=>goAt(it.at,id)}]:[]),
+function cardItems(it){const id=it.id,nb=nbOn();return [...(it.c?[{label:`Written ${fmtT(it.c)}${it.m&&it.m-it.c>60e3?' · edited '+fmtT(it.m):''}`,dis:true,fn:()=>{}},0]:[]),...(it.type==='ex'?[{label:'Go to source',fn:()=>cardAct('src',id)},...qgItems(it)]:[]),...(it.anchors||[]).map(a=>({label:'Go to '+cite(a),fn:()=>goSource(a,id)})),...(it.at&&DOC[it.at.doc]?[{label:'Go to '+atCite(it.at),fn:()=>goAt(it.at,id)}]:[]),
     {label:it.type==='note'?'Link to a note, quote or passage…':'Link to another note or quote…',fn:()=>cardAct('link',id)},
     ...(nb?[0,{label:'Move up',kbd:'Alt+Shift+↑',fn:()=>moveItem(id,-1)},{label:'Move down',kbd:'Alt+Shift+↓',fn:()=>moveItem(id,1)},...(S.groups.length?[{label:'Move under a heading…',fn:()=>setTimeout(()=>popMenu(moveItems(id),cardEl(id)?.querySelector('.more')),0)}]:[])]:[]),
     ...(it.g?[{label:nb?'Move out of the heading':'Take out of group',fn:()=>cardAct('out',id)}]:[]),...(it.at?[{label:'Remove the page link',fn:()=>{snap();delete it.at;renderAll();save()}}]:[]),
@@ -949,6 +1019,316 @@ function exportDlg(){const o=outlineMD();modal('Export outline',`<pre>${esc(o)}<
   ['Save as Markdown',()=>saveFile(safeName(S.name)+' outline.md',o)],
   ['Copy',async()=>{try{await navigator.clipboard.writeText(o);toast('Outline copied')}catch(e){toast('Copy was blocked. Select the text and copy it.')}}],['Close',close]])}
 
+/* ---------- living quotes: grow or trim a quote by a sentence, peek at the source, flash the quoted passage ---------- */
+/* Sentence spans [start,end) inside one paragraph. A full stop after a common abbreviation, an initial or before a lower-case word or digit does not end a sentence. */
+const QABBR=new Set('v vs mr mrs ms dr no nos rs p pp para paras ltd co smt shri sh kum art arts sec secs s ss cl cls ors anr viz ie eg st ex exh exs cf ibid vol ed jr sr j jj cj hon ble r rr o sl govt dept ch reg regd pvt inc'.split(' '));
+function qSents(t){const out=[],L=t.length;let i=0;
+  const skip=k=>{while(k<L&&/\s/.test(t[k]))k++;return k};let s=skip(0);
+  for(i=s;i<L;i++){const c=t[i];if(!/[.?!।|]/.test(c))continue;if(c==='|'&&t[i+1]!=='|'&&t[i-1]!=='|')continue;
+    let e=i+1;while(e<L&&/[.?!।|"'”’)\]]/.test(t[e]))e++;
+    if(e<L&&!/\s/.test(t[e]))continue;
+    const n=skip(e);
+    if(c==='.'&&n<L){const w=(t.slice(s,i).match(/([\p{L}\p{M}'’]+)$/u)||[])[1]||'';
+      if(w&&(QABBR.has(w.toLowerCase().replace(/['’]/g,''))||(w.length===1&&/\p{Lu}/u.test(w))))continue;
+      if(/[\p{Ll}0-9(,;]/u.test(t[n]))continue}
+    if(n<L&&(t.slice(s,e).match(/[\p{L}\p{M}]{2,}/gu)||[]).length<2)continue;
+    out.push([s,e]);s=n;i=n-1}
+  let e=L;while(e>s&&/\s/.test(t[e-1]))e--;if(e>s)out.push([s,e]);return out}
+const qKey=(p,o)=>p*1e7+o;
+/* Next paragraph in a direction that has text; -1 if none. */
+function qPara(d,i,dir){for(i+=dir;i>=0&&i<d.p.length;i+=dir)if(qSents(d.p[i].t).length)return i;return -1}
+/* Work out the new anchor. how: 'pre' add before, 'post' add after, 'cut0' trim the first sentence, 'cut1' trim the last. */
+function qResize(r,how){const d=DOC[r.doc];if(!d)return null;const n={doc:r.doc,p0:r.p0,o0:r.o0,p1:r.p1,o1:r.o1};
+  if(how==='pre'){const ss=qSents(d.p[n.p0].t).filter(x=>x[0]<n.o0);if(ss.length)n.o0=ss[ss.length-1][0];else{const i=qPara(d,n.p0,-1);if(i<0)return null;const s2=qSents(d.p[i].t);n.p0=i;n.o0=s2[s2.length-1][0]}}
+  else if(how==='post'){const ss=qSents(d.p[n.p1].t).filter(x=>x[1]>n.o1);if(ss.length)n.o1=ss[0][1];else{const i=qPara(d,n.p1,1);if(i<0)return null;n.p1=i;n.o1=qSents(d.p[i].t)[0][1]}}
+  else if(how==='cut0'){const ss=qSents(d.p[n.p0].t).filter(x=>x[0]>n.o0);if(ss.length)n.o0=ss[0][0];else{const i=qPara(d,n.p0,1);if(i<0||i>n.p1)return null;n.p0=i;n.o0=qSents(d.p[i].t)[0][0]}}
+  else if(how==='cut1'){const ss=qSents(d.p[n.p1].t).filter(x=>x[1]<n.o1);if(ss.length)n.o1=ss[ss.length-1][1];else{const i=qPara(d,n.p1,-1);if(i<0||i<n.p0)return null;const s2=qSents(d.p[i].t);n.p1=i;n.o1=s2[s2.length-1][1]}}
+  if(qKey(n.p1,n.o1)<=qKey(n.p0,n.o0)||!rtext(n).trim())return null;return n}
+const QGM={pre:'Add the sentence before',post:'Add the sentence after',cut0:'Remove the first sentence',cut1:'Remove the last sentence'};
+function quoteResize(id,how){const it=S.items.find(i=>i.id===id);if(!it||it.type!=='ex')return;if(!DOC[it.src.doc])return toast('That document was removed from the project');
+  const n=qResize(it.src,how);if(!n)return toast(how==='pre'?'Nothing comes before this quote':how==='post'?'Nothing comes after this quote':'The quote is only one sentence');
+  snap();it.src=n;it.text=rtext(n);it.m=Date.now();renderAll();save();flashCard(id);requestAnimationFrame(()=>{const c=cardEl(id);if(c&&c.matches(':hover'))qgAdd(c)})}
+function qgItems(it){return [0,...['pre','post','cut0','cut1'].map(k=>({label:QGM[k],fn:()=>quoteResize(it.id,k)}))]}
+/* The small controls that appear when the pointer is over a quote */
+function qgAdd(card){if(!card||!card.matches('.card.ex')||card.querySelector('.qg'))return;const g=document.createElement('div');g.className='qg';g.setAttribute('role','group');g.setAttribute('aria-label','Grow or trim the quote');
+  g.innerHTML=`<span>Start</span><button data-qg="pre" title="${QGM.pre}" aria-label="${QGM.pre}">+</button><button data-qg="cut0" title="${QGM.cut0}" aria-label="${QGM.cut0}">−</button><i></i><span>End</span><button data-qg="cut1" title="${QGM.cut1}" aria-label="${QGM.cut1}">−</button><button data-qg="post" title="${QGM.post}" aria-label="${QGM.post}">+</button>`;
+  const bx=card.querySelector('.bx');if(bx){const c=bx.querySelector('.cite');bx.appendChild(g);if(c)g.style.top=(c.offsetTop+Math.max(0,(c.offsetHeight-g.offsetHeight)/2))+'px'}else card.appendChild(g)}
+wsEl.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.card.ex');if(c)qgAdd(c)});
+wsEl.addEventListener('focusin',e=>{const c=e.target.closest&&e.target.closest('.card.ex');if(c)qgAdd(c)});
+wsEl.addEventListener('pointerdown',e=>{if(e.target.closest('.qg'))e.stopPropagation()},true);
+wsEl.addEventListener('click',e=>{const b=e.target.closest('[data-qg]');if(!b)return;e.stopPropagation();const id=b.closest('.card')?.dataset.id;if(id)quoteResize(id,b.dataset.qg)},true);
+
+/* Peek: rest the pointer on a quote's citation to read the passage around it, without moving the document */
+let qpkT=0,qpkFor=null;
+const qpk=document.createElement('div');qpk.id='qpk';qpk.setAttribute('role','dialog');qpk.setAttribute('aria-label','Source passage');document.body.appendChild(qpk);
+function qpkHide(){clearTimeout(qpkT);qpk.style.display='none';qpkFor=null}
+function qpkShow(id,anchorEl){const it=S.items.find(i=>i.id===id);if(!it||it.type!=='ex')return;const r=it.src,d=DOC[r.doc];if(!d)return;
+  const ctx=(i,dir)=>{let j=i;for(let k=i+dir;k>=0&&k<d.p.length;k+=dir){j=k;if(!d.p[k].h&&d.p[k].t.trim())break}return j},a=ctx(r.p0,-1),b=ctx(r.p1,1);let h='';
+  for(let i=a;i<=b;i++){const t=d.p[i].t,x=i<r.p0||i>r.p1?-1:i===r.p0?r.o0:0,y=i===r.p1?r.o1:t.length,tag=d.p[i].h?'h5':'p',num=d.p[i].n&&!d.p[i].h?`<b>${d.p[i].n}.</b> `:'';
+    h+=`<${tag}${x<0?' class="ctx"':''}>${num}${x<0?esc(t):esc(t.slice(0,x))+'<mark>'+esc(t.slice(x,y))+'</mark>'+esc(t.slice(y))}</${tag}>`}
+  const pg=d.p[r.p0]?.pg;
+  qpk.innerHTML=`<header><b>${esc(d.short)}</b><span>${pg?'Page '+pg:''}${d.p[r.p0]?.n?(pg?' · ':'')+'¶'+d.p[r.p0].n:''}</span></header><div class="qpb">${h}</div><footer><button class="btn pri" data-qpgo>Go to source</button><button class="btn" data-qpx>Close</button></footer>`;
+  qpk.style.display='flex';const rc=anchorEl.getBoundingClientRect(),w=qpk.offsetWidth,ht=qpk.offsetHeight;
+  let x=rc.left,y=rc.bottom+6;if(y+ht>innerHeight-8)y=Math.max(8,rc.top-ht-6);qpk.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';qpk.style.top=y+'px';
+  const bd=qpk.querySelector('.qpb'),m=bd.querySelector('mark');if(m)bd.scrollTop=Math.max(0,m.offsetTop-bd.offsetTop-40);qpkFor=id}
+wsEl.addEventListener('pointerover',e=>{const c=e.target.closest&&e.target.closest('.card.ex .cite');if(!c||e.pointerType==='touch')return;const id=c.closest('.card').dataset.id;if(qpkFor===id&&qpk.style.display==='flex')return;
+  clearTimeout(qpkT);qpkT=setTimeout(()=>{if(c.isConnected&&c.matches(':hover'))qpkShow(id,c)},400)});
+wsEl.addEventListener('pointerout',e=>{const c=e.target.closest&&e.target.closest('.card.ex .cite');if(!c)return;clearTimeout(qpkT);if(e.relatedTarget&&(qpk.contains(e.relatedTarget)||c.contains(e.relatedTarget)))return;
+  setTimeout(()=>{if(!qpk.matches(':hover'))qpkHide()},200)});
+qpk.addEventListener('pointerleave',e=>{const c=e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest('.cite');if(c&&c.closest('.card')?.dataset.id===qpkFor)return;qpkHide()});
+qpk.addEventListener('click',e=>{if(e.target.closest('[data-qpx]'))return qpkHide();if(e.target.closest('[data-qpgo]')){const id=qpkFor;qpkHide();if(id)cardAct('src',id)}});
+wsEl.addEventListener('click',e=>{if(e.target.closest('.cite'))qpkHide()},true);
+wsEl.addEventListener('scroll',qpkHide,true);wsEl.addEventListener('wheel',qpkHide,{passive:true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&qpk.style.display==='flex'){e.stopPropagation();qpkHide()}},true);
+
+/* Two-way flash. A margin marker with several notes shows the next one on each click. */
+const mmTurn=new Map();
+docs.addEventListener('click',e=>{const mm=e.target.closest('[data-mm]');if(!mm)return;const ids=mm.dataset.mm.split(',');if(ids.length<2)return;e.preventDefault();e.stopPropagation();
+  const k=mmTurn.get(mm.dataset.mm)??-1,nx=(k+1)%ids.length;mmTurn.set(mm.dataset.mm,nx);showItem(ids[nx]);toast(`Showing ${nx+1} of ${ids.length}. Click the marker again for the next.`,2200)},true);
+/* In page view, flash the quoted words themselves: the linked PDF highlight if there is one, else the matching words on the page. */
+function qFlashRects(pgEl,rects,sc){const W=+pgEl.dataset.w,k=pgEl.offsetWidth/W;pgEl.classList.remove('flash');
+  rects.forEach(r=>{const f=document.createElement('div');f.className='qfl';f.style.cssText=`left:${r[0]*k-2}px;top:${r[1]*k-2}px;width:${r[2]*k+4}px;height:${r[3]*k+4}px`;pgEl.appendChild(f);setTimeout(()=>f.remove(),1900)});
+  if(sc&&rects.length){const y=pgEl.offsetTop+Math.min(...rects.map(r=>r[1]))*k;sc.scrollTo({top:Math.max(0,y-sc.clientHeight/3),behavior:'instant'})}}
+function qTextRects(pgEl,text){const tl=pgEl.querySelector('.textLayer');if(!tl)return null;const ok=c=>/[\p{L}\p{N}]/u.test(c),norm=t=>[...t].filter(ok).join('').toLowerCase();
+  const spans=[...tl.querySelectorAll('span')].filter(s=>!s.children.length&&s.textContent);let big='';const own=[];spans.forEach((s,i)=>{const n=norm(s.textContent);for(const _ of n)own.push(i);big+=n});
+  const tg=norm(text);if(tg.length<2)return null;const L=Math.min(30,tg.length);let a=big.indexOf(tg.slice(0,L));if(a<0)return null;let b=big.indexOf(tg.slice(-L),a);
+  if(b<0||b-a>tg.length*1.5+40)b=Math.min(big.length-L,a+tg.length-L);const set=new Set(own.slice(a,b+L)),pb=pgEl.getBoundingClientRect(),k=(+pgEl.dataset.w)/pb.width;
+  return [...set].map(i=>{const r=spans[i].getBoundingClientRect();return [(r.left-pb.left)*k,(r.top-pb.top)*k,r.width*k,r.height*k]}).filter(r=>r[2]>0&&r[3]>0)}
+function qFlashPdf(pi,r,id){const t0=Date.now(),tick=()=>{const pane=document.querySelector(`.pane[data-pi="${pi}"]`);if(!pane||pane.dataset.doc!==r.doc||pane.dataset.mode!=='pages'||Date.now()-t0>6000)return;
+    if(!pane._ready||pane._jump)return setTimeout(tick,80);const sc=pane.querySelector('.sc'),marks=(S.ann[r.doc]||[]).filter(a=>a.q===id&&a.rects&&a.rects.length);
+    const it=S.items.find(i=>i.id===id),nz=t=>[...(t||'')].filter(c=>/[\p{L}\p{N}]/u.test(c)).join('').toLowerCase(),same=it&&marks.length&&nz(marks.map(a=>a.text).join(''))===nz(it.text);
+    if(same||marks.length&&!DOC[r.doc]?.p[r.p0]?.pg){marks.forEach((a,k)=>{const pg=pane.querySelector(`.pg[data-pg="${a.pg}"]`);if(pg)qFlashRects(pg,a.rects,k===0?sc:null)});return}
+    const pgn=DOC[r.doc]?.p[r.p0]?.pg,pg=pgn&&pane.querySelector(`.pg[data-pg="${pgn}"]`);if(!pg)return;
+    if(!pg.querySelector('.textLayer .endOfContent'))return setTimeout(tick,100);const rs=qTextRects(pg,rtext(r));if(rs&&rs.length)qFlashRects(pg,rs,sc);else marks.forEach((a,k)=>{const g=pane.querySelector(`.pg[data-pg="${a.pg}"]`);if(g)qFlashRects(g,a.rects,k===0?sc:null)})};
+  setTimeout(tick,30)}
+/* ---------- board workspace: drag to link, select several, zoom to fit ---------- */
+const MS=new Set();let lkDrag=null,msBox=null,wsZone=false,lkhFor=null,lkhT=0;
+plane.insertAdjacentHTML('beforeend','<svg id="lkd" aria-hidden="true"></svg><button class="lkh" id="lkh" tabindex="-1" aria-label="Drag to another card to link" title="Drag to another card to link them. Click to pick one."><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="2.6" fill="currentColor"/></svg></button>');
+wsEl.insertAdjacentHTML('beforeend','<div class="msrect" id="msrect"></div><div class="msb" id="msb" role="toolbar" aria-label="Selected cards"><span id="msn"></span><button class="btn" data-ms="group" title="Put the selected cards in one group with a heading">Group</button><button class="btn" data-ms="line" title="Arrange the selected cards neatly">Line up</button><button class="btn" data-ms="del" title="Delete the selected cards">Delete</button><button class="btn ib" data-ms="clear" aria-label="Clear selection" title="Clear selection (Esc)">×</button></div>');
+const lkh=$('#lkh'),lkd=$('#lkd');
+$('#zf').title='Show all cards (F)';
+const boardOn=()=>!nbOn()&&S.spf<1&&wsEl.getBoundingClientRect().width>60;
+const toPlane=(cx,cy)=>{const r=wsEl.getBoundingClientRect();return {x:(cx-r.left-S.v.x)/S.v.k,y:(cy-r.top-S.v.y)/S.v.k}};
+function msSync(){if(nbOn())MS.clear();[...MS].forEach(id=>{if(!S.items.some(i=>i.id===id))MS.delete(id)});
+  plane.querySelectorAll('.card').forEach(c=>c.classList.toggle('msel',MS.has(c.dataset.id)));
+  const b=$('#msb'),n=MS.size;b.classList.toggle('on',n>1&&!nbOn());$('#msn').textContent=n+' selected'}
+function msSet(ids,add){if(!add)MS.clear();ids.forEach(id=>MS.add(id));msSync()}
+function msToggle(id){if(!MS.size&&S.sel&&S.sel!==id&&S.items.some(i=>i.id===S.sel))MS.add(S.sel);MS.has(id)?MS.delete(id):MS.add(id);msSync()}
+/* the cards a drag should move: every selected card (and its group) when the grabbed card is one of several selected */
+function msDragIds(id){if(MS.size<2||!MS.has(id)||nbOn())return null;const gs=new Set(S.items.filter(i=>MS.has(i.id)&&i.g).map(i=>i.g));return S.items.filter(i=>MS.has(i.id)||(i.g&&gs.has(i.g))).map(i=>i.id)}
+function msItems(){return S.items.filter(i=>MS.has(i.id))}
+function lineUp(its){if(!its.length)return;const bs=its.map(i=>[i,box(i)]),x0=Math.min(...bs.map(b=>b[1].x)),y0=Math.min(...bs.map(b=>b[1].y)),n=bs.length,cols=n<=3?1:Math.min(4,Math.ceil(Math.sqrt(n))),G=24;
+  bs.sort((a,b)=>a[1].y-b[1].y||a[1].x-b[1].x);const cw=Math.max(...bs.map(b=>b[1].w));let y=y0;
+  for(let r=0;r<n;r+=cols){const row=bs.slice(r,r+cols);row.forEach(([it],c)=>{it.x=Math.round(x0+c*(cw+G));it.y=Math.round(y)});y+=Math.max(...row.map(b=>b[1].h))+G}
+  /* keep clear of the other cards: slide the block right until nothing is under it */
+  const ids=its.map(i=>i.id),oth=S.items.filter(i=>!ids.includes(i.id)).map(box),H=new Map(bs.map(b=>[b[0].id,b[1].h]));
+  for(let n2=0;n2<40;n2++){const hit=oth.filter(o=>its.some(it=>it.x<o.x+o.w+30&&it.x+cw+30>o.x&&it.y-50<o.y+o.h+20&&it.y+H.get(it.id)+20>o.y));if(!hit.length)break;
+    const dx=Math.max(...hit.map(o=>o.x+o.w))+60-Math.min(...its.map(i=>i.x));its.forEach(i=>i.x+=Math.max(40,dx))}}
+function msAct(a){const its=msItems();if(a==='clear'){MS.clear();msSync();return}if(!its.length)return;
+  if(a==='line'){snap();lineUp(its);renderWS();save();toast('Lined up')}
+  else if(a==='group'){snap();lineUp(its);const g={id:uid(),name:''};S.groups.push(g);its.forEach(i=>i.g=g.id);cleanGroups();renderWS();save();
+    requestAnimationFrame(()=>{const i=plane.querySelector(`[data-gn="${g.id}"]`);if(!i)return;const gr=i.parentNode.getBoundingClientRect(),r=wsEl.getBoundingClientRect();
+    let dx=Math.min(0,r.right-20-gr.right),dy=Math.min(0,r.bottom-70-gr.bottom);if(gr.left+dx<r.left+20)dx=r.left+20-gr.left;if(gr.top+dy<r.top+60)dy=r.top+60-gr.top;if(dx||dy){S.v.x+=dx;S.v.y+=dy;applyV();save()}
+    i.focus({preventScroll:true});i.select();wsEl.scrollLeft=wsEl.scrollTop=0});toast('Grouped. Type a heading for the group.')}
+  else if(a==='del'){snap();const ids=its.map(i=>i.id);S.items=S.items.filter(i=>!ids.includes(i.id));S.links=S.links.filter(l=>!l.some(x=>ids.includes(x)));if(ids.includes(S.sel))S.sel=null;if(ids.includes(S.armed))S.armed=null;
+    MS.clear();cleanGroups();renderAll();save();toast(`${ids.length} cards deleted`,6000,['Undo',doUndo])}}
+$('#msb').addEventListener('click',e=>{const b=e.target.closest('[data-ms]');if(b)msAct(b.dataset.ms)});
+new MutationObserver(()=>{msSync();if(!lkDrag)lkhHide()}).observe($('#items'),{childList:true});
+/* link handle on the hovered card */
+function lkhShow(card){const it=S.items.find(i=>i.id===card.dataset.id);if(!it)return;clearTimeout(lkhT);const b=box(it);lkhFor=it.id;lkh.style.left=(b.x+b.w)+'px';lkh.style.top=(b.y+Math.min(b.h/2,60))+'px';lkh.classList.add('on')}
+function lkhHide(){clearTimeout(lkhT);lkhFor=null;lkh.classList.remove('on')}
+plane.addEventListener('pointerover',e=>{if(nbOn()||lkDrag||msBox||e.pointerType==='touch'||e.buttons)return;if(e.target.closest('#lkh')){clearTimeout(lkhT);return}
+  const c=e.target.closest('.card');if(c&&!c.classList.contains('drag'))lkhShow(c);else{clearTimeout(lkhT);lkhT=setTimeout(lkhHide,350)}});
+wsEl.addEventListener('pointerleave',()=>{if(!lkDrag){clearTimeout(lkhT);lkhT=setTimeout(lkhHide,350)}});
+function lkCenter(id){const it=S.items.find(i=>i.id===id);if(!it)return null;const b=box(it);return [b.x+b.w/2,b.y+b.h/2]}
+function lkTarget(cx,cy){const c=document.elementsFromPoint(cx,cy).map(x=>x.closest&&x.closest('#plane .card')).find(Boolean);return c&&c.dataset.id!==lkDrag?.from?c:null}
+lkh.addEventListener('pointerdown',e=>{if(e.button!==0||!lkhFor)return;e.preventDefault();e.stopPropagation();lkh.setPointerCapture(e.pointerId);lkDrag={from:lkhFor,sx:e.clientX,sy:e.clientY,moved:false,pid:e.pointerId};plane.querySelector(`.card[data-id="${lkhFor}"]`)?.classList.add('lksrc')});
+lkh.addEventListener('pointermove',e=>{if(!lkDrag||e.pointerId!==lkDrag.pid)return;if(!lkDrag.moved&&Math.hypot(e.clientX-lkDrag.sx,e.clientY-lkDrag.sy)<4)return;lkDrag.moved=true;lkh.classList.add('drag');
+  const p=lkCenter(lkDrag.from),q=toPlane(e.clientX,e.clientY),t=lkTarget(e.clientX,e.clientY);if(!p)return;
+  plane.querySelectorAll('.card.lktg').forEach(c=>c!==t&&c.classList.remove('lktg'));if(t)t.classList.add('lktg');
+  const r=t?lkCenter(t.dataset.id):[q.x,q.y];lkd.innerHTML=`<line x1="${p[0]}" y1="${p[1]}" x2="${r[0]}" y2="${r[1]}"/><circle cx="${r[0]}" cy="${r[1]}" r="5"/>`});
+function lkEnd(e,cancel){if(!lkDrag)return;const d=lkDrag;lkDrag=null;lkd.innerHTML='';lkh.classList.remove('drag');plane.querySelectorAll('.card.lktg,.card.lksrc').forEach(c=>c.classList.remove('lktg','lksrc'));
+  if(cancel)return lkhHide();
+  if(!d.moved){lkhHide();cardAct('link',d.from);return}
+  const t=e&&lkTarget(e.clientX,e.clientY);lkhHide();if(!t)return;const b=t.dataset.id;
+  if(S.links.some(l=>l.includes(d.from)&&l.includes(b))){toast('These are already linked');return}
+  snap();S.links.push([d.from,b]);S.armed=null;renderWS();save();toast('Linked',2400)}
+lkh.addEventListener('pointerup',e=>lkEnd(e));lkh.addEventListener('pointercancel',()=>lkEnd(null,true));
+/* clicks on a link line; Shift or Ctrl to select several */
+wsEl.addEventListener('pointerdown',e=>{if(nbOn()||e.button!==0)return;const t=e.target;
+  if(t.classList&&t.classList.contains('lkx')){e.preventDefault();e.stopPropagation();const a=t.dataset.a,b=t.dataset.b,A=S.items.find(i=>i.id===a),B=S.items.find(i=>i.id===b);
+    popMenu([{label:'Remove link',fn:()=>{const k=S.links.findIndex(l=>l.includes(a)&&l.includes(b));if(k<0)return;snap();S.links.splice(k,1);renderWS();save();toast('Link removed',6000,['Undo',doUndo])}},0,
+      ...(A?[{label:'Show '+short(A),fn:()=>panTo(a)}]:[]),...(B?[{label:'Show '+short(B),fn:()=>panTo(b)}]:[])],{x:e.clientX,y:e.clientY+6});return}
+  if(t.closest('#lkh,#msb,.wsbar,.wsv,#banner,button,input'))return;
+  const card=t.closest('#plane .card'),mod=e.shiftKey||e.ctrlKey||e.metaKey;
+  if(mod&&card){const ce=t.closest('[contenteditable]');if(ce&&document.activeElement===ce)return;e.stopPropagation();e.preventDefault();msToggle(card.dataset.id);select(MS.has(card.dataset.id)?card.dataset.id:null);return}
+  if(mod&&!S.armed){e.stopPropagation();e.preventDefault();lkhHide();wsEl.setPointerCapture(e.pointerId);const r=wsEl.getBoundingClientRect();msBox={sx:e.clientX-r.left,sy:e.clientY-r.top,pid:e.pointerId,base:[...MS],moved:false};return}
+  if(!card||!MS.has(card.dataset.id)){if(MS.size){MS.clear();msSync()}}else lkhHide();
+  if(card)lkhHide()},true);
+wsEl.addEventListener('pointermove',e=>{if(!msBox||e.pointerId!==msBox.pid)return;const r=wsEl.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,el=$('#msrect');
+  const x0=Math.min(x,msBox.sx),y0=Math.min(y,msBox.sy),w=Math.abs(x-msBox.sx),h=Math.abs(y-msBox.sy);if(!msBox.moved&&w+h<4)return;msBox.moved=true;
+  Object.assign(el.style,{display:'block',left:x0+'px',top:y0+'px',width:w+'px',height:h+'px'});
+  const px0=(x0-S.v.x)/S.v.k,py0=(y0-S.v.y)/S.v.k,px1=(x0+w-S.v.x)/S.v.k,py1=(y0+h-S.v.y)/S.v.k;
+  msSet(msBox.base.concat(S.items.filter(i=>{const b=box(i);return b.x<px1&&b.x+b.w>px0&&b.y<py1&&b.y+b.h>py0}).map(i=>i.id)))});
+function msEnd(e){if(!msBox||e.pointerId!==msBox.pid)return;const m=msBox;msBox=null;$('#msrect').style.display='none';if(!m.moved&&!m.base.length){MS.clear();msSync()}
+  if(MS.size===1){select([...MS][0]);MS.clear();msSync()}else if(MS.size>1&&!MS.has(S.sel))select(null)}
+wsEl.addEventListener('pointerup',msEnd);wsEl.addEventListener('pointercancel',msEnd);
+document.addEventListener('pointerdown',e=>{wsZone=wsEl.contains(e.target)},true);
+addEventListener('keydown',e=>{const ed=e.target.closest&&e.target.closest('input,[contenteditable],textarea'),c=e.ctrlKey||e.metaKey,k=e.key.toLowerCase();
+  if(e.key==='Escape'){if(lkDrag){e.stopPropagation();lkEnd(null,true);return}if(msBox){msBox=null;$('#msrect').style.display='none'}if(MS.size&&$('#menu').style.display!=='block'){MS.clear();msSync()}return}
+  if(ed||e.altKey||!wsZone||!boardOn()||$('#cp').style.display==='grid')return;
+  if(!c&&!e.shiftKey&&k==='f'&&!getSelection().toString()){e.preventDefault();e.stopPropagation();fit(true);return}
+  if(c&&k==='a'){e.preventDefault();e.stopPropagation();msSet(S.items.map(i=>i.id));return}
+  if(!c&&(e.key==='Delete'||e.key==='Backspace')&&MS.size>1){e.preventDefault();e.stopPropagation();msAct('del')}},true);
+/* ---------- fold in pages view ----------
+   S.pfold[doc] = [[p0,y0,p1,y1],...]: hidden from (page p0, y0) to (page p1, y1), in PDF page units, so folds survive zoom.
+   S.pmk[doc] = true: show only marked pages (unmarked pages are folded away). Both fields are optional. */
+let pfPend=null;
+const pfPos=(p,y)=>p*1e5+y;
+function pfVis(p){const b=p.getBoundingClientRect();return [b.top+(+p.dataset.ct||0),b.bottom-(+p.dataset.cb||0)]}
+function pfMarked(d){const s=new Set();(S.ann[d.id]||[]).forEach(a=>s.add(a.pg));
+  for(const it of S.items){if(it.type==='ex'&&it.src.doc===d.id)s.add(d.p[it.src.p0]?.pg);if(it.type==='note'){(it.anchors||[]).forEach(a=>{if(a.doc===d.id)s.add(d.p[a.p0]?.pg)});if(it.at&&it.at.doc===d.id)s.add(it.at.pg||d.p[it.at.p]?.pg)}}
+  s.delete(undefined);s.delete(null);return s}
+/* All folds for a pane, merged, with ends moved to the next page when they sit at a page bottom */
+function pfAll(pane,H){const doc=pane.dataset.doc,N=H.length-1,nz=(p,y)=>p<=N&&y>=H[p]-1?[p+1,0]:[p,Math.max(0,y)],out=[];
+  for(const f of (S.pfold&&S.pfold[doc])||[]){const a=nz(f[0],f[1]),b=nz(Math.min(f[2],N+1),f[3]);if(pfPos(...b)>pfPos(...a)+1)out.push({a,b,u:1})}
+  if(S.pmk&&S.pmk[doc]&&DOC[doc]){const m=pfMarked(DOC[doc]);let s=0;for(let p=1;p<=N+1;p++){const keep=p>N||m.has(p);if(!keep&&!s)s=p;if(keep&&s){out.push({a:[s,0],b:[p,0],auto:1});s=0}}}
+  out.sort((x,y)=>pfPos(...x.a)-pfPos(...y.a));const m=[];
+  out.forEach(f=>{const l=m[m.length-1];if(l&&pfPos(...f.a)<=pfPos(...l.b)+1){if(pfPos(...f.b)>pfPos(...l.b))l.b=f.b;l.auto=l.auto||f.auto;l.u=l.u||f.u}else m.push({...f})});return m}
+function pfApply(pane){const box=pane.querySelector('.pages');if(!box||!pane._z)return;const z=pane._z,doc=pane.dataset.doc,orig=[...box.querySelectorAll('.pg:not(.pgc)')],H=[0,...orig.map(p=>+p.dataset.h)],N=orig.length;
+  const fs=pfAll(pane,H),key=JSON.stringify([fs,z]);
+  if(box._pfk!==key){box._pfk=key;box.querySelectorAll('.pgc,.pfb').forEach(e=>e.remove());
+    orig.forEach(p=>{p.classList.remove('pfh');p.style.clipPath=p.style.marginTop=p.style.marginBottom='';p.style.removeProperty('--ct');delete p.dataset.ct;delete p.dataset.cb});
+    if(fs.length){const list=[],full=new Set();
+      for(let p=1;p<=N;p++){const hid=[];fs.forEach(f=>{if(p<f.a[0]||p>f.b[0])return;const t=p===f.a[0]?f.a[1]:0,b=p===f.b[0]?f.b[1]:H[p];if(b>t)hid.push([t,b])});
+        const vis=[];let y=0;hid.sort((a,b)=>a[0]-b[0]).forEach(([t,b])=>{if(t-y>4)vis.push([y,t]);y=Math.max(y,b)});if(H[p]-y>4)vis.push([y,H[p]]);
+        const el=orig[p-1];if(!vis.length){el.classList.add('pfh');full.add(p);continue}
+        vis.forEach(([t,b],i)=>{let s=el;if(i){s=document.createElement('div');s.className='pg pgc';for(const k of ['pg','w','h'])s.dataset[k]=el.dataset[k];s.style.width=el.style.width;s.style.height=el.style.height;
+            s.innerHTML=`<svg class="an" viewBox="0 0 ${el.dataset.w} ${el.dataset.h}" preserveAspectRatio="none"></svg>`;pane._io?.observe(s)}
+          const ct=t>1?t*z:0,cb=H[p]-b>1?(H[p]-b)*z:0;if(ct||cb){s.style.clipPath=`inset(${ct}px 0 ${cb}px 0)`;s.style.marginTop=-ct+'px';s.style.marginBottom=-cb+'px'}
+          if(ct){s.dataset.ct=ct;s.style.setProperty('--ct',ct+'px')}if(cb)s.dataset.cb=cb;list.push({k:pfPos(p,t),n:s})})}
+      fs.forEach((f,i)=>{const pages=[];for(let p=f.a[0];p<=Math.min(f.b[0],N);p++)if(full.has(p))pages.push(p);const n=pages.length,bar=document.createElement('button');
+        bar.className='pfb';bar._f=f;bar.style.width=(orig[Math.min(f.a[0],N)-1]||orig[N-1]).style.width;
+        const lp=Math.min(f.b[0]-(f.b[1]?0:1),N),span=f.a[0]===lp?'page '+f.a[0]:`pages ${f.a[0]}–${lp}`;
+        bar.title=(f.auto&&!f.u?'Pages with no marks or quotes. Click to show all pages':'Folded: '+span+'. Click to open');
+        bar.innerHTML=`<i></i><span>${f.auto&&!f.u?`${n} unmarked page${n===1?'':'s'} hidden · click to show all`:n?`${n} page${n===1?'':'s'} folded · click to open`:`Part of ${span} folded · click to open`}</span><i></i>`;
+        list.push({k:pfPos(...f.a)+.5,n:bar})});
+      list.sort((a,b)=>a.k-b.k);let prev=null;list.forEach(({n})=>{if(!n.isConnected||n.classList.contains('pgc')||n.classList.contains('pfb')){if(prev)prev.after(n);else box.prepend(n)}prev=n})}}
+  pane.querySelectorAll('.pfmk').forEach(e=>e.remove());
+  if(pfPend&&pfPend.doc===doc){const el=orig[pfPend.e[0]-1];if(el)el.insertAdjacentHTML('beforeend',`<div class="pfmk" style="top:${pfPend.e[1]*z}px"><span>Fold starts here</span></div>`)}}
+function pfEnds(ps){const ks=Object.keys(ps.pages).map(Number).sort((a,b)=>a-b),f=ks[0],l=ks[ks.length-1];
+  return {doc:ps.doc,s:[f,Math.max(0,Math.min(...ps.pages[f].map(r=>r[1]))-3)],e:[l,Math.max(...ps.pages[l].map(r=>r[1]+r[3]))+3]}}
+function pfRedraw(){document.querySelectorAll('.pane[data-mode="pages"]').forEach(p=>{if(p.querySelector('.pages'))pfApply(p)})}
+function pfFrom(ps){pfPend=pfEnds(ps);getSelection().removeAllRanges();$('#ptb').style.display='none';pfRedraw();
+  toast('Now select where the fold should end, then choose Fold to here',9000,['Cancel',pfCancel])}
+function pfCancel(){pfPend=null;pfRedraw()}
+function pfTo(ps){const A=pfPend,B=pfEnds(ps);if(!A||A.doc!==B.doc)return;let a,b;
+  if(pfPos(...B.s)>=pfPos(...A.e))a=A.e,b=B.s;else if(pfPos(...A.s)>=pfPos(...B.e))a=B.e,b=A.s;else return toast('Select a passage that does not overlap the first one');
+  if(pfPos(...b)-pfPos(...a)<6)return toast('There is nothing to fold between these passages');
+  snap();S.pfold=S.pfold||{};S.pfold[A.doc]=(S.pfold[A.doc]||[]).concat([[a[0],Math.round(a[1]*10)/10,b[0],Math.round(b[1]*10)/10]]);pfPend=null;
+  getSelection().removeAllRanges();$('#ptb').style.display='none';renderDocs();save();toast('Folded. Click the fold bar to open it.',5000,['Undo',doUndo])}
+/* Open the folds that overlap from..to (positions); auto folds turn "only marked pages" off */
+function pfOpen(doc,f){snap();if(f.auto&&S.pmk)delete S.pmk[doc];const a=pfPos(...f.a),b=pfPos(...f.b);
+  if(S.pfold&&S.pfold[doc]){S.pfold[doc]=S.pfold[doc].filter(u=>pfPos(u[2],u[3])<a-1||pfPos(u[0],u[1])>b+1);if(!S.pfold[doc].length)delete S.pfold[doc]}}
+function pfReveal(pane,n){const el=pane.querySelector(`.pg[data-pg="${n}"]`);if(!el||!el.classList.contains('pfh'))return;
+  const H=[0,...[...pane.querySelectorAll('.pg:not(.pgc)')].map(p=>+p.dataset.h)],f=pfAll(pane,H).find(f=>pfPos(...f.a)<=pfPos(n,0)+1&&pfPos(...f.b)>=pfPos(n,0));if(!f)return;
+  pfOpen(pane.dataset.doc,f);refreshAnn(pane);save();toast(`Opened the fold to show page ${n}`,5000,['Undo',doUndo])}
+function pfStep(pane,d){let n=curPage(pane);for(let k=n+d;k>=1&&k<=pane._n;k+=d){const el=pane.querySelector(`.pg[data-pg="${k}"]`);if(el&&!el.classList.contains('pfh'))return k}return n}
+function pfTb(ps){const b=$('#ptb [data-pf]');if(b)b.hidden=!(pfPend&&pfPend.doc===ps.doc)}
+function pfItems(ps){return pfPend&&pfPend.doc===ps.doc?[0,{label:'Fold to here',fn:()=>pfTo(ps)},{label:'Cancel the fold',fn:pfCancel}]:[0,{label:'Fold from here…',fn:()=>pfFrom(ps)}]}
+function pfPaneItems(pane){const doc=pane.dataset.doc,on=!!(S.pmk&&S.pmk[doc]),has=!!(S.pfold&&S.pfold[doc]&&S.pfold[doc].length);
+  return [{label:'Show only marked pages',on,fn:()=>{if(!on&&!pfMarked(DOC[doc]).size)return toast('No page has marks or quotes yet');snap();S.pmk=S.pmk||{};if(on)delete S.pmk[doc];else S.pmk[doc]=true;renderDocs();save()}},
+    ...(has?[{label:'Open all folds',fn:()=>{snap();delete S.pfold[doc];renderDocs();save()}}]:[])]}
+$('#ptb [data-pa="more"]').insertAdjacentHTML('beforebegin','<button data-pf class="pfto" hidden title="Fold away everything between the first passage and this one">Fold to here</button>');
+$('#ptb [data-pa="more"]').title='More: underline, strike through, fold';
+$('#ptb').addEventListener('click',e=>{if(!e.target.closest('[data-pf]')||!psel)return;const ps=psel;psel=null;pfTo(ps)});
+docs.addEventListener('click',e=>{const b=e.target.closest('.pfb');if(!b)return;const pane=b.closest('.pane');pfOpen(pane.dataset.doc,b._f);renderDocs();save()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&pfPend){pfCancel();toast('Fold cancelled')}});
+/* ---------- passage links and all marks ---------- */
+/* Passage links: S.plinks=[{id,a,b}], each end a text anchor r (plus pg and rects when made on a PDF page). A chain marker shows at both ends. */
+let plPend=null;
+const PLG='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M7 9.2a2.6 2.6 0 0 0 3.7.1l2.2-2.2a2.6 2.6 0 0 0-3.7-3.7l-.9.9M9 6.8a2.6 2.6 0 0 0-3.7-.1L3.1 8.9a2.6 2.6 0 0 0 3.7 3.7l.9-.9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>';
+const plAll=()=>(S.plinks||[]).filter(L=>L&&L.a&&L.b&&DOC[L.a.doc]&&DOC[L.b.doc]);
+const plR=e=>({doc:e.doc,p0:e.p0,o0:e.o0,p1:e.p1,o1:e.o1});
+const plSame=(x,y)=>x.doc===y.doc&&x.p0===y.p0&&x.o0===y.o0&&x.p1===y.p1&&x.o1===y.o1;
+const plPg=e=>e.pg||DOC[e.doc]?.p[e.p0]?.pg||null;
+function plEndFromPs(ps){const r=mapText(DOC[ps.doc],ps.first,ps.text);if(!r){toast('This text could not be matched to the document text. Try a shorter selection, or use Text view.',5000);return null}return {...r,pg:ps.first,rects:ps.pages[ps.first]}}
+function plItems(mk){return plPend?[{label:'Link here',fn:()=>{const e=mk();if(e)plFinish(e)}},{label:'Cancel linking',fn:plCancel}]:[{label:'Link to another passage…',fn:()=>{const e=mk();if(e)plStart(e)}}]}
+function plHint(){let h=$('#plh');if(!plPend){h?.remove();document.body.classList.remove('plinking');return}document.body.classList.add('plinking');
+  if(!h){h=document.createElement('div');h.id='plh';h.setAttribute('role','status');document.body.appendChild(h)}
+  h.innerHTML=`${PLG}<span><b>Now select the passage to link to.</b> Any document; switch tabs if you need to. Then choose Link here.</span><button class="btn" data-plx>Cancel</button>`;h.querySelector('[data-plx]').onclick=plCancel}
+function plStart(e){plPend=e;getSelection().removeAllRanges();tb.style.display='none';$('#ptb').style.display='none';cur=null;plHint()}
+function plCancel(){plPend=null;plHint()}
+function plFinish(e){const a=plPend;if(!a)return;if(plSame(plR(a),plR(e)))return toast('Select a different passage to link to');
+  snap();(S.plinks=S.plinks||[]).push({id:uid(),a,b:e});plPend=null;plHint();getSelection().removeAllRanges();tb.style.display='none';$('#ptb').style.display='none';cur=null;renderDocs();save();
+  toast('Passages linked. Click the chain in the margin to go from one to the other.',6000,['Undo',doUndo])}
+function plRemove(id){snap();S.plinks=(S.plinks||[]).filter(L=>L.id!==id);renderDocs();save();toast('Link removed',6000,['Undo',doUndo])}
+function plTip(L,k){const to=L[k==='a'?'b':'a'],t=rtext(plR(to)).replace(/\s+/g,' ');return `Linked to ${cite(plR(to))}: “${t.length>140?t.slice(0,140)+'…':t}”\nClick to open it. Right-click to remove the link.`}
+const plBtn=(L,k,style)=>`<button class="plm" data-plk="${L.id}" data-end="${k}" style="${style}" title="${esc(plTip(L,k))}" aria-label="Linked passage: open the other end">${PLG}</button>`;
+function plEnds(doc){const out=[];for(const L of plAll())for(const k of ['a','b'])if(L[k].doc===doc)out.push([L,k]);return out}
+function plDecorate(){document.querySelectorAll('#docs .pane[data-mode="text"]').forEach(pane=>{const sc=pane.querySelector('.sc'),n=new Map();
+  for(const [L,k] of plEnds(pane.dataset.doc)){const p=sc.querySelector(`[data-p="${L[k].p0}"]`);if(!p)continue;const i=n.get(p)||0;n.set(p,i+1);
+    p.insertAdjacentHTML('beforeend',plBtn(L,k,`top:${3+(p.querySelector('.mm')?27:0)+i*26}px`))}})}
+function plPageMarks(pane){pane.querySelectorAll('.pg .plm').forEach(x=>x.remove());const n=new Map();
+  for(const [L,k] of plEnds(pane.dataset.doc)){const e=L[k],pg=plPg(e),el=pg&&pane.querySelector(`.pg[data-pg="${pg}"]`);if(!el)continue;
+    let top;if(e.rects&&e.rects[0]&&e.pg===pg)top=`max(36px,calc(${(e.rects[0][1]/(+el.dataset.h||1)*100).toFixed(2)}% - 2px))`;else{const i=n.get(pg)||0;n.set(pg,i+1);top=36+i*28+'px'}
+    el.insertAdjacentHTML('beforeend',plBtn(L,k,'top:'+top))}}
+{const rd=renderDocs;renderDocs=function(){const v=rd.apply(this,arguments);try{plDecorate()}catch(e){console.error(e)}return v}}
+{const pm=pageMarkers;pageMarkers=function(pane){const v=pm.apply(this,arguments);try{if(DOC[pane.dataset.doc])plPageMarks(pane)}catch(e){console.error(e)}return v}}
+function plPane(doc,from){const n=S.split&&S.docs.length>1?2:1;for(let i=0;i<n;i++)if(S.panes[i]===doc)return i;
+  if(S.docs.length>1){S.split=true;const pi=from===0?1:0;S.panes[pi]=doc;return pi}S.panes[0]=doc;return 0}
+function plShow(e,pi){if(S.spf<=0)setLay(.5,true);S.marked[pi]=false;const d=DOC[e.doc];
+  if(!isPages(d))S.fold[e.doc]=(S.fold[e.doc]||[]).filter(f=>f[1]<e.p0||f[0]>e.p1);renderDocs();save();
+  const pane=document.querySelector(`.pane[data-pi="${pi}"]`);if(!pane)return;const fl=x=>{x.classList.remove('flash');void x.offsetWidth;x.classList.add('flash')};
+  if(isPages(d)){pane._jump=plPg(e)||1;jumpIfReady(pane);let t=0;const w=()=>{if(!pane._ready||pane._jump){if(++t<80)setTimeout(w,100);return}
+      const pg=pane.querySelector(`.pg[data-pg="${plPg(e)||1}"]`),svg=pg&&pg.querySelector('svg.an');if(!svg)return;
+      if(e.rects&&e.pg===+pg.dataset.pg){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','plf');g.innerHTML=e.rects.map(r=>`<rect x="${r[0]-2}" y="${r[1]-2}" width="${r[2]+4}" height="${r[3]+4}" rx="2"/>`).join('');svg.appendChild(g);setTimeout(()=>g.remove(),1800);
+        const y=e.rects[0][1]/(+pg.dataset.h||1)*pg.offsetHeight;pane.querySelector('.sc').scrollTo({top:pg.offsetTop+y-pane.querySelector('.sc').clientHeight*.35,behavior:'instant'})}};w();return}
+  const sc=pane.querySelector('.sc'),els=[];for(let i=e.p0;i<=e.p1;i++){const x=sc.querySelector(`[data-p="${i}"]`);if(x)els.push(x)}if(!els.length)return;
+  els[0].scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});els.forEach(fl)}
+function plOpen(id,k,from){const L=plAll().find(x=>x.id===id);if(!L)return;const to=L[k==='a'?'b':'a'];plShow(to,plPane(to.doc,from))}
+function plBoth(L){if(S.spf<=0)setLay(.5,true);const a=L.a,b=L.b;let pa=0;S.panes[0]=a.doc;if(a.doc!==b.doc&&S.docs.length>1){S.split=true;S.panes[1]=b.doc}
+  plShow(a,pa);if(a.doc!==b.doc&&S.docs.length>1)plShow(b,1);else plShow(b,0)}
+tb.insertAdjacentHTML('afterbegin','<button data-a="plk" class="plk" title="Link the passage you chose to this one">'+PLG+' Link here</button>');
+$('#ptb').insertAdjacentHTML('afterbegin','<button data-pa="plk" class="plk" title="Link the passage you chose to this one">'+PLG+' Link here</button>');
+tb.addEventListener('click',e=>{if(!e.target.closest('[data-a=plk]'))return;e.stopImmediatePropagation();if(cur)plFinish({...cur})},true);
+$('#ptb').addEventListener('click',e=>{if(!e.target.closest('[data-pa=plk]'))return;e.stopImmediatePropagation();const ps=psel;psel=null;if(!ps)return;const end=plEndFromPs(ps);if(end)plFinish(end)},true);
+docs.addEventListener('click',e=>{const m=e.target.closest('.plm');if(!m)return;e.preventDefault();e.stopPropagation();plOpen(m.dataset.plk,m.dataset.end,+m.closest('.pane').dataset.pi)},true);
+docs.addEventListener('contextmenu',e=>{const m=e.target.closest('.plm');if(!m)return;e.preventDefault();e.stopPropagation();const pi=+m.closest('.pane').dataset.pi;
+  popMenu([{label:'Open the linked passage',fn:()=>plOpen(m.dataset.plk,m.dataset.end,pi)},{label:'Show both side by side',fn:()=>{const L=plAll().find(x=>x.id===m.dataset.plk);if(L)plBoth(L)}},0,{label:'Remove link',fn:()=>plRemove(m.dataset.plk)}],{x:e.clientX,y:e.clientY})},true);
+docs.addEventListener('pointerdown',e=>{if(e.target.closest('.plm'))e.stopPropagation()},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&plPend&&$('#menu').style.display!=='block'&&$('#md').style.display!=='grid')plCancel()});
+
+/* All marks: every highlight, PDF mark and passage link across the project, grouped by document */
+function amRows(){const rows=[];
+  for(const h of S.hl||[]){if(!DOC[h.doc])continue;const r=plR(h),nm=(HLN.find(x=>x[1]===h.c)||['Yellow'])[0];
+    rows.push({doc:h.doc,kind:'Highlight',col:nm,sw:`var(--h${h.c||1})`,at:cite(r),text:rtext(r),k:DOC[h.doc].p[h.p0]?.pg||0,o:h.p0,go:()=>goSource(r),q:()=>{makeEx(r);toast('Quoted into the notes')}})}
+  for(const [doc,list] of Object.entries(S.ann||{})){if(!DOC[doc])continue;for(const a of list){const lq=liveQ(a);
+    rows.push({doc,kind:TNAME[a.t]||'Mark',col:CNAME[a.c]||'',sw:COLORS[a.c]||COLORS[0],at:'Page '+a.pg,text:a.text||'',k:a.pg,o:a.y||a.y1||a.rects?.[0]?.[1]||0,go:()=>amAnn(doc,a),
+      q:QTXT(a)?(lq?()=>showQ(lq):()=>{if(quotePdf(doc,a.pg,a.text,()=>[a]))toast('Quoted into the notes')}):null,ql:lq?'Show in notes':null})}}
+  for(const L of plAll()){const ta=rtext(plR(L.a)).replace(/\s+/g,' '),tb2=rtext(plR(L.b)).replace(/\s+/g,' ');
+    rows.push({doc:L.a.doc,kind:'Link',col:'',sw:'',at:cite(plR(L.a))+' ↔ '+cite(plR(L.b)),text:`“${ta.slice(0,160)}” ↔ “${tb2.slice(0,160)}”`,k:plPg(L.a)||0,o:L.a.p0,go:()=>plBoth(L),rm:()=>plRemove(L.id)})}
+  const di=d=>S.docs.findIndex(x=>x.id===d);return rows.sort((x,y)=>di(x.doc)-di(y.doc)||x.k-y.k||x.o-y.o)}
+function amAnn(doc,a){const d=DOC[doc];if(S.spf<=0)setLay(.5,true);let pi=[0,1].find(i=>(i===0||S.split&&S.docs.length>1)&&S.panes[i]===doc);if(pi==null){pi=0;S.panes[0]=doc}
+  if(d.pdf&&!isPages(d))S.view[doc]='pages';S.marked[pi]=false;S.asel={doc,id:a.id};renderDocs();save();const pane=document.querySelector(`.pane[data-pi="${pi}"]`);if(!pane)return;
+  if(!isPages(d)){const r=mapText(d,a.pg,a.text||'');if(r)goSource(r);return}pane._jump=a.pg;jumpIfReady(pane)}
+const amF={kind:new Set(),col:new Set(),q:''};
+function allMarks(){closeMenu();const rows=amRows(),kinds=[...new Set(rows.map(r=>r.kind))],cols=[...new Map(rows.filter(r=>r.col).map(r=>[r.col,r.sw])).entries()];
+  amF.kind=new Set([...amF.kind].filter(k=>kinds.includes(k)));amF.col=new Set([...amF.col].filter(c=>cols.some(x=>x[0]===c)));
+  const chip=(t,v,on,sw)=>`<button class="amc" data-${t}="${esc(v)}" aria-pressed="${on}">${sw?`<i style="background:${sw}"></i>`:''}${esc(v)}</button>`;
+  modal('All marks',rows.length?`<div class="amh"><input id="amq" type="search" placeholder="Search marks" aria-label="Search marks" value="${esc(amF.q)}"><div class="amcs" role="group" aria-label="Filter by type">${kinds.map(k=>chip('ak',k,amF.kind.has(k))).join('')}</div>${cols.length?`<div class="amcs" role="group" aria-label="Filter by colour">${cols.map(([c,sw])=>chip('ac',c,amF.col.has(c),sw)).join('')}</div>`:''}</div><div id="aml"></div>`:'<p class="txt">No marks yet. Highlight text, mark a PDF page, or link two passages, and they will all be listed here.</p>',
+    [...(rows.length?[['Save list as Markdown',()=>saveFile(safeName(S.name)+' marks.md',amMD())],['Copy',async()=>{try{await navigator.clipboard.writeText(amMD());toast('List copied')}catch(e){toast('Copy was blocked.')}}]]:[]),['Close',close]]);
+  if(!rows.length)return;amDraw();const q=$('#amq');q.oninput=()=>{amF.q=q.value;amDraw()};q.focus();
+  $('#mdB').onclick=e=>{const c=e.target.closest('.amc');if(c){const [set,v]=c.dataset.ak!=null?[amF.kind,c.dataset.ak]:[amF.col,c.dataset.ac];set.has(v)?set.delete(v):set.add(v);c.setAttribute('aria-pressed',set.has(v));amDraw();return}
+    const b=e.target.closest('[data-ri]');if(!b)return;const r=$('#aml')._rows[+b.dataset.ri];if(!r)return;
+    if(b.dataset.x==='q'){r.q();amDraw()}else if(b.dataset.x==='rm'){r.rm();amDraw()}else{close();r.go()}}}
+function amVis(){const ws=amF.q.toLowerCase().split(/\s+/).filter(Boolean);return amRows().filter(r=>(!amF.kind.size||amF.kind.has(r.kind))&&(!amF.col.size||amF.col.has(r.col))&&ws.every(w=>(r.text+' '+r.at+' '+r.kind+' '+r.col+' '+DOC[r.doc].title).toLowerCase().includes(w)))}
+function amDraw(){const l=$('#aml');if(!l)return;const rows=amVis();l._rows=rows;let h='',last=null;
+  rows.forEach((r,i)=>{if(r.doc!==last){if(last!=null)h+='</ul>';h+=`<h4 class="amd">${esc(DOC[r.doc].title)}</h4><ul class="aml">`;last=r.doc}
+    h+=`<li><button class="amj" data-ri="${i}" title="Go to this mark">${r.sw?`<i class="amsw" style="background:${r.sw}"></i>`:`<i class="amsw amlk">${PLG}</i>`}<span><small>${esc(r.at)} · ${esc(r.kind)}${r.col?', '+esc(r.col.toLowerCase()):''}</small>${esc(r.text.replace(/\s+/g,' ').slice(0,300))||'<span style="color:var(--mut)">No text</span>'}</span></button>${r.q?`<button class="btn amb" data-ri="${i}" data-x="q">${esc(r.ql||'Quote into notes')}</button>`:''}${r.rm?`<button class="btn amb" data-ri="${i}" data-x="rm">Remove link</button>`:''}</li>`});
+  l.innerHTML=rows.length?h+'</ul>':'<p class="txt">No marks match.</p>'}
+function amMD(){const L=['# Marks: '+S.name,''];let last=null;amVis().forEach(r=>{if(r.doc!==last){L.push('','## '+DOC[r.doc].title);last=r.doc}L.push(`- ${r.kind}${r.col?' ('+r.col.toLowerCase()+')':''}, ${r.at}: ${r.text.replace(/\s+/g,' ')}`)});return L.join('\n')+'\n'}
+
 /* ---------- menus, dialogs ---------- */
 /* one small menu for everything: the main menu, document options, cards, selections */
 function popMenu(items,at){const m=$('#menu');if(m.style.display==='block'&&at&&at.nodeType&&m._owner===at){closeMenu();return}
@@ -968,8 +1348,8 @@ $('#bFile').onclick=e=>{e.stopPropagation();popMenu(MENU(),$('#bFile'))};
 function toggleSplit(){if(S.docs.length<2)return toast('Add a second document to compare two side by side');S.split=!S.split;if(S.split&&S.panes[1]===S.panes[0])S.panes[1]=S.docs.find(d=>d.id!==S.panes[0]).id;renderDocs();save()}
 function paneItems(pane){const pi=+pane.dataset.pi,d=DOC[pane.dataset.doc];if(!d)return [];const pages=isPages(d),setView=v=>()=>{S.view[d.id]=v;S.asel=null;closeAE(true);renderDocs();save()};
   return [...(d.pdf?[{label:'Show as pages',on:pages,fn:setView('pages')},{label:'Show as plain text',on:!pages,fn:setView('text')},0]:[]),
-    ...(pages?[{label:'List marks and comments…',fn:()=>commentsDlg(pane)},{label:'Save PDF with marks',fn:()=>savePdf(d.id)}]:[{label:'Show only marked text',on:!!S.marked[pi],fn:()=>{S.marked[pi]=!S.marked[pi];renderDocs();save()}}]),
-    {label:'Compare with another document',on:!!(S.split&&S.docs.length>1),fn:toggleSplit},0,{label:'Remove from project',fn:()=>removeDoc(d.id)}]}
+    ...(pages?[{label:'List marks and comments…',fn:()=>commentsDlg(pane)},{label:'Save PDF with marks',fn:()=>savePdf(d.id)},...pfPaneItems(pane)]:[{label:'Show only marked text',on:!!S.marked[pi],fn:()=>{S.marked[pi]=!S.marked[pi];renderDocs();save()}}]),
+    {label:'All marks in the project…',fn:allMarks},{label:'Compare with another document',on:!!(S.split&&S.docs.length>1),fn:toggleSplit},0,{label:'Remove from project',fn:()=>removeDoc(d.id)}]}
 $('#menu').addEventListener('keydown',e=>{const it=[...$('#menu').querySelectorAll('.mi')],k=it.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();it[(k+1)%it.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();it[(k-1+it.length)%it.length].focus()}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,[data-mb]'))closeMenu()});
 function modal(t,body,btns){$('#mdT').textContent=t;$('#mdB').innerHTML=body;const f=$('#mdF');f.innerHTML='';btns.forEach(([l,fn])=>{const b=document.createElement('button');b.className='btn';b.textContent=l;b.onclick=fn;f.appendChild(b)});$('#md').style.display='grid';f.lastChild.focus()}
@@ -994,6 +1374,11 @@ const help=()=>modal('How to use Fluid Reader',`<ul>
 <li><b>Notebook:</b> your notes and quotes read top to bottom like a page. + Heading adds a heading; press Enter in a heading to start a note under it. Drag the ⠿ handle to move an item, or press <kbd class="k">Alt+Shift+↑</kbd> / <kbd class="k">↓</kbd>. New items go just below the one you selected. The numbers in the document's margin show where notes and quotes come from; click one to see them.</li>
 <li><b>Quote:</b> select text and choose Quote, or drag it onto the notes. The quote keeps its citation; click the citation to go back to the source.</li>
 <li><b>PDF highlights to notes:</b> drag a highlight from the page into the notebook or onto the board, or click it and choose Quote into notes. Quoting from a PDF also highlights the passage. A highlight that is in your notes has a dotted outline; click it and choose Show in notes to find the quote.</li>
+<li><b>Living quotes:</b> point at a quote to grow or trim it by a sentence at the start or end. Rest the pointer on its citation to read the passage around it; click the citation to go there and see the quoted words flash.</li>
+<li><b>Board tools:</b> drag the round handle on a card to another card to link them; click a link line to remove it. Shift+drag on empty space (or Ctrl+click cards) to select several, then group, line up or delete them. Press F to show all cards.</li>
+<li><b>Fold PDF pages:</b> select a passage, choose Fold from here… (right-click or ⋯), then select a later passage and choose Fold to here. Everything between is folded away, even mid-page. Click the fold bar to open it. Document options ⋯ has Show only marked pages.</li>
+<li><b>Link two passages:</b> select a passage, right-click (or ⋯) and choose Link to another passage. Then select the other passage, in any document, and choose Link here. A chain appears in the margin at both ends; click it to open the other end beside this one, right-click it to remove the link.</li>
+<li><b>All marks:</b> ⋯ beside the tabs, All marks in the project (or <kbd class="k">Ctrl+K</kbd>, All marks) lists every highlight, PDF mark and passage link in the project, by document. Filter by type or colour, search, click a row to go there, or quote it into the notes.</li>
 <li><b>Comment:</b> select text and choose Comment to write a note tied to it. To tie a note to more passages, choose Link to… in the note's ⋯ menu, then select text and choose Attach to note.</li>
 <li><b>Highlight:</b> select text and choose Highlight. The ⋯ next to it has the colours, Remove highlight and Fold the text in between. Right-click a selection for every option.</li>
 <li><b>PDF pages:</b> the toolbar has Select, Highlight, Note, a ▾ for more tools (underline, strike, text, box, arrow, pen) and the colour. Page number and zoom are at the bottom of the page; <kbd class="k">Ctrl</kbd> + scroll zooms. With Select, click a mark to recolour, edit or delete it.</li>
@@ -1012,7 +1397,7 @@ function cpAll(){const A=(label,fn,hint,kw)=>({label,fn,kind:hint||'Command',kw:
     A('Show notes as a notebook',()=>{notesOn();setWsv('nb')},'Command','view list page'),A('Show notes as a board',()=>{notesOn();setWsv('board')},'Command','view cards'),
     A('Make the document bigger',()=>setLay(LAY.doc,true),'Layout · Alt+1','layout'),A('Half and half',()=>setLay(.5,true),'Layout · Alt+2','layout both'),A('Make the notes bigger',()=>setLay(LAY.notes,true),'Layout · Alt+3','layout'),
     A(document.body.classList.contains('focus')?'Leave focus mode':'Focus mode',toggleFocus,'Command · Ctrl+.','distraction full screen'),
-    A('Search all documents',()=>{$('#q').focus()},'Command · Ctrl+F','find'),A('New project',newProject,'Project'),A('Restore an earlier version…',restoreDlg,'Project','backup history version'),
+    A('Search all documents',()=>{$('#q').focus()},'Command · Ctrl+F','find'),A('All marks…',allMarks,'Command','highlights list every mark link comments documents'),A('New project',newProject,'Project'),A('Restore an earlier version…',restoreDlg,'Project','backup history version'),
     A('Load the sample project',()=>MENU().find(x=>x&&/sample/.test(x.label)).fn(),'Project'),A('Help',help,'Command · F1','keys shortcuts'),A('Undo',doUndo,'Command · Ctrl+Z'),A('Redo',doRedo,'Command · Ctrl+Y')];
   const heads=S.groups.map(g=>A(g.name||'Untitled heading',()=>goHeading(g.id),'Heading'));
   const docs=S.docs.map(d=>A(d.title,()=>{if(S.spf<=0)setLay(.5,true);S.panes[0]=d.id;renderDocs();save()},'Document',d.short));
@@ -1154,8 +1539,8 @@ async function drawPage(pane,div){if(div._done)return;div._done=1;const pdf=pane
     const eoc=document.createElement('div');eoc.className='endOfContent';tl.append(eoc);
     tl.addEventListener('mousedown',()=>eoc.classList.add('active'));document.addEventListener('mouseup',()=>eoc.classList.remove('active'))}
   catch(e){console.error(e);div._done=0}}
-function curPage(pane){const sc=pane.querySelector('.sc'),line=sc.scrollTop+sc.clientHeight*.3;let n=1;for(const p of pane.querySelectorAll('.pg')){if(p.offsetTop<=line)n=+p.dataset.pg;else break}return n}
-function scrollToPage(pane,n,flash){const el=pane.querySelector(`.pg[data-pg="${n}"]`);if(!el)return;pane.querySelector('.sc').scrollTo({top:el.offsetTop-12,behavior:'instant'});
+function curPage(pane){const sc=pane.querySelector('.sc'),line=sc.scrollTop+sc.clientHeight*.3;let n=1;for(const p of pane.querySelectorAll('.pg:not(.pfh)')){if(p.offsetTop+(+p.dataset.ct||0)<=line)n=+p.dataset.pg;else break}return n}
+function scrollToPage(pane,n,flash){pfReveal(pane,n);const el=pane.querySelector(`.pg[data-pg="${n}"]`);if(!el)return;pane.querySelector('.sc').scrollTo({top:el.offsetTop+(+el.dataset.ct||0)-12,behavior:'instant'});
   if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}updatePageNo(pane)}
 function jumpIfReady(pane){if(pane._jump&&pane._ready){const n=Math.min(pane._n,Math.max(1,pane._jump));pane._jump=0;scrollToPage(pane,n,true)}}
 function updatePageNo(pane){if(!pane._n)return;const i=pane.querySelector('.pgi');if(i&&document.activeElement!==i)i.value=curPage(pane);
@@ -1178,7 +1563,7 @@ function annSVG(a,sel){const c=COLORS[a.c]||COLORS[0],cls=`a${sel?' sel':''}`,hi
     case 'text':{const lines=(a.text||'').split('\n'),s=a.size||13,w=Math.max(40,...lines.map(l=>l.length*s*.52));
       return `<g class="${cls}" data-a="${a.id}"><rect x="${a.x-2}" y="${a.y-2}" width="${w+4}" height="${lines.length*s*1.25+6}" fill="#fff" fill-opacity="${a.text?.01:.6}" stroke="${a.text?'none':'#2346ff'}" stroke-dasharray="3 2"/><text font-family="Helvetica, Arial, sans-serif" font-size="${s}" fill="${inkCol(a)}">${lines.map((l,i)=>`<tspan x="${a.x}" y="${a.y+s+i*s*1.25}">${esc(l)}</tspan>`).join('')}</text></g>`}}
   return ''}
-function refreshAnn(pane){pageMarkers(pane);const list=S.ann[pane.dataset.doc]||[];pane.querySelectorAll('.pg').forEach(pg=>{const n=+pg.dataset.pg;pg.querySelector('svg.an').innerHTML=list.filter(a=>a.pg===n).map(a=>annSVG(a,S.asel&&S.asel.id===a.id)).join('')})}
+function refreshAnn(pane){pfApply(pane);pageMarkers(pane);const list=S.ann[pane.dataset.doc]||[];pane.querySelectorAll('.pg').forEach(pg=>{const n=+pg.dataset.pg;pg.querySelector('svg.an').innerHTML=list.filter(a=>a.pg===n).map(a=>annSVG(a,S.asel&&S.asel.id===a.id)).join('')})}
 function annChanged(){renderDocs();save()}
 function addAnn(doc,a){(S.ann[doc]=S.ann[doc]||[]).push(a);annChanged()}
 /* Linking PDF marks to the notes: a quote made from a mark (or from selected PDF text) keeps a link both ways */
@@ -1208,8 +1593,8 @@ docs.addEventListener('click',e=>{if(hdClick&&e.target.closest('svg.an')){e.stop
 function delAnn(doc,id){snap();S.ann[doc]=(S.ann[doc]||[]).filter(a=>a.id!==id);if(S.asel&&S.asel.id===id)S.asel=null;closeAE(true);annChanged();toast('Mark deleted',6000,['Undo',doUndo])}
 function toPt(svg,e){const b=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;return {x:(e.clientX-b.left)/b.width*vb.width,y:(e.clientY-b.top)/b.height*vb.height}}
 function selRects(){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return null;const rg=s.getRangeAt(0),st=rg.startContainer,el=st.nodeType===1?st:st.parentElement,pg0=el&&el.closest('.pg');
-  if(!pg0||!pg0.closest('.pages'))return null;const pane=pg0.closest('.pane'),pgs=[...pane.querySelectorAll('.pg')].map(p=>({p,b:p.getBoundingClientRect()})),out={};
-  for(const r of rg.getClientRects()){if(r.width<1||r.height<1)continue;const cx=r.left+r.width/2,cy=r.top+r.height/2,hit=pgs.find(o=>cy>=o.b.top&&cy<=o.b.bottom&&cx>=o.b.left&&cx<=o.b.right);if(!hit)continue;
+  if(!pg0||!pg0.closest('.pages'))return null;const pane=pg0.closest('.pane'),pgs=[...pane.querySelectorAll('.pg:not(.pfh)')].map(p=>({p,b:p.getBoundingClientRect(),v:pfVis(p)})),out={};
+  for(const r of rg.getClientRects()){if(r.width<1||r.height<1)continue;const cx=r.left+r.width/2,cy=r.top+r.height/2,hit=pgs.find(o=>cy>=o.v[0]&&cy<=o.v[1]&&cx>=o.b.left&&cx<=o.b.right);if(!hit)continue;
     const k=(+hit.p.dataset.w)/hit.b.width;if(Math.min(r.height,r.width)*k>60)continue;(out[hit.p.dataset.pg]=out[hit.p.dataset.pg]||[]).push([(r.left-hit.b.left)*k,(r.top-hit.b.top)*k,r.width*k,r.height*k])}
   for(const k in out){const m=[];const vt=r=>r[3]>r[2]*1.5;out[k].sort((a,b)=>vt(a)-vt(b)||(vt(a)?a[0]-b[0]||a[1]-b[1]:a[1]-b[1]||a[0]-b[0])).forEach(r=>{const l=m[m.length-1];if(l&&vt(l)===vt(r)&&(vt(r)?Math.abs(l[0]-r[0])<2.5&&r[1]<=l[1]+l[3]+3:Math.abs(l[1]-r[1])<2.5&&r[0]<=l[0]+l[2]+3)){const x2=Math.max(l[0]+l[2],r[0]+r[2]),y2=Math.max(l[1]+l[3],r[1]+r[3]);l[1]=Math.min(l[1],r[1]);l[2]=x2-l[0];l[3]=y2-l[1]}else m.push([...r])});out[k]=m}
   if(!Object.keys(out).length)return null;return {pane,doc:pane.dataset.doc,pages:out,text:s.toString(),rect:rg.getBoundingClientRect(),first:+Object.keys(out)[0]}}
@@ -1222,10 +1607,10 @@ function markup(t,ps){snap();const made=[];for(const [k,rects] of Object.entries
   toast(t==='hl'?'Highlighted':t==='ul'?'Underlined':'Struck through',4000,['Quote into notes',()=>{if(quotePdf(ps.doc,ps.first,ps.text,()=>made.filter(a=>(S.ann[ps.doc]||[]).includes(a))))toast('Quoted into the notes')}])}
 let psel=null;
 function pageSel(){const ps=selRects();if(!ps)return;if(['hl','ul','st'].includes(S.tool))return markup(S.tool,ps);
-  if(S.tool!=='select')return;psel=ps;const t=$('#ptb');t.style.display='flex';const w=t.offsetWidth,h=t.offsetHeight;let x=ps.rect.left+ps.rect.width/2-w/2,y=ps.rect.top-h-10;if(y<8)y=ps.rect.bottom+10;
+  if(S.tool!=='select')return;psel=ps;const t=$('#ptb');pfTb(ps);t.style.display='flex';const w=t.offsetWidth,h=t.offsetHeight;let x=ps.rect.left+ps.rect.width/2-w/2,y=ps.rect.top-h-10;if(y<8)y=ps.rect.bottom+10;
   t.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';t.style.top=Math.min(innerHeight-h-8,y)+'px'}
 $('#ptb').addEventListener('pointerdown',e=>e.preventDefault());
-function pageItems(ps,all){const go=a=>()=>pageAct(a,ps);return [...(all?[{label:'Quote into notes',fn:go('ex')},{label:'Comment',fn:go('cm')},0,{label:'Highlight',fn:go('hl')}]:[]),{label:'Underline',fn:go('ul')},{label:'Strike through',fn:go('st')}]}
+function pageItems(ps,all){const go=a=>()=>pageAct(a,ps);return [...(all?[{label:'Quote into notes',fn:go('ex')},{label:'Comment',fn:go('cm')},0,{label:'Highlight',fn:go('hl')}]:[]),{label:'Underline',fn:go('ul')},{label:'Strike through',fn:go('st')},...pfItems(ps),0,...plItems(()=>plEndFromPs(ps))]}
 $('#ptb').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||!psel)return;const a=b.dataset.pa,ps=psel;if(a==='more')return popMenu(pageItems(ps),b);psel=null;pageAct(a,ps)});
 function pageAct(a,ps){
   if(a==='ex'){$('#ptb').style.display='none';if(quotePdf(ps.doc,ps.first,ps.text,()=>newHl(ps))){getSelection().removeAllRanges();toast('Quoted into the notes and highlighted')}}
@@ -1237,7 +1622,7 @@ function pageClick(e,pane){const t=e.target;
   const tl=t.closest('button[data-tool]');if(tl){S.tool=tl.dataset.tool;S.asel=null;closeAE(true);renderDocs();save();return true}
   const co=t.closest('[data-colopen]');if(co){const l=co.nextElementSibling;l.hidden=!l.hidden;co.setAttribute('aria-expanded',!l.hidden);return true}
   const c=t.closest('[data-col]');if(c){S.color=+c.dataset.col;renderDocs();save();return true}
-  const pn=t.closest('[data-pn]');if(pn){scrollToPage(pane,Math.min(pane._n,Math.max(1,curPage(pane)+ +pn.dataset.pn)));return true}
+  const pn=t.closest('[data-pn]');if(pn){scrollToPage(pane,pfStep(pane,+pn.dataset.pn));return true}
   const z=t.closest('[data-z]');if(z){const d=pane.dataset.doc,k=pane._z||1;if(z.dataset.z==='fit')delete S.zoom[d];else S.zoom[d]=Math.round(Math.min(4,Math.max(.3,z.dataset.z==='+'?k*1.2:k/1.2))*100)/100;renderDocs();save();return true}
   if(t.closest('[data-cm]')){commentsDlg(pane);return true}
   if(t.closest('[data-savepdf]')){savePdf(pane.dataset.doc);return true}
