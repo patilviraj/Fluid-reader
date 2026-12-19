@@ -14,12 +14,13 @@ A reading and note-taking app for legal documents. Read a document on one side, 
 - **Link two passages.** Connect a passage to another one in any document; a margin marker opens the other end side by side.
 - **All marks.** One list of every highlight, mark and link across all documents, with filters, search and Quote into notes.
 - **Board tools.** Drag from a card's handle to another card to link them, Shift+drag to select several cards, then group, line up or delete them, and press F to fit everything on screen.
+- **Scanned PDFs (OCR).** If a PDF is a scan, choose Recognise text. The words are read in English, Hindi or both, on your own computer, so you can select, highlight, quote, link and search them. Save PDF with marks then also makes the scan searchable in other PDF readers.
 - **Many documents in one project.** PDF, DOCX and text files, search across documents and notes, defined terms, folding and comparing two documents side by side.
 - **Projects and history.** Several projects, automatic saving, and restoring an earlier version.
 - **Export.** A DOCX or Markdown outline in notebook order, with every citation.
 
 ## Running it
-Open `index.html` in a modern web browser, or serve the folder with any static web server. Keep the `vendor` and `fonts` folders next to `index.html`.
+Open `index.html` in a modern web browser, or serve the folder with any static web server. Keep the `vendor` and `fonts` folders next to `index.html`. Text recognition for scanned PDFs runs in the installed app or when the folder is served by a web server; browsers block it when `index.html` is opened straight from a folder.
 
 Everything the app needs is in this folder. It makes no network requests and works without an internet connection. Your documents and notes stay on your computer: projects are kept in the browser's own storage. Use Menu (⋯), Save project to keep a file you can open again later.
 
@@ -27,3 +28,4 @@ Everything the app needs is in this folder. It makes no network requests and wor
 - `index.html`: the app.
 - `fonts/`: the interface fonts (Instrument Sans, Source Serif 4) and the font used to write Hindi into saved PDFs (Noto Sans Devanagari). All are under the SIL Open Font License; see the `*OFL.txt` files.
 - `vendor/`: open-source libraries used to read and write files: pdf.js and its worker (Apache License 2.0), pdf-lib and fontkit (MIT), mammoth (BSD 2-Clause) and regenerator-runtime (MIT). Their licence texts are in `vendor/LICENSES.txt`.
+- `vendor/ocr/`: text recognition for scanned pages: tesseract.js and tesseract.js-core with English and Hindi language data (Apache License 2.0, see `vendor/ocr/LICENSE.txt`).
