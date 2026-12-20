@@ -174,6 +174,25 @@ body.plinking #tb .plk,body.plinking #ptb .plk{display:flex}
 #ws .card.cxt{outline:2px solid var(--acc);outline-offset:2px;background:var(--card)}
 body.cxdrag,body.cxdrag *{cursor:crosshair!important;user-select:none!important}
 @media (pointer:coarse){#cxd{width:26px;height:26px}}
+/* review fixes: a card scrolled into view in the notebook stays clear of the New note buttons */
+#nb .card,#nb .nbh{scroll-margin:24px 0 76px}
+/* ---------- look and learnability (w4) ---------- */
+.brand{flex:none}
+@media(max-width:1180px){.brand .hide-s{display:none}}
+.ph [data-pmenu]{position:sticky;right:-6px;margin-right:-6px;background:var(--bg);box-shadow:-10px 0 8px -2px var(--bg)}
+.nbh input{text-overflow:ellipsis}
+#zl{background:var(--card);border:1px solid var(--line);border-radius:6px;height:30px;line-height:28px;color:var(--ink)}
+#empty .emp{max-width:360px;text-align:left;line-height:1.5}
+#empty .emp>b{display:block;text-align:center;font-size:16px;color:var(--ink);margin-bottom:10px}
+#empty .emp ol{margin:0;padding-left:22px}#empty .emp li{margin-bottom:6px}
+#empty .emp li b{color:var(--ink);font-weight:600}
+#empty .emp i{display:inline-block;width:12px;height:12px;border-radius:50%;border:2px solid var(--acc);vertical-align:-1px;font-style:normal}
+#md .hlp{padding:6px 20px 14px}#md .hlp:focus{outline:none}
+#md .hlp h4{margin:14px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}
+#md .hlp ul{padding:0 0 0 20px}#md .hlp li{margin-bottom:6px}
+button:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#menu .mi:focus-visible{outline-offset:-2px}
+body.mvdrag,body.mvdrag *{cursor:move!important;user-select:none}
 .aeq{margin:0;font:14px/1.4 var(--serif);color:var(--mut);max-height:5.6em;overflow:hidden}
 .cml{list-style:none;margin:0;padding:8px 12px}
 .cml button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px}
@@ -401,7 +420,7 @@ body.focus{grid-template-rows:0 minmax(0,1fr)}body.focus>.top{display:none}body.
     <div class="nb" id="nb" aria-label="Notebook"></div>
     <div class="nbbar" id="nbbar"><button class="btn" id="nbToc" data-mb aria-haspopup="menu" title="Jump to a heading">Contents <span aria-hidden="true">▾</span></button><span id="nbCount"></span></div>
     <div class="wsv" id="wsv" role="group" aria-label="How to show the notes"><button data-wsv="nb" title="Notes as a page with headings">Notebook</button><button data-wsv="board" title="Notes as cards you can move around">Board</button></div>
-    <div id="empty"><div><b>Write your first note.</b><br>Press N or double-click here. Select text on the left to quote it.</div></div>
+    <div id="empty"><div class="emp"><b>Your notes go here.</b><ol><li>Select text in the document and choose <b>Quote</b>. It comes here with its citation.</li><li>Press <b>N</b> or double-click here to write your own note. The button at the bottom right does the same.</li><li>To tie a note to the document, point at it and drag the round dot <i aria-hidden="true"></i> on its left edge onto a sentence.</li></ol></div></div>
     <div id="banner"></div>
     <div class="wsbar"><button class="btn bd" id="zo" aria-label="Zoom out">−</button><span id="zl" class="bd">100%</span><button class="btn bd" id="zi" aria-label="Zoom in">+</button><button class="btn bd" id="zf" title="Show all cards">Fit</button><button class="btn bd" id="bTidy" title="Line up the cards in rows">Tidy</button><button class="btn nbo" id="nh" title="Add a heading at the end">+ Heading</button><button class="btn pri" id="nn" title="New note (N)">New note</button></div>
   </section>
@@ -491,7 +510,7 @@ function rebuild(){DOC={};for(const d of S.docs){let n=0;d.p.forEach(q=>{if(q.h)
   S.panes=S.panes.map((p,i)=>DOC[p]?p:(S.docs[i]||S.docs[0]||{}).id||null)}
 function anchor(doc,ph){const d=DOC[doc];for(let i=0;i<d.p.length;i++){const k=d.p[i].t.indexOf(ph);if(k>-1)return {doc,p0:i,o0:k,p1:i,o1:k+ph.length}}console.warn('anchor miss',ph);return {doc,p0:0,o0:0,p1:0,o1:1}}
 const rtext=r=>{const d=DOC[r.doc],out=[];for(let i=r.p0;i<=r.p1;i++){const t=d.p[i].t;out.push(t.slice(i===r.p0?r.o0:0,i===r.p1?r.o1:t.length))}return out.join('\n\n')};
-const cite=r=>{const d=DOC[r.doc];if(!d)return 'Removed document';let i=r.p0;while(i<d.p.length-1&&d.p[i].h)i++;const q=d.p[i];return d.short+(q.pg?' p.'+q.pg:'')+(q.n?' ¶'+q.n:'')};
+const cite=r=>{const d=DOC[r.doc];if(!d)return 'Removed document';let i=r.p0;while(i<d.p.length-1&&d.p[i].h)i++;const q=d.p[i];let j=r.p1>i?(r.o1===0?r.p1-1:r.p1):i;while(j>i&&(!d.p[j]||d.p[j].h))j--;const z=d.p[j]||q;const n0=pnum(d,i),n1=pnum(d,j);return d.short+(q.pg?(z.pg>q.pg?` pp.${q.pg}–${z.pg}`:' p.'+q.pg):'')+(n0?' ¶'+n0+(n1&&n1!==n0?'–'+n1:''):'')};
 
 function blank(){return {pid:uid(),name:'Untitled project',docs:[],items:[],groups:[],links:[],hl:[],fold:{},marked:[false,false],panes:[null,null],split:false,v:{x:20,y:20,k:1},spf:.5,hlc:1,wsv:'nb',armed:null,sel:null,fresh:false,view:{},zoom:{},ann:{},tool:'select',color:0,asel:null}}
 function seed(){
@@ -515,7 +534,7 @@ function seed(){
   S.hl=[{id:'h1',c:1,...anchor('jud','Electricity bills alone do not establish possession.')},{id:'h2',c:2,...anchor('ws','The Defendant received only Rs. 5,00,000 in all.')},{id:'h3',c:1,...anchor('pl','in the presence of two witnesses')},{id:'h4',c:3,...anchor('dw','I signed the application for transfer in 2016 because she asked me.')}];
   S.fold={jud:[[fi,li]]};return S}
 function valid(o){return o&&Array.isArray(o.docs)&&Array.isArray(o.items)}
-function adopt(o){S={...blank(),...o,armed:null,sel:null,asel:null};if(o.spf==null&&o.sp)S.spf=Math.min(.85,Math.max(.15,o.sp/(1+o.sp)));S.docs.forEach(d=>d.p=d.p.map(normP));rebuild()}
+function adopt(o){S={...blank(),...o,armed:null,sel:null,asel:null};fixState();if(o.spf==null&&o.sp)S.spf=Math.min(.85,Math.max(.15,o.sp/(1+o.sp)));S.docs.forEach(d=>d.p=d.p.map(normP));rebuild()}
 /* Projects are kept in IndexedDB (no 5 MB limit), one record per project, with a library list and automatic backups.
    localStorage keeps a copy too when it fits, so older versions and tests still find it. */
 const kv={get:k=>idbDo('readonly',st=>st.get(k)),put:(k,v)=>idbDo('readwrite',st=>st.put(v,k)),del:k=>idbDo('readwrite',st=>st.delete(k))};
@@ -528,6 +547,7 @@ async function load(){let a=null,b=null;
 async function saveNow(){clearTimeout(saveT);saveT=0;if(!S)return;const json=projJSON();let ok=false;
   try{localStorage.setItem(KEY,json);ok=true}catch(e){try{localStorage.removeItem(KEY)}catch(_){}}
   try{await kv.put('proj:'+S.pid,json);await kv.put('cur',S.pid);LIB=[{pid:S.pid,name:S.name,t:Date.now(),docs:S.docs.length,notes:S.items.length},...LIB.filter(x=>x.pid!==S.pid)];await kv.put('lib',LIB);ok=true;backup(json)}catch(e){}
+  liveSay('save');
   if(!disk){if(ok)setSave('ok','Saved','Saved on this computer, in this browser');else{setSave('bad','Not saved','This browser would not store the project. Use Menu, Save project to keep a file.');if(!lsWarned){lsWarned=true;toast('This browser would not store the project. Use Menu, Save project to keep a file.',6000)}}}}
 async function backup(json){const pid=S.pid,k='bak:'+pid,t=Date.now();if(bakT[pid]&&t-bakT[pid]<20*60e3)return;let l=[];try{const v=await kv.get(k);if(Array.isArray(v))l=v}catch(e){return}
   if(l.length&&t-l[0].t<20*60e3){bakT[pid]=l[0].t;return}bakT[pid]=t;l.unshift({t,json,n:JSON.parse(json).items.length});try{await kv.put(k,l.slice(0,12))}catch(e){}}
@@ -540,7 +560,7 @@ function projMenu(){const others=LIB.filter(x=>x.pid!==S.pid).slice(0,12);
   popMenu([{label:'New project',fn:newProject},{label:'Open a project file…',fn:()=>$('#fProj').click()},0,{label:S.name||'Untitled project',on:true,kbd:'open now',fn:()=>{}},
     ...others.map(x=>({label:x.name||'Untitled project',on:false,kbd:fmtT(x.t),fn:()=>switchProject(x.pid)})),0,
     {label:'Restore an earlier version…',fn:restoreDlg},{label:'Delete this project…',fn:deleteProject}],$('#bProj'))}
-function fresh(o){undo=[];redo=[];pend=null;const f=S?S.spf:.5,w=S?S.wsv:'nb';adopt(o);S.spf=f;S.wsv=w;closeMenu();close();tb.style.display='none';$('#ptb').style.display='none';closeAE(true);$('#sr').style.display='none';lay();renderAll();requestAnimationFrame(()=>fit())}
+function fresh(o){undo=[];redo=[];pend=null;const f=S?S.spf:.5,w=S?S.wsv:'nb';adopt(o);S.spf=f;S.wsv=w;closeMenu();close();tb.style.display='none';$('#ptb').style.display='none';closeAE(true);$('#sr').style.display='none';lay();renderAll();requestAnimationFrame(()=>fit());setTimeout(dropUnused,8000)}
 async function switchProject(pid){await saveNow();let o=null;try{const j=await kv.get('proj:'+pid);if(j)o=JSON.parse(j)}catch(e){}
   if(!valid(o))return toast('That project could not be opened.',4000);fresh(o);await saveNow();toast('Opened '+S.name)}
 async function newProject(){await saveNow();fresh(blank());await saveNow();toast('New project. Add documents to begin.');setTimeout(()=>{$('#proj').focus();$('#proj').select()},50)}
@@ -554,7 +574,7 @@ function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250);
 function setSave(k,t,title){const e=$('#sSave');e.className='sv'+(k==='ok'?'':' bad');e.textContent=(k==='ok'?'✓ ':'')+t;e.title=title||t}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift();redo=[];pend=null}
 const hold=()=>{pend=JSON.stringify(S)},commit=()=>{if(pend){undo.push(pend);if(undo.length>80)undo.shift();redo=[];pend=null}};
-function restore(from,to){const s=from.pop();if(!s)return toast(from===undo?'Nothing to undo':'Nothing to redo');to.push(JSON.stringify(S));const v=S.v,f=S.spf,w=S.wsv;adopt(JSON.parse(s));S.v=v;S.spf=f;S.wsv=w;lay();renderAll();save()}
+function restore(from,to){const s=from.pop();if(!s)return toast(from===undo?'Nothing to undo':'Nothing to redo');to.push(JSON.stringify(S));const v=S.v,f=S.spf,w=S.wsv;adopt(JSON.parse(s));S.v=v;S.spf=f;S.wsv=w;pend=null;lay();renderAll();save();undoShown(to[to.length-1])}
 const doUndo=()=>restore(undo,redo),doRedo=()=>restore(redo,undo);
 function toast(m,ms=2400,act){const t=$('#toast');t.textContent=m;if(act){const b=document.createElement('button');b.className='ta';b.textContent=act[0];b.onclick=()=>{t.style.display='none';act[1]()};t.append(b);ms=Math.max(ms,6000)}t.style.display='block';clearTimeout(t._t);if(ms)t._t=setTimeout(()=>t.style.display='none',ms)}
 
@@ -593,7 +613,7 @@ function docHTML(d,pi){const fs=foldsFor(d,pi),mk=mmap(d);let h=`<article><heade
     if(f){const hid=d.p.slice(f.a,f.b+1),ch=hid.reduce((s,q)=>s+q.t.length,0),n=hid.filter(q=>!q.h).length;
       h+=`<button class="fold" data-fold="${f.a}" data-auto="${f.auto?1:0}" title="Open folded text">${'<i></i>'.repeat(Math.min(9,Math.max(2,Math.round(ch/170))))}<span>${n} paragraph${n===1?'':'s'} folded. Click to open.</span></button>`;pg=hid[hid.length-1].pg||pg;i=f.b+1;continue}
     const q=d.p[i];if(q.pg&&q.pg!==pg){h+=`<div class="pgm">Page ${q.pg}</div>`;pg=q.pg}
-    h+=q.h?`<h3 data-d="${d.id}" data-p="${i}">${paraHTML(d,i)}${mmHTML(mk.get(i))}</h3>`:`<p data-d="${d.id}" data-p="${i}" data-n="${q.n}">${paraHTML(d,i)}${mmHTML(mk.get(i))}</p>`;i++}
+    h+=q.h?`<h3 data-d="${d.id}" data-p="${i}">${paraHTML(d,i)}${mmHTML(mk.get(i))}</h3>`:`<p data-d="${d.id}" data-p="${i}" data-n="${pgut(d,i)}">${paraHTML(d,i)}${mmHTML(mk.get(i))}</p>`;i++}
   return h+'</article>'}
 function renderDocs(){const box=$('#docs');box.querySelectorAll('.pane,.blank').forEach(e=>{if(!S.docs.length||e.classList.contains('blank'))e.remove()});
   if(!S.docs.length){box.classList.remove('split');box.insertAdjacentHTML('beforeend',`<div class="blank"><div><h2>Add the documents for this matter</h2><p>PDF, DOCX and text files. Drop them here or choose them. Scanned PDFs need text recognition first.</p><button class="btn pri" data-pick>Choose files</button></div></div>`);return}
@@ -609,7 +629,7 @@ function renderDocs(){const box=$('#docs');box.querySelectorAll('.pane,.blank').
     const wasText=pane.dataset.mode==='text';pane.dataset.mode='text';pane.dataset.pk='';pane._io?.disconnect();pane._n=0;
     sc.innerHTML=docHTML(d,pi);pane.dataset.doc=S.panes[pi];
     const at=pane.querySelector('.tab[aria-selected=true]');if(at){const ph=pane.querySelector('.ph');ph.scrollLeft=Math.max(0,at.offsetLeft-ph.clientWidth/2+at.offsetWidth/2)}
-    sc.style.scrollBehavior='auto';sc.scrollTop=same&&wasText?top:0;sc.style.scrollBehavior=''}
+    sc.style.scrollBehavior='auto';sc.scrollTop=same&&wasText?top:rposText(pane,d);sc.style.scrollBehavior=''}
   docs.dataset.ptool=S.tool}
 
 function elP(n){const e=n.nodeType===1?n:n.parentElement;return e&&e.closest('[data-p]')}
@@ -655,11 +675,12 @@ async function importFiles(list){const files=[...list];if(!files.length)return;l
       const u8=ext==='pdf'?new Uint8Array(await f.arrayBuffer()):null;
       const d=ext==='pdf'?await readPdf(f,u8):ext==='docx'?await readDocx(f):['txt','md','markdown','text'].includes(ext)?await readText(f):null;
       if(!d){toast(ext==='doc'?`${f.name}: save it in the newer .docx format first.`:`${f.name}: this file type can't be read.`,4000);continue}
+      if(u8&&await relinkPdf(d,u8))continue;
       if(!d.p.length&&!u8){toast(`${f.name}: no text found.`,5000);continue}
-      if(!d.p.length)toast(`${f.name}: no selectable text (a scan). You can view and mark its pages, but excerpts need text recognition (OCR) first.`,6000);
+      if(!d.p.length)toast(`${f.name}: no selectable text (a scan). You can view and mark its pages; to quote or search it, choose Recognise text in the bar above the pages.`,6000);
       if(!added)snap();if(u8){d.pdf=true;S.view[d.id]='pages';await putBytes(d.id,u8)}S.docs.push(d);added++;first=first||d.id;rebuild()}
     catch(e){console.error(e);toast(`${f.name}: ${e&&e.name==='PasswordException'?'this PDF is password protected. Remove the password, then add it again.':e&&e.name==='InvalidPDFException'?'this file is damaged or is not a real PDF.':e.message||'could not be read'}`,6000)}}
-  if(added){S.panes[0]=first;renderAll();save();toast(`Added ${added} document${added>1?'s':''}`)}}
+  if(added){S.panes[0]=first;renderAll();save();const tt=$('#toast');if(!(tt.style.display==='block'&&/no selectable text/.test(tt.textContent)))toast(`Added ${added} document${added>1?'s':''}`)}}
 async function openProject(f){let o;try{o=JSON.parse(await f.text())}catch(e){return toast('That file is not a Fluid Reader project.',4000)}
   if(!valid(o))return toast('That file is not a Fluid Reader project.',4000);
   if(o.files){for(const [id,b] of Object.entries(o.files)){try{delete pdfs[id];await putBytes(id,unb64(b))}catch(e){}}delete o.files}
@@ -701,7 +722,7 @@ function rawAt(node,off){const e=(node.nodeType===3?node.parentElement:node.chil
 function toRaw(el,c){if(!el.classList.contains('rd'))return;const it=S.items.find(i=>i.id===el.closest('.card')?.dataset.id);if(!it)return;el.classList.remove('rd');const L=it.text.length;setPlain(el,it.text,Math.min(L,Math.max(0,c==null?L:c)))}
 function toRich(el){const it=S.items.find(i=>i.id===el.closest('.card')?.dataset.id);if(it&&isRich(it.text)){el.innerHTML=mdHTML(it.text);el.classList.add('rd')}}
 const nbEl=$('#nb'),nbOn=()=>S.wsv!=='board',cardEl=id=>(nbOn()?nbEl:plane).querySelector(`.card[data-id="${id}"]`);
-const short=o=>o.type==='ex'?cite(o.src):((o.text||'').trim().split('\n')[0].slice(0,32)||'Empty note');
+const short=o=>o.type==='ex'?cite(o.src):((t=>t.length>32?t.slice(0,31).trimEnd()+'…':t)((o.text||'').trim().split('\n')[0])||'Empty note');
 function atCite(a){const d=DOC[a.doc];if(!d)return 'Removed document';return a.p>=0&&d.p[a.p]?cite({doc:a.doc,p0:a.p}):d.short+(a.pg?' p.'+a.pg:'')}
 const linked=id=>S.links.filter(l=>l.includes(id)).map(l=>l[0]===id?l[1]:l[0]);
 function chipsHTML(it,nb){const c=[...(it.anchors||[]).map((a,k)=>`<button class="chip" data-anc="${k}" title="${esc(rtext(a).slice(0,140))}">${esc(cite(a))}</button>`),
@@ -732,7 +753,7 @@ function freeSpot(){const c=viewCenter(),bs=S.items.map(box).concat(S.groups.map
   for(let ring=0;ring<14;ring++)for(let a=0;a<Math.max(1,ring*8);a++){const t=a/Math.max(1,ring*8)*Math.PI*2,x=c.x+Math.cos(t)*ring*80,y=c.y+Math.sin(t)*ring*60;if(!hit(x,y))return {x,y}}return c}
 function addItem(it,pt,where){snap();const p=pt||freeSpot();it.id=uid();it.c=Date.now();it.x=Math.round(p.x);it.y=Math.round(p.y);it.g=null;place(it,where);S.items.push(it);renum();S.sel=it.id;renderAll();save();flashCard(it.id);
   requestAnimationFrame(()=>{if(nbOn())return cardEl(it.id)?.scrollIntoView({block:'nearest'});const r=wsEl.getBoundingClientRect(),b=box(it),k=S.v.k,x=S.v.x+b.x*k,y=S.v.y+b.y*k;if(x<0||y<0||x+b.w*k>r.width||y+b.h*k>r.height-56)panTo(it.id)});return it}
-const makeEx=(r,pt,where)=>addItem({type:'ex',src:r,text:rtext(r)},pt,where);
+const makeEx=(r,pt,where)=>(r=wordSnap(r),addItem({type:'ex',src:r,text:rtext(r)},pt,where));
 function delItem(id){snap();const gone=S.items.find(i=>i.id===id);S.items=S.items.filter(i=>i.id!==id);S.links=S.links.filter(l=>!l.includes(id));if(S.armed===id)S.armed=null;if(S.sel===id)S.sel=null;cleanGroups();renderAll();save();if(gone)toast(gone.type==='ex'?'Quote deleted':'Note deleted',6000,['Undo',doUndo])}
 function cleanGroups(){S.groups=S.groups.filter(g=>{const m=S.items.filter(i=>i.g===g.id);if(m.length<2&&!g.h){m.forEach(i=>i.g=null);return false}return true})}
 function flashCard(id){requestAnimationFrame(()=>{const e=cardEl(id);if(e){e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}})}
@@ -753,7 +774,7 @@ function tidy(){if(nbOn()||wsEl.getBoundingClientRect().width<60)return;const W=
   renderWS();fit()}
 
 function goSource(r,id){if(!DOC[r.doc])return toast('That document was removed from the project');if(S.spf<=0)setLay(.5,true);let pi=S.split&&S.panes[1]===r.doc?1:0;S.panes[pi]=r.doc;S.marked[pi]=false;
-  if(isPages(DOC[r.doc])){renderDocs();save();const pane=document.querySelector(`.pane[data-pi="${pi}"]`);const q=DOC[r.doc].p[r.p0];pane._jump=(q&&q.pg)||pageOfText(r)||1;jumpIfReady(pane);if(id)qFlashPdf(pi,r,id);return}
+  if(isPages(DOC[r.doc])){renderDocs();save();const pane=document.querySelector(`.pane[data-pi="${pi}"]`);const q=DOC[r.doc].p[r.p0];pane._jump=(q&&q.pg)||pageOfText(r)||1;jumpIfReady(pane);qFlashPdf(pi,r,id);return}
   S.fold[r.doc]=(S.fold[r.doc]||[]).filter(f=>f[1]<r.p0||f[0]>r.p1);renderDocs();save();
   const sc=document.querySelector(`.pane[data-pi="${pi}"] .sc`),el=sc&&sc.querySelector(`[data-p="${r.p0}"]`);if(!el)return;
   el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
@@ -777,7 +798,7 @@ function selAct(a,r){
 tb.addEventListener('click',e=>{const b=e.target.closest('button');if(b&&cur)selAct(b.dataset.c?'h'+b.dataset.c:b.dataset.a,cur)});
 const HLN=[['Yellow',1],['Pink',2],['Green',3],['Blue',4]];
 function selItems(r){return [{label:'Quote into notes',fn:()=>selAct('ex',r)},{label:'Comment',fn:()=>selAct('cm',r)},...(S.items.find(i=>i.id===S.armed&&i.type==='note')?[{label:'Attach to the note',fn:()=>selAct('att',r)}]:[]),...plItems(()=>({...r})),0,
-  ...HLN.map(([l,c])=>({label:l+' highlight',sw:`var(--h${c})`,fn:()=>selAct('h'+c,r)})),{label:'Remove highlight',fn:()=>selAct('clear',r)},0,{label:'Fold the text in between',dis:r.p1-r.p0<2,fn:()=>selAct('fold',r)},{label:'Copy',kbd:'Ctrl+C',fn:()=>{navigator.clipboard.writeText(rtext(r)).catch(()=>{})}}]}
+  ...HLN.map(([l,c])=>({label:l+' highlight',sw:`var(--h${c})`,fn:()=>selAct('h'+c,r)})),{label:'Remove highlight',fn:()=>selAct('clear',r)},0,{label:'Fold the text in between',dis:r.p1-r.p0<2,fn:()=>selAct('fold',r)},{label:'Copy',kbd:'Ctrl+C',fn:()=>{navigator.clipboard.writeText(rtext(r)).catch(()=>{})}},{label:'Copy with citation',fn:()=>copyCited(rtext(r),cite(r))}]}
 function selMore(r,btn){popMenu(selItems(r).filter(x=>!x||!/^(Quote|Comment|Attach)/.test(x.label)).filter((x,i,a)=>x||(i>0&&a[i-1])),btn)}
 function done(){hideSel();renderDocs();save()}
 function hideSel(){getSelection().removeAllRanges();tb.style.display='none';cur=null}
@@ -792,7 +813,7 @@ docs.addEventListener('click',e=>{if(e.target.closest('[data-pick]'))return $('#
   const tab=e.target.closest('[data-tab]'),pane=e.target.closest('.pane');
   const pmb=e.target.closest('[data-pmenu]');if(pmb)return popMenu(paneItems(pane),pmb);
   if(tab){S.panes[+pane.dataset.pi]=tab.dataset.tab;renderDocs();save();return}
-  const cl=e.target.closest('[data-close]');if(cl)return removeDoc(cl.dataset.close);
+  const cl=e.target.closest('[data-close]');if(cl)return removeDocAsk(cl.dataset.close);
   if(e.target.closest('[data-mk]')){const pi=+pane.dataset.pi;S.marked[pi]=!S.marked[pi];renderDocs();save();return}
   const mm=e.target.closest('[data-mm]');if(mm){e.preventDefault();showItem(mm.dataset.mm.split(',')[0]);return}
   if(pane&&pageClick(e,pane))return;
@@ -870,7 +891,7 @@ wsEl.addEventListener('click',e=>{const wv=e.target.closest('[data-wsv]');if(wv)
   const b=e.target.closest('[data-act],.chip');if(!b)return;const card=b.closest('.card');if(!card)return;const id=card.dataset.id,it=S.items.find(i=>i.id===id);if(!it)return;
   if(b.dataset.lk)return panTo(b.dataset.lk);if(b.hasAttribute('data-at'))return goAt(it.at,id);
   if(b.classList.contains('chip'))return goSource(it.anchors[+b.dataset.anc],id);cardAct(b.dataset.act,id)});
-function cardItems(it){const id=it.id,nb=nbOn();return [...(it.c?[{label:`Written ${fmtT(it.c)}${it.m&&it.m-it.c>60e3?' · edited '+fmtT(it.m):''}`,dis:true,fn:()=>{}},0]:[]),...(it.type==='ex'?[{label:'Go to source',fn:()=>cardAct('src',id)},...qgItems(it)]:[]),...(it.anchors||[]).map(a=>({label:'Go to '+cite(a),fn:()=>goSource(a,id)})),...(it.at&&DOC[it.at.doc]?[{label:'Go to '+atCite(it.at),fn:()=>goAt(it.at,id)}]:[]),
+function cardItems(it){const id=it.id,nb=nbOn();return [...(it.c?[{label:`Written ${fmtT(it.c)}${it.m&&it.m-it.c>60e3?' · edited '+fmtT(it.m):''}`,dis:true,fn:()=>{}},0]:[]),...(it.type==='ex'?[{label:'Go to source',fn:()=>cardAct('src',id)},...qgItems(it)]:[]),{label:it.type==='ex'?'Copy with citation':'Copy',kbd:'Ctrl+C',fn:()=>copyCards([it])},...(it.anchors||[]).map(a=>({label:'Go to '+cite(a),fn:()=>goSource(a,id)})),...(it.at&&DOC[it.at.doc]?[{label:'Go to '+atCite(it.at),fn:()=>goAt(it.at,id)}]:[]),
     {label:it.type==='note'?'Link to a note, quote or passage…':'Link to another note or quote…',fn:()=>cardAct('link',id)},
     ...(nb?[0,{label:'Move up',kbd:'Alt+Shift+↑',fn:()=>moveItem(id,-1)},{label:'Move down',kbd:'Alt+Shift+↓',fn:()=>moveItem(id,1)},...(S.groups.length?[{label:'Move under a heading…',fn:()=>setTimeout(()=>popMenu(moveItems(id),cardEl(id)?.querySelector('.more')),0)}]:[])]:[]),
     ...(it.g?[{label:nb?'Move out of the heading':'Take out of group',fn:()=>cardAct('out',id)}]:[]),...(it.at?[{label:'Remove the page link',fn:()=>{snap();delete it.at;renderAll();save()}}]:[]),
@@ -996,11 +1017,12 @@ async function saveFile(name,data){
   if(DL){try{await DL.save({filename:name,data});return true}catch(e){if(e.code!=='declined')toast('The file could not be saved here.',4000);return false}}
   toast('Saving files is not available in this view. Use Copy instead.',4000);return false}
 async function saveProject(){if(D?.fs&&await ensureDisk(true)){disk=true;await writeDisk();toast(`Saved to ${shown(S._path)}. Changes now save automatically.`,4500);return}
-  const o=JSON.parse(projJSON());o.files={};o.ocr={};for(const d of S.docs)if(d.pdf&&!d.sample){const u=await getBytes(d.id);if(u)o.files[d.id]=b64(u);const v=await ocrGet(d.id);if(v)o.ocr[d.id]=v}
-  await saveFile(safeName(S.name)+'.fluid.json',JSON.stringify(o))}
+  try{const o=JSON.parse(projJSON()),miss=[];o.files={};o.ocr={};for(const d of S.docs)if(d.pdf&&!d.sample){const u=await getBytes(d.id);if(u)o.files[d.id]=b64(u);else miss.push(d.short);const v=await ocrGet(d.id);if(v)o.ocr[d.id]=v}
+  if(await saveFile(safeName(S.name)+'.fluid.json',JSON.stringify(o))&&miss.length)toast(`Saved, but without the pages of ${miss.join(', ')}: that PDF is not stored on this computer. Its text and notes are in the file.`,9000)}
+  catch(e){console.error(e);toast('The project file could not be made: '+(e&&e.message||e),6000)}}
 $('#sSave').addEventListener('click',e=>{if(e.target.id==='sOpen'&&S._path)D?.shell?.showItemInFolder(S._path).catch(()=>{})});
 
-function outlineData(){ensureOrder();return nbSecs().filter(s=>s.m.length).map(s=>({name:s.g?(s.g.name||'Untitled heading'):null,m:s.m}))}
+function outlineData(){ensureOrder();return nbSecs().map(s=>({g:s.g,m:s.m.filter(i=>i.type!=='note'||i.text.trim())})).filter(s=>s.m.length).map(s=>({name:s.g?(s.g.name||'Untitled heading'):null,m:s.m}))}
 const seeL=it=>[...(it.anchors||[]).map(cite),...(it.at&&DOC[it.at.doc]?[atCite(it.at)]:[])];
 function outlineMD(){const L=['# '+S.name,''];outlineData().forEach(g=>{if(g.name)L.push('## '+g.name);g.m.forEach(it=>L.push(it.type==='ex'?`- "${it.text.replace(/\s+/g,' ')}" (${cite(it.src)})`:`- Note: ${it.text.replace(/\n/g,'\n  ')}${seeL(it).length?` [see ${seeL(it).join('; ')}]`:''}`));L.push('')});return L.join('\n')}
 const crcT=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
@@ -1015,18 +1037,18 @@ function zip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
   const all=[...parts,...cen,new Uint8Array(e.buffer)],out=new Uint8Array(all.reduce((s,a)=>s+a.length,0));let p=0;all.forEach(a=>{out.set(a,p);p+=a.length});return out}
 function outlineDocx(){const x=s=>String(s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g,'$1').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${o.b?'<w:b/>':''}${o.i?'<w:i/>':''}${o.s?'<w:strike/>':''}${o.hl?'<w:highlight w:val="yellow"/>':''}${o.c?`<w:color w:val="${o.c}"/>`:''}<w:sz w:val="${o.sz||22}"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
-  const para=(runs,o={})=>`<w:p><w:pPr><w:spacing w:before="${o.before||0}" w:after="${o.after||120}"/>${o.ind?'<w:ind w:left="360"/>':''}</w:pPr>${runs}</w:p>`;
+  const para=(runs,o={})=>`<w:p><w:pPr>${o.st?`<w:pStyle w:val="${o.st}"/>`:''}<w:spacing w:before="${o.before||0}" w:after="${o.after||120}"/>${o.ind?'<w:ind w:left="360"/>':''}</w:pPr>${runs}</w:p>`;
   const BR='<w:r><w:br/></w:r>',noteRuns=t=>t.split('\n').map(line=>{let m,pre='',c=0,o={};
       if((m=/^(\s*)(?:[-*]\s+)?\[([ xX])\]\s/.exec(line))){pre=(m[2]===' '?'☐ ':'☑ ');c=m[0].length}else if((m=/^(\s*)[-*•]\s/.exec(line))){pre='• ';c=m[0].length}else if((m=/^(\s*)(\d+)[.)]\s/.exec(line))){pre=m[2]+'. ';c=m[0].length}
       else if((m=/^>\s?/.exec(line))){c=m[0].length;o={i:1}}else if((m=/^#{1,3}\s/.exec(line))){c=m[0].length;o={b:1}}
       const s=line.slice(c),re=/\*\*(?=\S)([^*\n]*?\S)\*\*|~~(?=\S)([^~\n]*?\S)~~|==(?=\S)([^=\n]*?\S)==|(?<![*\w])\*(?=[^\s*])([^*\n]*?[^\s*])?\*(?![*\w])|(?<![_\w])_(?=[^\s_])([^_\n]*?[^\s_])?_(?![_\w])/g;let out=pre?run(pre,o):'',k=0,x;
       while((x=re.exec(s))){const L=x[0].startsWith('**')||x[0].startsWith('~~')||x[0].startsWith('==')?2:1;if(x.index>k)out+=run(s.slice(k,x.index),o);const tg=x[1]!=null?'b':x[2]!=null?'s':x[3]!=null?'hl':'i';out+=run(s.slice(x.index+L,x.index+x[0].length-L),{...o,[tg]:1});k=x.index+x[0].length}
       return out+(k<s.length?run(s.slice(k),o):'')}).join(BR);
-  let body=para(run(S.name,{b:1,sz:36}),{after:240})+para(run(`Outline exported from Fluid Reader. Every point keeps its citation to the record.`,{c:'666666',sz:20}),{after:240});
-  outlineData().forEach(g=>{if(g.name)body+=para(run(g.name,{b:1,sz:28}),{before:240,after:120});
+  let body=para(run(S.name,{b:1,sz:36}),{after:240,st:'Title'})+para(run(`Outline exported from Fluid Reader. Every point keeps its citation to the record.`,{c:'666666',sz:20}),{after:240});
+  outlineData().forEach(g=>{if(g.name)body+=para(run(g.name,{b:1,sz:28}),{before:240,after:120,st:'Heading1'});
     g.m.forEach(it=>{body+=it.type==='ex'?para(run('“'+it.text.replace(/\s+/g,' ')+'”',{i:1})+run('  ('+cite(it.src)+')',{c:'2346FF'}),{ind:1}):para(run('Note: ',{b:1})+noteRuns(it.text)+(seeL(it).length?run('  [see '+seeL(it).join('; ')+']',{c:'2346FF'}):''),{ind:1})})});
   const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
-  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],...DOCX_STY,
     ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
     ['word/document.xml',doc]])}
 function exportDlg(){const o=outlineMD();modal('Export outline',`<pre>${esc(o)}</pre>`,[
@@ -1082,7 +1104,7 @@ function qpkShow(id,anchorEl){const it=S.items.find(i=>i.id===id);if(!it||it.typ
   for(let i=a;i<=b;i++){const t=d.p[i].t,x=i<r.p0||i>r.p1?-1:i===r.p0?r.o0:0,y=i===r.p1?r.o1:t.length,tag=d.p[i].h?'h5':'p',num=d.p[i].n&&!d.p[i].h?`<b>${d.p[i].n}.</b> `:'';
     h+=`<${tag}${x<0?' class="ctx"':''}>${num}${x<0?esc(t):esc(t.slice(0,x))+'<mark>'+esc(t.slice(x,y))+'</mark>'+esc(t.slice(y))}</${tag}>`}
   const pg=d.p[r.p0]?.pg;
-  qpk.innerHTML=`<header><b>${esc(d.short)}</b><span>${pg?'Page '+pg:''}${d.p[r.p0]?.n?(pg?' · ':'')+'¶'+d.p[r.p0].n:''}</span></header><div class="qpb">${h}</div><footer><button class="btn pri" data-qpgo>Go to source</button><button class="btn" data-qpx>Close</button></footer>`;
+  qpk.innerHTML=`<header><b>${esc(d.short)}</b><span>${pg?'Page '+pg:''}${pnum(d,r.p0)?(pg?' · ':'')+'¶'+pnum(d,r.p0):''}</span></header><div class="qpb">${h}</div><footer><button class="btn pri" data-qpgo>Go to source</button><button class="btn" data-qpx>Close</button></footer>`;
   qpk.style.display='flex';const rc=anchorEl.getBoundingClientRect(),w=qpk.offsetWidth,ht=qpk.offsetHeight;
   let x=rc.left,y=rc.bottom+6;if(y+ht>innerHeight-8)y=Math.max(8,rc.top-ht-6);qpk.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';qpk.style.top=y+'px';
   const bd=qpk.querySelector('.qpb'),m=bd.querySelector('mark');if(m)bd.scrollTop=Math.max(0,m.offsetTop-bd.offsetTop-40);qpkFor=id}
@@ -1110,11 +1132,11 @@ function qTextRects(pgEl,text){const tl=pgEl.querySelector('.textLayer');if(!tl)
   if(b<0||b-a>tg.length*1.5+40)b=Math.min(big.length-L,a+tg.length-L);const set=new Set(own.slice(a,b+L)),pb=pgEl.getBoundingClientRect(),k=(+pgEl.dataset.w)/pb.width;
   return [...set].map(i=>{const r=spans[i].getBoundingClientRect();return [(r.left-pb.left)*k,(r.top-pb.top)*k,r.width*k,r.height*k]}).filter(r=>r[2]>0&&r[3]>0)}
 function qFlashPdf(pi,r,id){const t0=Date.now(),tick=()=>{const pane=document.querySelector(`.pane[data-pi="${pi}"]`);if(!pane||pane.dataset.doc!==r.doc||pane.dataset.mode!=='pages'||Date.now()-t0>6000)return;
-    if(!pane._ready||pane._jump)return setTimeout(tick,80);const sc=pane.querySelector('.sc'),marks=(S.ann[r.doc]||[]).filter(a=>a.q===id&&a.rects&&a.rects.length);
+    if(!pane._ready||pane._jump)return setTimeout(tick,80);const sc=pane.querySelector('.sc'),marks=(S.ann[r.doc]||[]).filter(a=>id&&a.q===id&&a.rects&&a.rects.length);
     const it=S.items.find(i=>i.id===id),nz=t=>[...(t||'')].filter(c=>/[\p{L}\p{N}]/u.test(c)).join('').toLowerCase(),same=it&&marks.length&&nz(marks.map(a=>a.text).join(''))===nz(it.text);
     if(same||marks.length&&!DOC[r.doc]?.p[r.p0]?.pg){marks.forEach((a,k)=>{const pg=pane.querySelector(`.pg[data-pg="${a.pg}"]`);if(pg)qFlashRects(pg,a.rects,k===0?sc:null)});return}
     const pgn=DOC[r.doc]?.p[r.p0]?.pg,pg=pgn&&pane.querySelector(`.pg[data-pg="${pgn}"]`);if(!pg)return;
-    if(!pg.querySelector('.textLayer .endOfContent'))return setTimeout(tick,100);const rs=qTextRects(pg,rtext(r));if(rs&&rs.length)qFlashRects(pg,rs,sc);else marks.forEach((a,k)=>{const g=pane.querySelector(`.pg[data-pg="${a.pg}"]`);if(g)qFlashRects(g,a.rects,k===0?sc:null)})};
+    if(!pg.querySelector('.textLayer .endOfContent'))return setTimeout(tick,100);const rs=id?qTextRects(pg,rtext(r)):qHitRects(pg,r);if(rs&&rs.length)qFlashRects(pg,rs,sc);else marks.forEach((a,k)=>{const g=pane.querySelector(`.pg[data-pg="${a.pg}"]`);if(g)qFlashRects(g,a.rects,k===0?sc:null)})};
   setTimeout(tick,30)}
 /* ---------- board workspace: drag to link, select several, zoom to fit ---------- */
 const MS=new Set();let lkDrag=null,msBox=null,wsZone=false,lkhFor=null,lkhT=0;
@@ -1352,7 +1374,7 @@ async function pageText(doc,page){const o=await ocrGet(doc),pg=o&&o.pages[page.p
   return {items:pg.l.map(([t,x0,y0,x1,y1])=>{const h=y1-y0,fs=Math.max(2,h*.78);return {str:t,dir:'ltr',width:Math.max(1,x1-x0),height:fs,transform:[fs,0,0,fs,x0,y0+h*.2],fontName:'ocrF',hasEOL:true}}),styles:{ocrF:{fontFamily:'sans-serif',ascent:.85,descent:-.15,vertical:false}}}}
 async function mkTL(pane,div,page,vp,z){div.querySelector('.textLayer')?.remove();const cv=div.querySelector('canvas'),tl=document.createElement('div');tl.className='textLayer';tl.style.setProperty('--scale-factor',z);if(vp.rotation%360)tl.dataset.mainRotation=vp.rotation%360;if(cv)cv.after(tl);else div.prepend(tl);
   const tc=await pageText(pane.dataset.doc,page);await window.pdfjsLib.renderTextLayer({textContentSource:tc,container:tl,viewport:vp,textDivs:[]}).promise;
-  const eoc=document.createElement('div');eoc.className='endOfContent';tl.append(eoc);tl.addEventListener('mousedown',()=>eoc.classList.add('active'));document.addEventListener('mouseup',()=>eoc.classList.remove('active'))}
+  const eoc=document.createElement('div');eoc.className='endOfContent';tl.append(eoc);tl.addEventListener('mousedown',()=>eoc.classList.add('active'))}
 function ocrTodo(d,n,o){const has=new Set(d.p.filter(q=>q.pg&&!q.ocr).map(q=>q.pg)),out=[];for(let i=1;i<=n;i++)if(!has.has(i)&&!(o&&o.pages[i]))out.push(i);return out}
 function ocrParse(tsv,vp){const L=new Map(),P=new Map();
   for(const row of String(tsv||'').split('\n')){const c=row.split('\t');if(c[0]!=='5'||c.length<12)continue;const t=c.slice(11).join('\t').trim(),conf=+c[10];if(!t||(conf<25&&!/[\p{L}\p{N}]/u.test(t)))continue;
@@ -1484,6 +1506,177 @@ function cxNoteAt(x,y){const c=document.elementFromPoint(x,y)?.closest('#ws .car
 function cxMark(id){document.querySelectorAll('#ws .card.cxt').forEach(c=>{if(c.dataset.id!==id)c.classList.remove('cxt')});if(id)cardEl(id)?.classList.add('cxt')}
 function cxAttach(id,r,mkAnns){const n=S.items.find(i=>i.id===id);cxMark(null);if(!n||!r)return false;snap();(n.anchors=n.anchors||[]).push(r);(mkAnns?mkAnns():[]).forEach(a=>{if(!liveQ(a))a.q=n.id});
   renderAll();save();flashCard(id);S.sel=id;cxLines();toast('Connected to the note: '+cite(r),5000,['Undo',doUndo]);return true}
+/* ---------- review fixes: undo inside notes, show what undo changed, ask before removing a document, copy with citation ---------- */
+/* Typing in a note is undone by the app's own undo, a few words at a time (a pause, a new line or a paste starts a new step).
+   The browser's own undo cannot be used there: the note text is rewritten by Enter, paste and formatting, which confuses it. */
+let tyT=0,tyId=null;
+wsEl.addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('.cb[contenteditable]');if(!c)return;const id=c.closest('.card')?.dataset.id,now=Date.now(),d=e.data||'';
+  if(id!==tyId||now-tyT>1000||d.length>1&&e.inputType!=='insertCompositionText'||d==='\n')hold();tyT=now;tyId=id},true);
+function noteUndo(el,back){const id=el.closest('.card')?.dataset.id,it=S.items.find(i=>i.id===id),a=it?it.text:'',c0=caretOff(el);tyId=null;
+  (back?doUndo:doRedo)();const n=S.items.find(i=>i.id===id),e2=n&&cardEl(id)?.querySelector('.cb[contenteditable]');if(!e2)return;
+  const b=n.text;if(a===b&&S.sel&&S.sel!==id)return;let k=0;while(k<a.length&&k<b.length&&a[k]===b[k])k++;let s=0;while(s<a.length-k&&s<b.length-k&&a[a.length-1-s]===b[b.length-1-s])s++;
+  e2.focus({preventScroll:true});toRaw(e2,null);setSel(e2,a===b&&c0!=null?Math.min(c0,b.length):b.length-s)}
+wsEl.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.cb[contenteditable]');if(!el||!(e.ctrlKey||e.metaKey)||e.altKey)return;const k=e.key.toLowerCase();
+  if(k==='z'||k==='y'){e.preventDefault();e.stopPropagation();noteUndo(el,k==='z'&&!e.shiftKey)}});
+wsEl.addEventListener('beforeinput',e=>{const el=e.target.closest&&e.target.closest('.cb[contenteditable]');if(el&&(e.inputType==='historyUndo'||e.inputType==='historyRedo')){e.preventDefault();noteUndo(el,e.inputType==='historyUndo')}});
+/* After undo or redo, select and flash the card that changed, so you can see what came back */
+function undoShown(prev){let o;try{o=JSON.parse(prev)}catch(e){return}const K=i=>JSON.stringify({...i,x:0,y:0,o:0}),old=new Map((o.items||[]).map(i=>[i.id,i]));
+  /* the card that changed most: added or edited first, else the one that moved furthest in the notebook order */
+  const sc=S.items.map(i=>{const p=old.get(i.id);return [i,!p||K(p)!==K(i)?1e9:Math.abs((i.o??0)-(p.o??0))+(!nbOn()&&(i.x!==p.x||i.y!==p.y)?.5:0)]}).filter(x=>x[1]>0);if(!sc.length)return;
+  const it=sc.sort((a,b)=>b[1]-a[1]||(a[0].o??0)-(b[0].o??0))[0][0];S.sel=it.id;select(it.id);requestAnimationFrame(()=>{const e=cardEl(it.id);if(!e)return;if(nbOn())e.scrollIntoView({block:'nearest'});flashCard(it.id)})}
+/* Removing a document also removes the quotes taken from it, so ask first */
+function removeDocAsk(id){const d=DOC[id];if(!d)return;const q=S.items.filter(i=>i.type==='ex'&&i.src.doc===id).length,
+    n=S.items.filter(i=>i.type==='note'&&((i.anchors||[]).some(a=>a.doc===id)||(i.at&&i.at.doc===id))).length,m=(S.ann[id]||[]).length+S.hl.filter(h=>h.doc===id).length;
+  if(!q&&!n&&!m)return removeDoc(id);const pl=(k,w)=>k+' '+w+(k===1?'':'s');
+  const what=[q?`${pl(q,'quote')} taken from it will be deleted from your notes`:'',n?`${pl(n,'note')} will lose ${n===1?'its':'their'} citation to it`:'',m?`${pl(m,'mark')} on it will be removed`:''].filter(Boolean);
+  modal(`Remove “${d.short}”?`,`<p class="txt">${esc(what.join('; ').replace(/^./,c=>c.toUpperCase()))}. Undo brings them back.</p>`,[['Remove document',()=>{close();removeDoc(id)}],['Cancel',close]])}
+/* Copy quotes and notes with their citations, ready to paste into a draft */
+const cardText=it=>it.type==='ex'?`“${it.text.replace(/\s+/g,' ').trim()}” (${cite(it.src)})`:it.text.trim()+(seeL(it).length?` [see ${seeL(it).join('; ')}]`:'');
+function copyCards(its){const t=its.map(cardText).join('\n\n');navigator.clipboard.writeText(t).then(()=>toast(its.length>1?`${its.length} cards copied with citations`:its[0].type==='ex'?'Quote copied with its citation':'Note copied'),()=>toast('Copy was blocked. Select the text and copy it.'))}
+function copyCited(text,c){navigator.clipboard.writeText(`“${text.replace(/\s+/g,' ').trim()}” (${c})`).then(()=>toast('Copied with the citation'),()=>toast('Copy was blocked. Select the text and copy it.'))}
+document.addEventListener('copy',e=>{if(!wsZone||e.target.closest&&e.target.closest('input,textarea,[contenteditable]')||!getSelection().isCollapsed)return;
+  const ids=!nbOn()&&MS.size>1?[...MS]:S.sel?[S.sel]:[];ensureOrder();const its=S.items.filter(i=>ids.includes(i.id)).sort((a,b)=>(a.o??0)-(b.o??0));if(!its.length)return;
+  e.preventDefault();e.clipboardData.setData('text/plain',its.map(cardText).join('\n\n'));toast(its.length>1?`${its.length} cards copied with citations`:its[0].type==='ex'?'Quote copied with its citation':'Note copied')});
+/* DOCX outline: the title and headings carry the standard Title and Heading 1 styles, so they show in the navigation pane and in a table of contents */
+const DOCX_STY=[['word/_rels/document.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>'],
+  ['word/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/><w:sz w:val="22"/></w:rPr></w:rPrDefault></w:docDefaults>'+
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'+
+    '<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:rPr><w:b/><w:sz w:val="36"/></w:rPr></w:style>'+
+    '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:keepNext/><w:outlineLvl w:val="0"/></w:pPr><w:rPr><w:b/><w:sz w:val="28"/></w:rPr></w:style></w:styles>']];
+/* Paragraph numbers in citations. A judgment numbers its own paragraphs ("12." at the start); when a document has a running
+   sequence of such numbers, citations and the margin use them, and text inside a paragraph cites that paragraph's number.
+   A document without its own numbering keeps the count of its paragraphs. */
+function ownNums(d){const C=ownNums.c||(ownNums.c=new WeakMap()),c=C.get(d.p);if(c!==undefined&&c.len===d.p.length)return c.at;const at=[],own=[];let last=0,hits=0;
+  d.p.forEach((q,i)=>{const m=!q.h&&/^([0-9०-९]{1,3})[.)]\s/.exec(q.t),k=m?+m[1].replace(/[०-९]/g,x=>x.charCodeAt(0)-0x966):0;if(k===1&&last&&hits<6){last=0;hits=0}if(k&&k>last&&k<=last+3&&(last||k<=2)){last=k;hits++;own[i]=1}at[i]=last||null});
+  const v=hits>=3?{at,own}:null;C.set(d.p,{len:d.p.length,at:v});return v}
+function pnum(d,i){const q=d.p[i];if(!q)return null;const o=ownNums(d);return o?o.at[i]:q.n||null}
+function pgut(d,i){const o=ownNums(d);return o?(o.own[i]?o.at[i]:''):d.p[i].n}
+/* A quote never starts or ends in the middle of a word: a selection that cuts a word is widened to the whole word */
+function wordSnap(r){const d=DOC[r.doc];if(!d||!d.p[r.p0]||!d.p[r.p1])return r;const w=c=>!!c&&/[\p{L}\p{N}\p{M}]/u.test(c),a=d.p[r.p0].t,b=d.p[r.p1].t;let o0=r.o0,o1=r.o1,k=0;
+  while(o0>0&&k++<40&&w(a[o0-1])&&w(a[o0]))o0--;k=0;while(o1<b.length&&k++<40&&w(b[o1-1])&&w(b[o1]))o1++;return o0===r.o0&&o1===r.o1?r:{...r,o0,o1}}
+/* ---------- data safety: repair damaged state, flush on close, second window, PDF storage, page memory ---------- */
+/* Repairs a saved project whose fields are missing or damaged (older versions, hand-edited files), so it opens instead of showing a blank app.
+   Only broken parts are touched: a quote that lost its place becomes a plain note with the same words; unusable marks and links are dropped. */
+function fixState(){const B=blank(),obj=x=>x&&typeof x==='object'&&!Array.isArray(x);
+  for(const k of ['docs','items','groups','links','hl'])S[k]=Array.isArray(S[k])?S[k].filter(x=>x&&typeof x==='object'):[];
+  for(const k of ['fold','view','zoom','ann'])if(!obj(S[k]))S[k]={};
+  if(!Array.isArray(S.panes))S.panes=[null,null];if(!Array.isArray(S.marked))S.marked=B.marked;
+  if(!obj(S.v)||![S.v.x,S.v.y,S.v.k].every(Number.isFinite)||S.v.k<=0)S.v=B.v;if(!Number.isFinite(S.spf))S.spf=B.spf;
+  S.docs=S.docs.filter(d=>d.id!=null);S.docs.forEach(d=>{if(!Array.isArray(d.p))d.p=[];d.p=d.p.filter(q=>q!=null&&(typeof q==='string'||typeof q.t==='string'));if(d.short==null)d.short=d.title||'Document';if(d.title==null)d.title=d.short});
+  const P={};S.docs.forEach(d=>P[d.id]=d.p.map(q=>typeof q==='string'?q.replace(/^# /,''):q.t));
+  const ok=r=>{const p=r&&P[r.doc];if(!p)return false;return [r.p0,r.o0,r.p1,r.o1].every(Number.isInteger)&&r.p0>=0&&r.p0<=r.p1&&r.p1<p.length&&r.o0>=0&&r.o0<=p[r.p0].length&&r.o1>=0&&r.o1<=p[r.p1].length};
+  S.items.forEach(i=>{if(i.id==null)i.id=uid();if(!Number.isFinite(i.x))i.x=0;if(!Number.isFinite(i.y))i.y=0;if(typeof i.text!=='string')i.text=i.text==null?'':String(i.text);
+    if(i.type==null)i.type='note';if(i.type==='ex'&&!ok(i.src)){i.type='note';i.anchors=[];delete i.src}if(i.type==='note')i.anchors=Array.isArray(i.anchors)?i.anchors.filter(ok):[]});
+  S.hl=S.hl.filter(ok);S.links=S.links.filter(l=>Array.isArray(l)&&l.length===2);
+  for(const k of Object.keys(S.ann)){const l=S.ann[k];S.ann[k]=Array.isArray(l)?l.filter(a=>a&&typeof a==='object'&&a.pg>=1&&(!['hl','ul','st'].includes(a.t)||Array.isArray(a.rects))):[]}
+  for(const k of Object.keys(S.fold)){const f=S.fold[k];S.fold[k]=Array.isArray(f)?f.filter(x=>Array.isArray(x)&&Number.isInteger(x[0])&&Number.isInteger(x[1])&&x[0]>=0&&x[0]<=x[1]&&(!P[k]||x[1]<P[k].length)):[]}}
+/* A pending save is written at once when the window is closed, reloaded or hidden, so the last words typed are kept. */
+function flushSave(){if(saveT)saveNow();if(disk&&diskT){clearTimeout(diskT);diskT=0;writeDisk()}}
+addEventListener('pagehide',flushSave);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')flushSave()});
+/* The same project open in two windows: each save would overwrite the other's work. Each window says when it opens and saves; the other one warns. */
+const TAB=uid(),LIVE='fluid-reader-live',liveSeen=new Set();
+function liveSay(k){if(!S)return;try{localStorage.setItem(LIVE,JSON.stringify({k,pid:S.pid,tab:TAB,t:Date.now()}))}catch(e){}}
+addEventListener('storage',e=>{if(e.key!==LIVE||!e.newValue||!S)return;let m;try{m=JSON.parse(e.newValue)}catch(_){return}
+  if(!m||m.tab===TAB||m.pid!==S.pid||liveSeen.has(m.tab))return;liveSeen.add(m.tab);liveSay('here');
+  toast('This project is also open in another window. Work in one window only, or changes in one will overwrite the other.',12000)});
+/* A PDF that could not be stored would be missing next time: say so once, plainly. */
+let bytesWarned=false;function bytesLost(){if(bytesWarned)return;bytesWarned=true;setTimeout(()=>toast('This browser would not store the PDF, so its pages may be missing next time. Use Menu, Save project to keep a file with the PDF in it.',9000),2600)}
+/* Pages far from view give back their picture memory (a long PDF would otherwise hold hundreds of full-size page images); they are drawn again on the way back. */
+function pgFree(div){const cv=div.querySelector('canvas');if(!cv||!div._done)return;try{div._task?.cancel()}catch(e){}div._task=null;cv.width=cv.height=0;div._done=0}
+function pgFar(pane){pane._far?.disconnect();const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)pgFree(e.target)}),{root:pane.querySelector('.sc'),rootMargin:'4000px 0px'});
+  pane.querySelectorAll('.pg').forEach(p=>io.observe(p));pane._far=io}
+/* Adding again a PDF whose pages were missing (a project file saved without them, or browser storage cleared) puts the pages back under the same document, so its notes and marks stay attached. */
+async function relinkPdf(d,u8){const x=S.docs.find(o=>o.pdf&&!o.sample&&o.meta===d.meta&&o.title===d.title&&!mem[o.id]);if(!x||await getBytes(x.id))return false;
+  await putBytes(x.id,u8);delete pdfs[x.id];document.querySelectorAll('.pane').forEach(p=>{if(p.dataset.doc===x.id)p.dataset.pk=''});S.panes[0]=x.id;renderAll();toast(`Pages restored for ${x.short}. Its notes and marks are kept.`,5000);return true}
+/* After switching projects, the previous project's PDFs are let go (they are read again from storage if that project is opened again). */
+function dropUnused(){const keep=new Set(S.docs.map(d=>d.id));if(!bytesWarned)for(const id of Object.keys(mem))if(!keep.has(id))delete mem[id];
+  for(const id of Object.keys(pdfs)){if(keep.has(id)||ocrJob&&ocrJob.doc===id)continue;const pr=pdfs[id];delete pdfs[id];
+    pr.then(x=>{if(x&&![...document.querySelectorAll('.pane')].some(p=>p._pdf===x))x.destroy()}).catch(()=>{})}}
+/* one listener for every text layer, instead of one per page that was never removed */
+document.addEventListener('mouseup',()=>document.querySelectorAll('.textLayer .endOfContent.active').forEach(e=>e.classList.remove('active')));
+
+/* ---------- look and learnability (w4): plain tooltips, keyboard focus in menus and dialogs ---------- */
+{const tip=(sel,t)=>document.querySelectorAll(sel).forEach(e=>{if(!e.title)e.title=t});
+  tip('#ptb [data-pa=hl]','Highlight the selected text');tip('#ptb [data-pa=cm]','Write a note about this passage');
+  tip('#tAtt','Add this passage to the note you chose');tip('#zo','Zoom out');tip('#zi','Zoom in');tip('#zl','Zoom level');
+  tip('#q','Search your notes and every document (Ctrl+F)');tip('#proj','Project name. Click to rename it.');
+  $('#bFile').title='Menu: save, export, all marks, help';
+  // dynamic controls: give them a plain tooltip when the pointer reaches them
+  document.addEventListener('pointerover',e=>{const t=e.target;if(!t.closest)return;
+    if(t.matches('.pgi')&&!t.title)t.title='Page number. Type a page and press Enter.';
+    else if(t.matches('.nbh input'))t.title=t.scrollWidth>t.clientWidth?t.value:''},true);
+  // keyboard: remember where focus was, give it back when a menu or dialog closes
+  let last=null,kAt=0,pAt=0;
+  document.addEventListener('keydown',()=>{kAt=performance.now()},true);document.addEventListener('pointerdown',()=>{pAt=performance.now()},true);
+  document.addEventListener('focusin',e=>{if(!e.target.closest('#md,#menu,#cp'))last=e.target},true);
+  const back=()=>{if(kAt<pAt)return;const a=document.activeElement;if((!a||a===document.body||a.closest('#md,#menu'))&&last&&last.isConnected&&last.getClientRects().length)last.focus({preventScroll:true})};
+  const watch=(el,shown)=>{let was=false;new MutationObserver(()=>{const now=el.style.display===shown;if(was&&!now)back();was=now}).observe(el,{attributes:true,attributeFilter:['style']})};
+  watch($('#md'),'grid');watch($('#menu'),'block');
+  // Tab closes a menu (arrows move in it); Home and End jump to the first and last item
+  $('#menu').addEventListener('keydown',e=>{const it=[...$('#menu').querySelectorAll('.mi:not([disabled])')];
+    if(e.key==='Tab'){e.preventDefault();closeMenu()}else if(e.key==='Home'&&it.length){e.preventDefault();it[0].focus()}else if(e.key==='End'&&it.length){e.preventDefault();it[it.length-1].focus()}});
+  // Tab stays inside an open dialog
+  document.addEventListener('keydown',e=>{if(e.key!=='Tab'||$('#md').style.display!=='grid'||$('#menu').style.display==='block'||$('#cp').style.display==='grid')return;
+    const f=[...$('#md section').querySelectorAll('button,input,select,textarea,a[href],[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.getClientRects().length);if(!f.length)return;
+    const i=f.indexOf(document.activeElement);
+    if(i<0){e.preventDefault();f[0].focus()}else if(e.shiftKey&&i===0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}},true);
+}
+/* ---------- reading PDFs: keep your place, find hits on the page, move marks ---------- */
+/* Reading position per document, S.rpos[doc] (optional): {pg,y,h} in pages view (PDF page units, so it survives zoom) or {p,f} in text view.
+   Kept while scrolling; used when the pages are rebuilt (zoom, resize), when you come back to a tab, after reload, and when switching pages/text view. */
+function rposRec(pane,re){const d=DOC[pane.dataset.doc],sc=pane.querySelector('.sc');if(!d||!sc)return;const top=sc.getBoundingClientRect().top+2+(re&&pane._za||0);
+  if(pane.dataset.mode==='pages'){if(!pane._ready||!pane._n||!pane.querySelector('.pages'))return;
+    for(const p of pane.querySelectorAll('.pages .pg:not(.pfh)')){const v=pfVis(p);if(v[1]<=top)continue;const b=p.getBoundingClientRect(),h=+p.dataset.h,k=b.height/h;if(!k)continue;
+      (S.rpos=S.rpos||{})[d.id]={pg:+p.dataset.pg,y:Math.round(Math.max(0,(Math.max(top,v[0])-b.top)/k)*10)/10,h};return}}
+  else if(pane.dataset.mode==='text'){for(const el of sc.querySelectorAll('[data-p]')){const b=el.getBoundingClientRect();if(b.bottom<=top||!b.height)continue;
+      (S.rpos=S.rpos||{})[d.id]={p:+el.dataset.p,f:Math.round(Math.max(0,(top-b.top)/b.height)*100)/100};return}}}
+const rposOn=(d,pg)=>d.p.map((q,i)=>i).filter(i=>d.p[i].pg===pg);
+function rposApply(pane,d){const r=S.rpos&&S.rpos[d.id];if(!r)return;let pg=r.pg,y=r.y||0;
+  if(pg==null){const q=d.p[r.p];if(!q||!q.pg)return;pg=q.pg;const on=rposOn(d,pg),el=pane.querySelector(`.pg[data-pg="${pg}"]`);y=el?Math.max(0,(on.indexOf(r.p)/Math.max(1,on.length)-.05)*(+el.dataset.h)):0}
+  const sc=pane.querySelector('.sc'),segs=[...pane.querySelectorAll(`.pages .pg[data-pg="${pg}"]:not(.pfh)`)];if(!segs.length)return;
+  let seg=segs.find(p=>{const b=p.getBoundingClientRect(),k=b.height/(+p.dataset.h);return (pfVis(p)[1]-b.top)/k>y+1})||segs[segs.length-1];
+  const b=seg.getBoundingClientRect(),k=b.height/(+seg.dataset.h),at=Math.max(b.top+y*k,pfVis(seg)[0]);sc.scrollTop+=at-sc.getBoundingClientRect().top-(y<1&&!pane._za?12:2)-(pane._za||0);pane._za=0}
+function rposText(pane,d){const r=S.rpos&&S.rpos[d.id],sc=pane.querySelector('.sc');if(!r||!sc)return 0;let p=r.p,f=r.f||0;
+  if(p==null){const on=rposOn(d,r.pg);if(on.length){p=on[Math.min(on.length-1,Math.floor(on.length*(r.y||0)/(r.h||1)))];f=0}else{p=d.p.findIndex(q=>q.pg>r.pg);if(p<0)return 0;f=0}}
+  const el=[...sc.querySelectorAll('[data-p]')].find(e=>+e.dataset.p>=p);if(!el)return 0;const b=el.getBoundingClientRect();return Math.max(0,sc.scrollTop+b.top+f*b.height-sc.getBoundingClientRect().top-2)}
+let rposF=0,rposS=0;
+/* Ctrl+wheel zoom keeps the line under the pointer in place */
+docs.addEventListener('wheel',e=>{if(!(e.ctrlKey||e.metaKey))return;const pane=e.target.closest('.pane');if(!pane||!pane._n||!e.target.closest('.pages'))return;pane._za=Math.max(0,e.clientY-pane.querySelector('.sc').getBoundingClientRect().top-2)},{passive:true});
+docs.addEventListener('scroll',e=>{const sc=e.target;if(!sc.classList||!sc.classList.contains('sc'))return;const pane=sc.closest('.pane');if(!pane||rposF)return;
+  rposF=requestAnimationFrame(()=>{rposF=0;if(!pane.isConnected)return;rposRec(pane);clearTimeout(rposS);rposS=setTimeout(save,1500)})},true);
+/* A search hit in pages view: find the hit by its surrounding words, so the right one flashes even when the word comes up several times on the page */
+function qHitRects(pgEl,r){const d=DOC[r.doc],q=d&&d.p[r.p0];if(!q)return null;const tl=pgEl.querySelector('.textLayer');if(!tl)return null;const ok=c=>/[\p{L}\p{N}]/u.test(c),norm=t=>[...t].filter(ok).join('').toLowerCase();
+  const o1=r.p1===r.p0?r.o1:q.t.length,pre=norm(q.t.slice(0,r.o0)).slice(-40),hit=norm(q.t.slice(r.o0,o1)),post=norm(q.t.slice(o1)).slice(0,40);if(hit.length<1)return null;
+  const spans=[...tl.querySelectorAll('span')].filter(s=>!s.children.length&&s.textContent);let big='';const own=[];spans.forEach((s,i)=>{const n=norm(s.textContent);for(const _ of n)own.push(i);big+=n});
+  let a=-1;for(const [x,y] of [[pre,post],[pre.slice(-15),post.slice(0,15)],[pre.slice(-15),''],['',post.slice(0,15)]]){const k=big.indexOf(x+hit+y);if(k>-1){a=k+x.length;break}}
+  if(a<0)return qTextRects(pgEl,q.t.slice(r.o0,o1));
+  const rg=document.createRange(),pb=pgEl.getBoundingClientRect(),K=(+pgEl.dataset.w)/pb.width,out=[];
+  /* exact characters: walk the spans' text, counting letters and digits only */
+  let n=0;for(let i=0;i<spans.length&&n<a+hit.length;i++){const tn=spans[i].firstChild;if(!tn||tn.nodeType!==3){n+=norm(spans[i].textContent).length;continue}const t=tn.data;let s0=-1,e0=-1;
+    for(let j=0;j<t.length;j++){const cs=[...norm(t[j])].length;if(cs){if(n>=a&&n<a+hit.length){if(s0<0)s0=j;e0=j+1}n+=cs}}
+    if(s0>-1){rg.setStart(tn,s0);rg.setEnd(tn,e0);for(const c of rg.getClientRects())if(c.width>0&&c.height>0)out.push([(c.left-pb.left)*K,(c.top-pb.top)*K,c.width*K,c.height*K])}}
+  return out.length?out:null}
+/* Move a note, text, box, arrow or drawing: drag it with Select. A click still opens it. */
+const MVT=['note','text','box','arrow','ink'];let mvD=null,mvClick=false;
+function mvBox(a){if(a.t==='note')return [a.x,a.y,20,20];if(a.t==='box')return [a.x,a.y,a.w,a.h];
+  if(a.t==='text'){const s=a.size||13,ls=(a.text||'').split('\n');return [a.x,a.y,Math.max(40,...ls.map(l=>l.length*s*.52)),ls.length*s*1.25]}
+  const xs=a.t==='arrow'?[a.x1,a.x2]:a.pts.map(p=>p[0]),ys=a.t==='arrow'?[a.y1,a.y2]:a.pts.map(p=>p[1]);return [Math.min(...xs),Math.min(...ys),Math.max(...xs)-Math.min(...xs),Math.max(...ys)-Math.min(...ys)]}
+function mvShift(a,dx,dy){const r=x=>Math.round(x*10)/10;if('x' in a&&a.t!=='arrow'){a.x=r(a.x+dx);a.y=r(a.y+dy)}if(a.t==='arrow'){a.x1=r(a.x1+dx);a.x2=r(a.x2+dx);a.y1=r(a.y1+dy);a.y2=r(a.y2+dy)}if(a.t==='ink')a.pts=a.pts.map(p=>[r(p[0]+dx),r(p[1]+dy)])}
+docs.addEventListener('pointerover',e=>{const g=e.target.closest&&e.target.closest('svg.an .a');if(!g||S.tool!=='select')return;const pane=g.closest('.pane'),a=pane&&(S.ann[pane.dataset.doc]||[]).find(x=>x.id===g.dataset.a);if(a&&MVT.includes(a.t))g.style.cursor='move'});
+docs.addEventListener('pointerdown',e=>{const g=e.target.closest('svg.an .a');if(!g||e.button!==0||S.tool!=='select')return;const pane=g.closest('.pane'),doc=pane.dataset.doc,a=(S.ann[doc]||[]).find(x=>x.id===g.dataset.a);if(!a||!MVT.includes(a.t))return;
+  e.preventDefault();const svg=g.ownerSVGElement,b=svg.getBoundingClientRect(),vb=svg.viewBox.baseVal;mvD={doc,a,g,pid:e.pointerId,x0:e.clientX,y0:e.clientY,k:vb.width/b.width,W:vb.width,H:vb.height,bx:mvBox(a),moved:false,dx:0,dy:0}});
+addEventListener('pointermove',e=>{const m=mvD;if(!m||e.pointerId!==m.pid)return;if(!m.moved){if(Math.hypot(e.clientX-m.x0,e.clientY-m.y0)<5)return;m.moved=true;closeAE(true);document.body.classList.add('mvdrag')}
+  const [x,y,w,h]=m.bx;m.dx=Math.min(m.W-Math.min(w,m.W)-x,Math.max(-x,(e.clientX-m.x0)*m.k));m.dy=Math.min(m.H-Math.min(h,m.H)-y,Math.max(-y,(e.clientY-m.y0)*m.k));
+  const g=document.querySelector(`.pane svg.an [data-a="${m.a.id}"]`)||m.g;g.setAttribute('transform',`translate(${m.dx} ${m.dy})`)});
+function mvEnd(e){const m=mvD;if(!m||e.pointerId!==m.pid)return;mvD=null;if(!m.moved)return;document.body.classList.remove('mvdrag');mvClick=true;setTimeout(()=>mvClick=false,300);
+  if(e.type!=='pointerup'||(Math.abs(m.dx)<.5&&Math.abs(m.dy)<.5)){annChanged();return}const a=(S.ann[m.doc]||[]).find(x=>x.id===m.a.id);if(!a){annChanged();return}
+  snap();mvShift(a,m.dx,m.dy);annChanged()}
+addEventListener('pointerup',mvEnd);addEventListener('pointercancel',mvEnd);
+docs.addEventListener('click',e=>{if(mvClick&&e.target.closest('svg.an')){e.stopPropagation();e.preventDefault();mvClick=false}},true);
+/* Find anything (Ctrl+K): typed words can also be searched for in the documents */
+{const base=cpAll;cpAll=function(){const all=base(),q=$('#cpq').value.trim(),ql=q.toLowerCase();if(q.length<2)return all;let n=0;for(const d of S.docs){for(const x of d.p){let k=0;const t=x.t.toLowerCase();while(n<150&&(k=t.indexOf(ql,k))>-1){n++;k+=ql.length}}}
+  if(n)all.push({label:`Search the documents for “${q}”`,kind:`Search · ${n===150?'150+':n} result${n===1?'':'s'}`,kw:'',fn:()=>{const i=$('#q');i.value=q;search();i.focus()}});return all}}
+{const base=cpDraw;cpDraw=function(){const k=cpL.findIndex(x=>/^Search ·/.test(x.kind));if(k>-1&&k<cpL.length-1)cpL.push(...cpL.splice(k,1));base()}}
 /* ---------- menus, dialogs ---------- */
 /* one small menu for everything: the main menu, document options, cards, selections */
 function popMenu(items,at){const m=$('#menu');if(m.style.display==='block'&&at&&at.nodeType&&m._owner===at){closeMenu();return}
@@ -1496,7 +1689,7 @@ $('#menu').addEventListener('pointerdown',e=>e.preventDefault());
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-mi]');if(!b||b.disabled)return;const it=$('#menu')._items[+b.dataset.mi];closeMenu();it.fn()});
 const MENU=()=>[{label:'New project',fn:newProject},{label:'Open project…',fn:()=>$('#fProj').click()},{label:'Add documents…',kbd:'Ctrl+O',fn:()=>$('#fDocs').click()},0,
   {label:'Save project',kbd:'Ctrl+S',fn:saveProject},{label:'Export outline…',kbd:'Ctrl+E',fn:exportDlg},{label:'Restore an earlier version…',fn:restoreDlg},0,
-  {label:'Find anything…',kbd:'Ctrl+K',fn:openCP},{label:document.body.classList.contains('focus')?'Leave focus mode':'Focus mode',kbd:'Ctrl+.',fn:toggleFocus},0,
+  {label:'Find anything…',kbd:'Ctrl+K',fn:openCP},{label:'All marks in the project…',fn:allMarks},{label:document.body.classList.contains('focus')?'Leave focus mode':'Focus mode',kbd:'Ctrl+.',fn:toggleFocus},0,
   {label:'Load the sample project',fn:async()=>{await saveNow();const f=S.spf;undo=[];redo=[];seed();S.spf=f;renderAll();lay();requestAnimationFrame(()=>{tidy();save()})}},{label:'Help',kbd:'F1',fn:help}];
 $('#bProj').onclick=e=>{e.stopPropagation();projMenu()};
 $('#bFile').onclick=e=>{e.stopPropagation();popMenu(MENU(),$('#bFile'))};
@@ -1504,7 +1697,7 @@ function toggleSplit(){if(S.docs.length<2)return toast('Add a second document to
 function paneItems(pane){const pi=+pane.dataset.pi,d=DOC[pane.dataset.doc];if(!d)return [];const pages=isPages(d),setView=v=>()=>{S.view[d.id]=v;S.asel=null;closeAE(true);renderDocs();save()};
   return [...(d.pdf?[{label:'Show as pages',on:pages,fn:setView('pages')},{label:'Show as plain text',on:!pages,fn:setView('text')},0]:[]),
     ...(pages?[{label:'List marks and comments…',fn:()=>commentsDlg(pane)},{label:'Save PDF with marks',fn:()=>savePdf(d.id)},{label:ocrJob&&ocrJob.doc===d.id?'Stop recognising text':'Recognise text in scanned pages…',fn:()=>ocrJob&&ocrJob.doc===d.id?ocrStop():ocrDlg(d.id)},...pfPaneItems(pane)]:[{label:'Show only marked text',on:!!S.marked[pi],fn:()=>{S.marked[pi]=!S.marked[pi];renderDocs();save()}}]),
-    {label:'All marks in the project…',fn:allMarks},{label:'Compare with another document',on:!!(S.split&&S.docs.length>1),fn:toggleSplit},0,{label:'Remove from project',fn:()=>removeDoc(d.id)}]}
+    {label:'All marks in the project…',fn:allMarks},{label:'Compare with another document',on:!!(S.split&&S.docs.length>1),fn:toggleSplit},0,{label:'Remove from project…',fn:()=>removeDocAsk(d.id)}]}
 $('#menu').addEventListener('keydown',e=>{const it=[...$('#menu').querySelectorAll('.mi')],k=it.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();it[(k+1)%it.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();it[(k-1+it.length)%it.length].focus()}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,[data-mb]'))closeMenu()});
 function modal(t,body,btns){$('#mdT').textContent=t;$('#mdB').innerHTML=body;const f=$('#mdF');f.innerHTML='';btns.forEach(([l,fn])=>{const b=document.createElement('button');b.className='btn';b.textContent=l;b.onclick=fn;f.appendChild(b)});$('#md').style.display='grid';f.lastChild.focus()}
@@ -1518,33 +1711,38 @@ $('#bUndo').onclick=doUndo;$('#bRedo').onclick=doRedo;
 $('#proj').addEventListener('focus',hold);
 $('#proj').addEventListener('change',()=>{commit();S.name=$('#proj').value.trim()||'Untitled project';$('#proj').value=S.name;save()});
 $('#proj').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
-const help=()=>modal('How to use Fluid Reader',`<ul>
-<li><b>Layout:</b> drag the bar between the document and the notes to make either side bigger. Drag it to the edge to hide one side; double-click it for half and half. Or press Document, Both or Notes at the top (<kbd class="k">Alt+1</kbd>, <kbd class="k">Alt+2</kbd>, <kbd class="k">Alt+3</kbd>).</li>
-<li><b>Add documents:</b> PDF, DOCX and text files, with + Add, <kbd class="k">Ctrl+O</kbd>, or by dropping files on the document side. PDF page numbers carry into every citation.</li>
-<li><b>Write a note:</b> press <kbd class="k">N</kbd>, New note, or double-click the notes side. A new note remembers the page you were reading (📄 under the note takes you back). Type <kbd class="k">@</kbd> in a note to link it to another note or quote.</li>
-<li><b>Formatting in notes:</b> <code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code>, <code>==highlight==</code>, lines starting with <code>- </code> or <code>1. </code> make lists, <code>[ ] </code> makes a checklist you can tick, <code>&gt; </code> a quote and <code># </code> a small heading. <kbd class="k">Ctrl+B</kbd> and <kbd class="k">Ctrl+I</kbd> work too. The note shows formatted when you click away.</li>
-<li><b>Find anything:</b> <kbd class="k">Ctrl+K</kbd> finds any command, note, quote, heading, document or project. The search box at the top searches your notes and every document.</li>
-<li><b>Projects:</b> click ▾ beside the project name to switch between matters, start a new one, or restore an earlier version (a copy is kept every 20 minutes while you work). Deleting a note or a mark shows Undo for a few seconds.</li>
-<li><b>Focus mode:</b> <kbd class="k">Ctrl+.</kbd> hides the top bar so only the document and your notes are left. <kbd class="k">Esc</kbd> brings it back.</li>
-<li><b>Notebook:</b> your notes and quotes read top to bottom like a page. + Heading adds a heading; press Enter in a heading to start a note under it. Drag the ⠿ handle to move an item, or press <kbd class="k">Alt+Shift+↑</kbd> / <kbd class="k">↓</kbd>. New items go just below the one you selected. The numbers in the document's margin show where notes and quotes come from; click one to see them.</li>
-<li><b>Quote:</b> select text and choose Quote, or drag it onto the notes. The quote keeps its citation; click the citation to go back to the source.</li>
-<li><b>PDF highlights to notes:</b> drag a highlight from the page into the notebook or onto the board, or click it and choose Quote into notes. Quoting from a PDF also highlights the passage. A highlight that is in your notes has a dotted outline; click it and choose Show in notes to find the quote.</li>
-<li><b>Connect notes to the document:</b> point at a note and drag the round dot on its left edge to a sentence in the document, a highlight, or another card. Or drag selected text or a highlight onto a note. Point at or select a card to see lines to the passages it is connected to.</li>
-<li><b>Scanned PDFs:</b> if a PDF is a scan, a bar above its pages offers Recognise text (also in the ⋯ menu beside the tabs). It reads the words in English, Hindi or both, on this computer, so you can select, highlight, quote and search them. Save PDF with marks then also makes the scan searchable in other PDF readers.</li>
-<li><b>Living quotes:</b> point at a quote to grow or trim it by a sentence at the start or end. Rest the pointer on its citation to read the passage around it; click the citation to go there and see the quoted words flash.</li>
-<li><b>Board tools:</b> drag the round handle on a card to another card to link them; click a link line to remove it. Shift+drag on empty space (or Ctrl+click cards) to select several, then group, line up or delete them. Press F to show all cards.</li>
-<li><b>Fold PDF pages:</b> select a passage, choose Fold from here… (right-click or ⋯), then select a later passage and choose Fold to here. Everything between is folded away, even mid-page. Click the fold bar to open it. Document options ⋯ has Show only marked pages.</li>
-<li><b>Link two passages:</b> select a passage, right-click (or ⋯) and choose Link to another passage. Then select the other passage, in any document, and choose Link here. A chain appears in the margin at both ends; click it to open the other end beside this one, right-click it to remove the link.</li>
-<li><b>All marks:</b> ⋯ beside the tabs, All marks in the project (or <kbd class="k">Ctrl+K</kbd>, All marks) lists every highlight, PDF mark and passage link in the project, by document. Filter by type or colour, search, click a row to go there, or quote it into the notes.</li>
+const help=()=>modal('How to use Fluid Reader',`<div class="hlp" tabindex="0">
+<h4>Start here</h4><ul>
+<li><b>Add documents:</b> + Add at the top, or drop PDF, DOCX or text files on the document side. PDF page numbers carry into every citation.</li>
+<li><b>Mark and quote:</b> select text in the document. A small bar offers Highlight, Quote and Comment; ⋯ or a right-click has the rest. Quote copies the passage into your notes with its citation; click the citation to go back.</li>
+<li><b>Write a note:</b> New note at the bottom right, <kbd class="k">N</kbd>, or double-click the notes side. A new note remembers the page you were reading.</li>
+<li><b>Connect a note to the document:</b> point at a note or quote and drag the round dot on its left edge onto a sentence, a highlight or another card. Point at the card later to see its lines. You can also drag selected text or a highlight onto a note.</li>
+<li><b>PDF highlights to notes:</b> click a highlight and choose Quote into notes, or drag it onto the notes. A highlight that is already in your notes has a dotted outline; click it and choose Show in notes.</li></ul>
+<h4>Reading</h4><ul>
+<li><b>Layout:</b> Document, Both or Notes at the top (<kbd class="k">Alt+1</kbd> <kbd class="k">Alt+2</kbd> <kbd class="k">Alt+3</kbd>), or drag the bar between the two sides. Double-click the bar for half and half.</li>
+<li><b>PDF tools:</b> above the pages: Select, Highlight, Sticky note, ▾ for underline, strike, text, box, arrow and pen, and the colour. With Select, click a mark to recolour, edit or delete it. Page number and zoom are at the bottom; <kbd class="k">Ctrl</kbd> + scroll zooms.</li>
+<li><b>Reading PDFs:</b> each document opens where you left it, also after zooming, reloading or switching between pages and plain text. With Select, drag a note, text, box, arrow or drawing to move it.</li>
+<li><b>Document options:</b> ⋯ at the right of the tabs. Pages or plain text, list of marks, All marks in the project, Save PDF with marks, Recognise text in scanned pages, Show only marked pages, compare two documents side by side, remove.</li>
+<li><b>Scanned PDFs:</b> a bar above the pages offers Recognise text. It reads English, Hindi or both, on this computer, so you can then select, quote and search the words.</li>
+<li><b>Fold pages:</b> select a passage, right-click and choose Fold from here… Then select a later passage and choose Fold to here. Click the fold bar to open it again.</li>
+<li><b>Link two passages:</b> select a passage, right-click and choose Link to another passage… Then select the other passage (any document) and choose Link here. Click the chain in the margin to open the other end; right-click it to remove the link.</li>
+<li><b>All marks:</b> every highlight, mark and passage link in the project, by document. Filter, search, click a row to go there, or quote it into the notes. Open it from ⋯ beside the tabs or Menu.</li>
+<li><b>Defined terms:</b> any (the "Term") in your documents is found; click a dotted term for its definition and every use.</li></ul>
+<h4>Notes</h4><ul>
+<li><b>Notebook and Board:</b> top right of the notes. Notebook reads top to bottom with headings (+ Heading; press Enter in a heading to start a note under it); Board shows the same notes as cards. The numbers in the document's margin show where notes and quotes come from.</li>
+<li><b>Move and arrange:</b> drag the ⠿ handle, or <kbd class="k">Alt+Shift+↑</kbd> / <kbd class="k">↓</kbd>. On the Board, drag a card onto another to group them, Shift+drag on empty space to select several, Tidy to line up, Fit or <kbd class="k">F</kbd> to see all.</li>
+<li><b>Living quotes:</b> point at a quote and use Start + − and End − + to add or remove a sentence. Rest the pointer on the citation to read the passage around it.</li>
+<li><b>Link notes together:</b> type <kbd class="k">@</kbd> in a note, choose Link to… in a card's ⋯ menu, or on the Board drag a card's link handle to another card. Click a link line to remove it.</li>
+<li><b>Copy with citation:</b> click a quote or note and press Ctrl+C, or use its ⋯ menu, to copy it with its citation, ready to paste into a draft. Select several cards on the board to copy them together. Selected document text has Copy with citation in its menu too.</li>
 <li><b>Comment:</b> select text and choose Comment to write a note tied to it. To tie a note to more passages, choose Link to… in the note's ⋯ menu, then select text and choose Attach to note.</li>
-<li><b>Highlight:</b> select text and choose Highlight. The ⋯ next to it has the colours, Remove highlight and Fold the text in between. Right-click a selection for every option.</li>
-<li><b>PDF pages:</b> the toolbar has Select, Highlight, Note, a ▾ for more tools (underline, strike, text, box, arrow, pen) and the colour. Page number and zoom are at the bottom of the page; <kbd class="k">Ctrl</kbd> + scroll zooms. With Select, click a mark to recolour, edit or delete it.</li>
-<li><b>Document options (⋯ beside the tabs):</b> pages or plain text, only marked text, list of marks, Save PDF with marks, compare two documents side by side, remove the document.</li>
-<li><b>Board:</b> switch Notebook to Board (top right of the notes) to lay the same notes out as cards. Drag a card onto another to group them; groups are the notebook's headings. Tidy lines everything up; Fit shows all cards.</li>
+<li><b>Formatting:</b> <code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code>, <code>==highlight==</code>, <code>- </code> or <code>1. </code> for lists, <code>[ ] </code> for a checklist, <code>&gt; </code> for a quote, <code># </code> for a small heading. <kbd class="k">Ctrl+B</kbd> and <kbd class="k">Ctrl+I</kbd> work too.</li></ul>
+<h4>Projects and saving</h4><ul>
+<li><b>Projects:</b> ▾ beside the project name switches between matters, starts a new one, or restores an earlier version (a copy is kept every 20 minutes).</li>
+<li><b>Saving:</b> the tick beside the project name shows it is saved. In the installed Windows app, choose Menu, Save project once and it then saves itself to Documents\\Fluid Reader. In a browser it is kept in that browser; Save project gives you a file.</li>
 <li><b>Export:</b> Menu, Export outline gives a DOCX or Markdown outline in notebook order, with every citation.</li>
-<li><b>Defined terms:</b> any (the "Term") in your documents is found; click a dotted term for its definition and every use.</li>
-<li><b>Keys:</b> <kbd class="k">N</kbd> new note, <kbd class="k">Ctrl+S</kbd> save, <kbd class="k">Ctrl+E</kbd> export, <kbd class="k">Ctrl+F</kbd> search, <kbd class="k">Ctrl+Z</kbd> undo, <kbd class="k">Ctrl+Y</kbd> redo, <kbd class="k">Delete</kbd> removes the selected note, quote or mark, <kbd class="k">Ctrl+K</kbd> find anything, <kbd class="k">Ctrl+.</kbd> focus mode, <kbd class="k">F1</kbd> this help.</li>
-<li><b>Saving:</b> the tick beside the project name shows it is saved. In the installed Windows app, choose Menu, Save project once and it then saves itself to Documents\\Fluid Reader. In a browser it is kept in that browser; Save project gives you a file.</li></ul>`,[['Close',close]]);
+<li><b>Undo:</b> <kbd class="k">Ctrl+Z</kbd> undoes anything, <kbd class="k">Ctrl+Y</kbd> redoes. Deleting a note or a mark also shows Undo for a few seconds.</li></ul>
+<h4>Keys</h4><ul>
+<li><kbd class="k">N</kbd> new note, <kbd class="k">Ctrl+K</kbd> find anything, <kbd class="k">Ctrl+F</kbd> search, <kbd class="k">Ctrl+O</kbd> add documents, <kbd class="k">Ctrl+S</kbd> save, <kbd class="k">Ctrl+E</kbd> export, <kbd class="k">Delete</kbd> removes the selected note, quote or mark, <kbd class="k">Ctrl+.</kbd> focus mode (<kbd class="k">Esc</kbd> leaves it), <kbd class="k">F1</kbd> this help.</li></ul></div>`,[['Close',close]]);
 
 /* ---------- Find anything (Ctrl+K) ---------- */
 let cpL=[],cpI=0;
@@ -1651,8 +1849,8 @@ const inkCol=a=>a.c===0?'#1a1a1a':(COLORS[a.c]||COLORS[5]);
 function b64(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
 function unb64(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
 function idb(){return idbP||(idbP=new Promise((ok,no)=>{try{const r=indexedDB.open('fluid-reader',1);r.onupgradeneeded=()=>r.result.createObjectStore('files');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}catch(e){no(e)}}))}
-async function idbDo(mode,fn){const db=await idb();return new Promise((ok,no)=>{const t=db.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error)})}
-async function putBytes(id,u8){mem[id]=u8;try{await idbDo('readwrite',st=>st.put(u8,id))}catch(e){}if(disk)writePdfFile(id,u8)}
+async function idbDo(mode,fn){const db=await idb();return new Promise((ok,no)=>{const t=db.transaction('files',mode),r=fn(t.objectStore('files'));t.oncomplete=()=>ok(r&&r.result);t.onerror=()=>no(t.error);t.onabort=()=>no(t.error||new Error('storage aborted'))})}
+async function putBytes(id,u8){mem[id]=u8;try{await idbDo('readwrite',st=>st.put(u8,id))}catch(e){bytesLost()}if(disk)writePdfFile(id,u8)}
 async function writePdfFile(id,u8){try{await D.fs.mkdir(DIR+'/files',{recursive:true});const p=`${DIR}/files/${id}.pdf`;if(!(await D.fs.exists(p)))await D.fs.writeFile(p,u8)}catch(e){}}
 async function getBytes(id){if(mem[id])return mem[id];
   try{const v=await idbDo('readonly',st=>st.get(id));if(v){mem[id]=new Uint8Array(v);return mem[id]}}catch(e){}
@@ -1673,7 +1871,7 @@ function ptHTML(d,pi){if(!isPages(d))return '';const dr=DRAW.includes(S.tool);
 const pflHTML=()=>`<button class="tl" data-pn="-1" aria-label="Previous page" title="Previous page">‹</button><input class="pgi" aria-label="Page number" inputmode="numeric" value="1"><span class="pgn">of …</span><button class="tl" data-pn="1" aria-label="Next page" title="Next page">›</button><span class="vr"></span><button class="tl" data-z="-" aria-label="Zoom out" title="Zoom out">−</button><span class="zl">…</span><button class="tl" data-z="+" aria-label="Zoom in" title="Zoom in">+</button><button class="tl w" data-z="fit" title="Fit page width">Fit</button>`;
 async function buildPages(pane,d){const sc=pane.querySelector('.sc'),key=d.id+'|'+(S.zoom[d.id]||'fit'+Math.round(sc.clientWidth/30));
   if(pane.dataset.pk===key){if(pane._pdf)needPages(d,pane._pdf);refreshAnn(pane);updatePageNo(pane);jumpIfReady(pane);return}
-  const keep=pane.dataset.pdoc===d.id&&pane._n?curPage(pane):0;pane.dataset.pk=key;pane.dataset.pdoc=d.id;pane._ready=false;pane._n=0;pane._io?.disconnect();
+  if(pane.dataset.pdoc===d.id&&pane._n)rposRec(pane,1);pane.dataset.pk=key;pane.dataset.pdoc=d.id;pane._ready=false;pane._n=0;pane._io?.disconnect();
   sc.innerHTML='<div class="pmsg">Opening the PDF…</div>';
   let pdf=null,err='';try{pdf=await getPdf(d.id)}catch(e){console.error(e);err=e.message||''}
   if(pane.dataset.pk!==key)return;
@@ -1685,14 +1883,14 @@ async function buildPages(pane,d){const sc=pane.querySelector('.sc'),key=d.id+'|
   pane._z=z;pane._pdf=pdf;pane._n=pdf.numPages;
   sc.style.scrollBehavior='auto';sc.innerHTML='<div class="pages">'+sizes.map(([w,h],i)=>`<div class="pg" data-pg="${i+1}" data-w="${w}" data-h="${h}" style="width:${Math.floor(w*z)}px;height:${Math.floor(h*z)}px"><svg class="an" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"></svg></div>`).join('')+'</div>';
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)drawPage(pane,e.target)}),{root:sc,rootMargin:'900px 0px'});
-  pane.querySelectorAll('.pg').forEach(p=>io.observe(p));pane._io=io;
-  refreshAnn(pane);if(keep>1)scrollToPage(pane,keep);sc.style.scrollBehavior='';pane._ready=true;updatePageNo(pane);jumpIfReady(pane);ocrBanner(pane,d)}
+  pane.querySelectorAll('.pg').forEach(p=>io.observe(p));pane._io=io;pgFar(pane);
+  refreshAnn(pane);rposApply(pane,d);sc.style.scrollBehavior='';pane._ready=true;updatePageNo(pane);jumpIfReady(pane);ocrBanner(pane,d)}
 async function drawPage(pane,div){if(div._done)return;div._done=1;const pdf=pane._pdf,z=pane._z;
-  try{const page=await pdf.getPage(+div.dataset.pg),vp=page.getViewport({scale:z}),dpr=Math.min(2,window.devicePixelRatio||1),cv=document.createElement('canvas');
+  try{const page=await pdf.getPage(+div.dataset.pg),vp=page.getViewport({scale:z}),dpr=Math.min(2,window.devicePixelRatio||1),cv=div.querySelector('canvas')||document.createElement('canvas');
     cv.width=Math.floor(vp.width*dpr);cv.height=Math.floor(vp.height*dpr);div.prepend(cv);
-    await page.render({canvasContext:cv.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
-    await mkTL(pane,div,page,vp,z)}
-  catch(e){console.error(e);div._done=0}}
+    div._task=page.render({canvasContext:cv.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null});await div._task.promise;div._task=null;
+    if(!div.querySelector('.textLayer'))await mkTL(pane,div,page,vp,z)}
+  catch(e){if(e?.name!=='RenderingCancelledException')console.error(e);div._done=0}}
 function curPage(pane){const sc=pane.querySelector('.sc'),line=sc.scrollTop+sc.clientHeight*.3;let n=1;for(const p of pane.querySelectorAll('.pg:not(.pfh)')){if(p.offsetTop+(+p.dataset.ct||0)<=line)n=+p.dataset.pg;else break}return n}
 function scrollToPage(pane,n,flash){pfReveal(pane,n);const el=pane.querySelector(`.pg[data-pg="${n}"]`);if(!el)return;pane.querySelector('.sc').scrollTo({top:el.offsetTop+(+el.dataset.ct||0)-12,behavior:'instant'});
   if(flash){el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash')}updatePageNo(pane)}
@@ -1765,7 +1963,7 @@ function pageSel(){const ps=selRects();if(!ps)return;if(['hl','ul','st'].include
   if(S.tool!=='select')return;psel=ps;const t=$('#ptb');pfTb(ps);t.style.display='flex';const w=t.offsetWidth,h=t.offsetHeight;let x=ps.rect.left+ps.rect.width/2-w/2,y=ps.rect.top-h-10;if(y<8)y=ps.rect.bottom+10;
   t.style.left=Math.max(8,Math.min(innerWidth-w-8,x))+'px';t.style.top=Math.min(innerHeight-h-8,y)+'px'}
 $('#ptb').addEventListener('pointerdown',e=>e.preventDefault());
-function pageItems(ps,all){const go=a=>()=>pageAct(a,ps);return [...(all?[{label:'Quote into notes',fn:go('ex')},{label:'Comment',fn:go('cm')},0,{label:'Highlight',fn:go('hl')}]:[]),{label:'Underline',fn:go('ul')},{label:'Strike through',fn:go('st')},...pfItems(ps),0,...plItems(()=>plEndFromPs(ps))]}
+function pageItems(ps,all){const go=a=>()=>pageAct(a,ps);return [...(all?[{label:'Quote into notes',fn:go('ex')},{label:'Comment',fn:go('cm')},0,{label:'Highlight',fn:go('hl')}]:[]),{label:'Underline',fn:go('ul')},{label:'Strike through',fn:go('st')},...pfItems(ps),0,...plItems(()=>plEndFromPs(ps)),0,{label:'Copy with citation',fn:()=>{const r=mapText(DOC[ps.doc],ps.first,ps.text);copyCited(ps.text,r?cite(r):DOC[ps.doc].short+' p.'+ps.first)}}]}
 $('#ptb').addEventListener('click',e=>{const b=e.target.closest('[data-pa]');if(!b||!psel)return;const a=b.dataset.pa,ps=psel;if(a==='more')return popMenu(pageItems(ps),b);psel=null;pageAct(a,ps)});
 function pageAct(a,ps){
   if(a==='ex'){$('#ptb').style.display='none';if(quotePdf(ps.doc,ps.first,ps.text,()=>newHl(ps))){getSelection().removeAllRanges();toast('Quoted into the notes and highlighted')}}
@@ -1875,7 +2073,7 @@ async function desktopInit(){const use=window.claude&&window.claude.use;if(!use)
 
 /* boot */
 drawIcon($('#logo'));
-(async()=>{await load();lay();renderAll();libLoad();
+(async()=>{await load();lay();renderAll();libLoad();liveSay('hi');
   (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{if(S.fresh){S.fresh=false;tidy();save()}else overlay()});
   desktopInit()})();
 }

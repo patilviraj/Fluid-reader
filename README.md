@@ -16,6 +16,10 @@ A reading and note-taking app for legal documents. Read a document on one side, 
 - **All marks.** One list of every highlight, mark and link across all documents, with filters, search and Quote into notes.
 - **Board tools.** Drag from a card's handle to another card to link them, Shift+drag to select several cards, then group, line up or delete them, and press F to fit everything on screen.
 - **Scanned PDFs (OCR).** If a PDF is a scan, choose Recognise text. The words are read in English, Hindi or both, on your own computer, so you can select, highlight, quote, link and search them. Save PDF with marks then also makes the scan searchable in other PDF readers.
+- **Keeps your place.** Each document reopens where you were reading, also after zooming, reloading or switching between pages and plain text. Search results flash the exact words on the page.
+- **Move PDF marks.** With Select, drag a sticky note, text, box, arrow or drawing to a new spot.
+- **Copy with citation.** Ctrl+C on a quote copies it with its citation, ready to paste into a draft. Citations use the judgment's own paragraph numbers when it has them, and show ranges such as pp.1–2.
+- **Safe with your work.** Unsaved words are written when the window closes; you are warned if the same project is open in two windows, or if the browser would not keep a PDF. Long PDFs use little memory.
 - **Many documents in one project.** PDF, DOCX and text files, search across documents and notes, defined terms, folding and comparing two documents side by side.
 - **Projects and history.** Several projects, automatic saving, and restoring an earlier version.
 - **Export.** A DOCX or Markdown outline in notebook order, with every citation.
