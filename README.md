@@ -5,6 +5,11 @@ A reading and note-taking app for legal documents. Read a document on one side, 
 ## What it does
 - **Case folders.** Each case is a folder of its own on the Cases screen (folder button at the top left), with its court, case number, parties and next hearing, and an upcoming hearings list. Inside a case, the Files panel holds folders such as Pleadings, Exhibits, Evidence, Orders and judgments, Drafts, Research and Correspondence. Drag files between folders, drop files or a whole folder from the computer, and open files as tabs. Files are sorted by name, photos (JPG, PNG) become PDF pages, and adding the same file twice is caught.
 - **Exhibits.** Mark a file as Exh. P-1, D-1, C-1 or any number; quotes from it are cited as "Exh. P-1, p.2". The Exhibit list saves as a DOCX table, and Save PDF with marks can stamp the mark on page 1.
+- **Backup and a second computer.** Menu, Back up all cases saves every case with its PDFs in one file; Restore from a backup brings cases back on this or another computer, without overwriting quietly. The installed app can back up automatically to a folder, keeping the last 10; choose a folder your cloud storage keeps in sync to carry cases between computers.
+- **List of dates and events.** Select text and choose Date; the date is read from the text (3.3.2014, 3rd March 2014, March 2014, Devanagari digits). Dates, beside Notebook and Board, shows the chronology with sources, and saves as a DOCX table.
+- **Paper book.** Menu, Make a paper book joins the case's files into one PDF for the court: title page, index with page ranges, page numbers on every page, bookmarks and exhibit stamps.
+- **Marathi.** Scanned pages can be read in Marathi as well as English and Hindi, and Marathi and Hindi file names are sorted into the right folders.
+- **Search map.** While searching, marks beside the scroll bar show where the words come up; the list of hits can be clicked, dragged into the notes, or quoted all at once.
 - **Document and notes side by side.** Drag the divider to make either side bigger, or press Document / Both / Notes (Alt+1, Alt+2, Alt+3).
 - **Notebook view.** Notes and quotes read top to bottom under headings. Quotes keep a citation back to the exact place in the source. A Board view lays the same notes out as cards.
 - **Quick notes.** Press N while reading; the note remembers the page. Type @ in a note to link it to another note or quote. Simple formatting: bold, italic, lists and checklists.
@@ -17,7 +22,7 @@ A reading and note-taking app for legal documents. Read a document on one side, 
 - **Link two passages.** Connect a passage to another one in any document; a margin marker opens the other end side by side.
 - **All marks.** One list of every highlight, mark and link across all documents, with filters, search and Quote into notes.
 - **Board tools.** Drag from a card's handle to another card to link them, Shift+drag to select several cards, then group, line up or delete them, and press F to fit everything on screen.
-- **Scanned PDFs (OCR).** If a PDF is a scan, choose Recognise text. The words are read in English, Hindi or both, on your own computer, so you can select, highlight, quote, link and search them. Save PDF with marks then also makes the scan searchable in other PDF readers.
+- **Scanned PDFs (OCR).** If a PDF is a scan, choose Recognise text. The words are read in English, Hindi, Marathi or a mix, on your own computer, so you can select, highlight, quote, link and search them. Save PDF with marks then also makes the scan searchable in other PDF readers.
 - **Keeps your place.** Each document reopens where you were reading, also after zooming, reloading or switching between pages and plain text. Search results flash the exact words on the page.
 - **Move PDF marks.** With Select, drag a sticky note, text, box, arrow or drawing to a new spot.
 - **Copy with citation.** Ctrl+C on a quote copies it with its citation, ready to paste into a draft. Citations use the judgment's own paragraph numbers when it has them, and show ranges such as pp.1–2.
@@ -35,4 +40,4 @@ Everything the app needs is in this folder. It makes no network requests and wor
 - `index.html`: the app.
 - `fonts/`: the interface fonts (Instrument Sans, Source Serif 4) and the font used to write Hindi into saved PDFs (Noto Sans Devanagari). All are under the SIL Open Font License; see the `*OFL.txt` files.
 - `vendor/`: open-source libraries used to read and write files: pdf.js and its worker (Apache License 2.0), pdf-lib and fontkit (MIT), mammoth (BSD 2-Clause) and regenerator-runtime (MIT). Their licence texts are in `vendor/LICENSES.txt`.
-- `vendor/ocr/`: text recognition for scanned pages: tesseract.js and tesseract.js-core with English and Hindi language data (Apache License 2.0, see `vendor/ocr/LICENSE.txt`).
+- `vendor/ocr/`: text recognition for scanned pages: tesseract.js and tesseract.js-core with English, Hindi and Marathi language data (Apache License 2.0, see `vendor/ocr/LICENSE.txt`).

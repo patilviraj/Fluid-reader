@@ -1,4 +1,5 @@
-Text recognition: tesseract.js and tesseract.js-core (Apache License 2.0), with trained language data for English and Hindi (Apache License 2.0).
+Text recognition: tesseract.js and tesseract.js-core (Apache License 2.0), with trained language data for English, Hindi and Marathi (Apache License 2.0).
+The Marathi data (lang/mar.js) is the 4.0.0_best_int mar.traineddata from the npm package @tesseract.js-data/mar 1.0.0, whose packaging is marked MIT; the data itself comes from the tessdata_best set, Apache License 2.0.
 
                                  Apache License
                            Version 2.0, January 2004

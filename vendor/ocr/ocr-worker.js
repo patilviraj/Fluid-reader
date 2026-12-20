@@ -1,5 +1,5 @@
 /* Starts the text recognition worker. The language data ships as script files
-   (lang/eng.js, lang/hin.js), so requests for "<lang>.traineddata" are answered from them. */
+   (lang/eng.js, lang/hin.js, lang/mar.js), so requests for "<lang>.traineddata" are answered from them. */
 (function () {
   var realFetch = self.fetch.bind(self);
   self.fetch = function (url, opts) {
