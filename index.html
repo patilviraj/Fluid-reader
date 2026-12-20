@@ -193,6 +193,120 @@ body.cxdrag,body.cxdrag *{cursor:crosshair!important;user-select:none!important}
 button:focus-visible,[role=tab]:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
 #menu .mi:focus-visible{outline-offset:-2px}
 body.mvdrag,body.mvdrag *{cursor:move!important;user-select:none}
+/* tray: case files panel */
+:root{--ty1:light-dark(#d23f3f,#ff8f86);--ty2:light-dark(#c8710f,#ffb562);--ty3:light-dark(#23874c,#6fd49a);--ty4:light-dark(#2563d6,#8cb4ff);--ty5:light-dark(#8348d0,#c6a4ff);--ty6:light-dark(#687080,#a3a9b5)}
+.docs.tyon:not(.tyov){grid-template-columns:var(--tyw,260px) minmax(0,1fr)}
+.docs.tyon:not(.tyov).split{grid-template-columns:var(--tyw,260px) minmax(0,1fr) minmax(0,1fr)}
+.docs.tyon:not(.tyov).over::after{left:calc(var(--tyw,260px) + 10px)}
+.tray{grid-column:1;grid-row:1/-1;position:relative;display:flex;flex-direction:column;min-height:0;min-width:0;background:var(--bar);border-right:1px solid var(--line);user-select:none;font-size:14px}
+.tray[hidden]{display:none}
+.docs.tyov .tray{position:absolute;left:0;top:0;bottom:0;width:min(var(--tyw,260px),88%);z-index:21;box-shadow:12px 0 30px -14px rgba(0,0,0,.45)}
+.tyh{display:flex;align-items:center;gap:6px;padding:5px 4px 5px 12px;border-bottom:1px solid var(--line);min-height:43px}
+.tyh b{font-weight:600}.tyn{color:var(--mut);font-size:12px;margin-right:auto;white-space:nowrap}
+.tyh .tl{font-size:18px;color:var(--mut)}.tyh .tl:hover{background:var(--ws);color:var(--ink)}
+.tyqw{padding:8px 10px 4px}
+.tyq{width:100%;height:30px;border:1px solid var(--line);border-radius:6px;padding:0 9px;font:14px var(--ui);background:var(--bg);color:var(--ink)}
+.tyq:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
+.tyl{flex:1;min-height:0;overflow:auto;padding:4px 6px 10px}
+.tyl.tyhot,.tray.tyhot .tyl{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.tyg{border-radius:8px;margin-bottom:2px}
+.tyg.tyhot{background:color-mix(in srgb,var(--acc) 13%,transparent);box-shadow:inset 0 0 0 2px var(--acc)}
+.tyg.tyb4{box-shadow:inset 0 3px 0 -1px var(--acc)}.tyg.tyaf{box-shadow:inset 0 -3px 0 -1px var(--acc)}
+.tyrow{display:flex;align-items:center;gap:7px;height:30px;padding:0 4px 0 6px;border-radius:6px;color:var(--ink);cursor:pointer;outline:0;position:relative}
+.tyrow:hover{background:color-mix(in srgb,var(--ws) 70%,transparent)}
+.tyrow:focus-visible{box-shadow:inset 0 0 0 2px var(--acc)}
+.tyrow.tydrg{opacity:.4}
+.tyf{font-weight:600;font-size:13.5px}
+.tyf .tyfi{flex:none;color:var(--mut)}
+.tyf.tyc1 .tyfi{color:var(--ty1)}.tyf.tyc2 .tyfi{color:var(--ty2)}.tyf.tyc3 .tyfi{color:var(--ty3)}.tyf.tyc4 .tyfi{color:var(--ty4)}.tyf.tyc5 .tyfi{color:var(--ty5)}.tyf.tyc6 .tyfi{color:var(--ty6)}
+.tyun .tyf{font-weight:500;color:var(--mut);font-style:italic}
+.tyar{flex:none;width:10px;height:10px;display:grid;place-items:center}
+.tyar::before{content:"";width:0;height:0;border-left:5px solid var(--mut);border-top:4px solid transparent;border-bottom:4px solid transparent;transition:transform .12s}
+.tyf[aria-expanded=true] .tyar::before{transform:rotate(90deg)}
+.tynm{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tyct{flex:none;font-size:12px;color:var(--mut);font-weight:400;font-variant-numeric:tabular-nums}
+.tyk{flex:none;border:0;background:none;width:24px;height:24px;border-radius:5px;padding:0;color:var(--mut);font-size:16px;line-height:1;opacity:0}
+.tyrow:hover .tyk,.tyrow:focus-visible .tyk,.tyk:focus-visible{opacity:1}
+.tyk:hover{background:var(--bg);color:var(--ink)}
+@media(hover:none){.tyk{opacity:1}}
+.tyd{padding-left:26px;font-size:13.5px}
+.tyd.on{background:var(--ws);font-weight:600}
+.tyd.on::before{content:"";position:absolute;left:12px;top:7px;bottom:7px;width:3px;border-radius:2px;background:var(--acc)}
+.tyd.op .tynm{color:var(--acc)}
+.tyi{flex:none;width:30px;text-align:center;font:700 9px/16px var(--ui);letter-spacing:.04em;border-radius:3px;color:var(--mut);background:color-mix(in srgb,currentColor 13%,transparent)}
+.tyi.ty-pdf{color:light-dark(#c23a2f,#ff9a90)}.tyi.ty-doc{color:light-dark(#2a5bd0,#8fb2ff)}.tyi.ty-scan{color:light-dark(#8a5a12,#e9bf73)}.tyi.ty-txt{color:var(--mut)}
+.tybd{flex:none;display:flex;gap:3px;align-items:center;font-size:11px}
+.tye{padding:4px 10px 8px 42px;font-size:12.5px;color:var(--mut)}.tye.tyhint{padding:10px 12px}
+.tyren{flex:1;min-width:0;height:24px;border:1px solid var(--acc);border-radius:4px;padding:0 6px;font:inherit;background:var(--bg);color:var(--ink)}
+.tyfoot{padding:8px 10px;border-top:1px solid var(--line)}
+.tyfoot .btn{width:100%;background:none;border-style:dashed;color:var(--mut)}.tyfoot .btn:hover{border-color:var(--acc);color:var(--acc)}
+.tyrz{position:absolute;top:0;bottom:0;right:-4px;width:8px;cursor:col-resize;z-index:3;touch-action:none}
+.tyrz:hover,body.tyrzing .tyrz{background:linear-gradient(90deg,transparent 3px,var(--acc) 3px,var(--acc) 5px,transparent 5px)}
+body.tyrzing{cursor:col-resize;user-select:none}
+.tyt{position:sticky;left:-6px;z-index:2;box-shadow:-8px 0 0 var(--bg);flex:none;display:flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--bg);border-radius:6px;height:30px;padding:0 9px 0 7px;font-size:13px;color:var(--mut);margin-right:6px}
+.tyt:hover{color:var(--ink);border-color:color-mix(in srgb,var(--acc) 50%,var(--line))}
+.tyt[aria-pressed=true]{background:var(--ws);color:var(--ink);border-color:color-mix(in srgb,var(--acc) 40%,var(--line))}
+.tbx{flex:none;border:0;background:none;width:20px;height:22px;border-radius:4px;padding:0;margin:0 3px 0 -9px;color:var(--mut);font-size:15px;line-height:1;opacity:0}
+.tab:hover+.tbx,.tab[aria-selected=true]+.tbx,.tbx:hover,.tbx:focus-visible{opacity:1}
+.tbx:hover{background:color-mix(in srgb,var(--ink) 10%,transparent);color:var(--ink)}
+.pane.tydrop::after{content:"Open here";position:absolute;inset:6px;border:2px dashed var(--acc);border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 72%,transparent);font-weight:600;color:var(--acc);z-index:20;pointer-events:none}
+.pane.tydrop.tybes::after{content:"Open beside";left:50%}
+/* cases shelf (w2) */
+.pnm{display:flex;flex-direction:column;justify-content:center;flex:none}.pnm.two #proj{height:23px;padding-top:1px}
+#pCase{border:0;background:none;padding:0 9px;font-size:11.5px;line-height:14px;color:var(--mut);text-align:left;max-width:min(340px,30vw);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pCase:hover{color:var(--acc)}
+#bCases{color:var(--mut)}#bCases:hover{color:var(--acc)}
+#cases{position:fixed;inset:0;z-index:38;background:var(--bar);display:none;overflow:hidden}
+#cases .csw{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%}
+.csh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(16px,2vw);border-bottom:1px solid var(--line);background:var(--bg)}
+.csh h2{margin:0 8px 0 0;font-size:20px;display:flex;align-items:center;gap:8px}.csh h2 .csfi{color:var(--acc)}
+#csq{height:34px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);padding:0 10px;font:14px var(--ui);width:min(340px,40vw)}#csq:focus{border-color:var(--acc);outline:none}
+.cssrt{display:flex;align-items:center;gap:4px;font-size:13px;color:var(--mut)}.cssrt span{margin-right:4px}
+.csb{overflow:auto;padding:16px max(16px,2vw) 40px}
+#csUp h3{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut)}#csUp h3 small{text-transform:none;letter-spacing:0;font-weight:400}
+.csus{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}
+.csu{flex:none;display:grid;text-align:left;gap:1px;min-width:190px;max-width:280px;padding:8px 12px;border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:8px;background:var(--card)}
+.csu:hover{border-color:var(--acc)}.csu b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csu small,.csud{font-size:12px;color:var(--mut)}.csud{font-weight:600;color:var(--ink)}
+.csu.soon{border-left-color:light-dark(#d98a00,#f0b440)}.csu.od{border-left-color:light-dark(#c2261a,#ff8a7a)}.csu.od small{color:light-dark(#c2261a,#ff8a7a);font-weight:600}
+.csnone{margin:0;color:var(--mut);font-size:14px}
+.csg{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px 16px;margin-top:22px}
+.csc{position:relative;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:0 10px 10px 10px;box-shadow:0 6px 16px -12px rgba(0,0,0,.35)}
+.csc::before{content:"";position:absolute;left:-1px;top:-11px;width:42%;height:11px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:8px 14px 0 0}
+.csc:hover,.csc:focus-within{border-color:var(--acc)}.csc:hover::before,.csc:focus-within::before{border-color:var(--acc)}
+.csc.cur::before{background:var(--acc);border-color:var(--acc)}
+.cso{display:grid;gap:3px;width:100%;border:0;background:none;text-align:left;padding:12px 40px 12px 14px;border-radius:inherit}
+.csn{display:flex;align-items:center;gap:8px;font-size:16px}.csn b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csn .csfi{flex:none;color:var(--acc)}
+.csnow{flex:none;font-style:normal;font-size:11px;font-weight:600;color:var(--acc);border:1px solid var(--acc);border-radius:99px;padding:0 7px}
+.csl{font-size:13px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.csp{color:var(--ink);font-family:var(--serif);font-size:14px}
+.csh2{margin-top:6px;font-size:13px;font-weight:600}.csh2.none{font-weight:400;color:var(--mut)}.csh2.soon{color:light-dark(#9a5d00,#f0b440)}.csh2.od{color:light-dark(#c2261a,#ff8a7a)}
+.csm{font-size:12px;color:var(--mut)}
+.csc .more{position:absolute;right:6px;top:8px;border:0;background:none;border-radius:6px;font-size:18px;line-height:1;min-width:30px;min-height:30px;color:var(--mut)}.csc .more:hover{color:var(--acc);background:var(--bar)}
+.csempty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}.csempty p{font-size:16px}
+.csf{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;padding:16px 20px}.csf .w{grid-column:1/-1}
+.csf label{display:grid;gap:3px;font-size:13px;font-weight:600;color:var(--mut)}.csf .req{font-weight:400;font-size:12px}
+.csf input:not([type=checkbox]),.csf textarea{font:14px var(--ui);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:7px 9px;font-weight:400}.csf textarea{resize:vertical;font-family:var(--serif)}
+.csf input:focus,.csf textarea:focus{border-color:var(--acc);outline:none}
+.cferr{grid-column:1/-1;margin:-4px 0 0;color:light-dark(#c2261a,#ff8a7a);font-size:13px}
+.cffs{border:1px solid var(--line);border-radius:8px;padding:8px 12px 10px;margin:4px 0 0}.cffs legend{font-size:13px;font-weight:600;color:var(--mut);padding:0 4px}
+.cffl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:8px}.cffl label{display:flex;align-items:center;gap:6px;font-weight:400;color:var(--ink);font-size:14px;cursor:pointer}
+.cffl .cfx input.cfxn{padding:4px 8px;width:160px}
+.csw2{line-height:1.6}
+@media(max-width:760px){.csf{grid-template-columns:1fr}.cssrt span{display:none}}
+.exb{display:inline-block;border:1px solid var(--acc);color:var(--acc);background:var(--bg);border-radius:4px;padding:0 4px;font:700 10.5px/15px var(--ui);letter-spacing:.02em;vertical-align:1px;margin-right:5px;white-space:nowrap}
+.exh{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;border:1.5px solid var(--acc);border-radius:6px;padding:2px 9px;margin:0 0 10px;font:13px/1.4 var(--ui);color:var(--mut);max-width:100%}
+.exh b{color:var(--acc);font-weight:700;letter-spacing:.02em}.exh span{overflow:hidden;text-overflow:ellipsis}
+.pt .exh{margin:0 4px 0 0;padding:1px 8px;font-size:12px;max-width:260px;flex-wrap:nowrap;white-space:nowrap;overflow:hidden}
+.exf{padding:16px 20px;display:grid;gap:12px}.exn{margin:0;color:var(--mut);font-size:14px}
+.exr{display:grid;grid-template-columns:96px minmax(0,1fr);align-items:center;gap:10px}.exk{font-size:14px;color:var(--mut)}
+.exf input:not([type=checkbox]){font:15px var(--ui);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:7px;padding:6px 9px;min-width:0;width:100%;box-sizing:border-box}
+.exf input:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+.exi{display:flex;align-items:center;gap:6px}.exp{font:700 15px var(--ui);color:var(--acc)}
+.exs{display:flex;flex-wrap:wrap;gap:6px}.exs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:7px;padding:4px 12px;font:600 14px var(--ui);min-height:30px}
+.exs button[aria-checked=true]{border-color:var(--acc);background:var(--acc);color:#fff}
+.exhn{margin:-6px 0 0 106px;font-size:12.5px;color:var(--mut)}.exw{margin:0;min-height:1em;color:#c0392b;font-size:13.5px}.exc{display:flex;gap:8px;align-items:center;font-size:15px}
+.exl{padding:10px 20px 14px}.exl table{width:100%;border-collapse:collapse;font-size:14px}.exl th{text-align:left;font:600 12px var(--ui);color:var(--mut);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:1px solid var(--line)}
+.exl td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}.exl tbody tr{cursor:pointer}.exl tbody tr:hover{background:var(--card)}.exl td button.exb{cursor:pointer;font-size:12px;line-height:18px;padding:0 6px}.exl .exhn{margin:10px 0 0}
+#bAdd{border-top-right-radius:0;border-bottom-right-radius:0}
+#bAddM{border-top-left-radius:0;border-bottom-left-radius:0;margin-left:-5px;padding:0 8px;border-left-color:color-mix(in srgb,var(--bg) 45%,var(--acc));font-size:12px}
 .aeq{margin:0;font:14px/1.4 var(--serif);color:var(--mut);max-height:5.6em;overflow:hidden}
 .cml{list-style:none;margin:0;padding:8px 12px}
 .cml button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px}
@@ -408,7 +522,7 @@ body.focus{grid-template-rows:0 minmax(0,1fr)}body.focus>.top{display:none}body.
   <input id="q" type="search" placeholder="Search docs &amp; notes" aria-label="Search documents and notes">
   <button class="btn ib" id="bUndo" title="Undo (Ctrl+Z)" aria-label="Undo"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M7 5L3 9l4 4M3.5 9H12a5 5 0 010 10h-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   <button class="btn ib" id="bRedo" title="Redo (Ctrl+Y)" aria-label="Redo"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><path d="M13 5l4 4-4 4M16.5 9H8a5 5 0 000 10h2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  <button class="btn pri" id="bAdd" title="Add PDF, DOCX or text files (Ctrl+O)">+ Add</button>
+  <button class="btn pri" id="bAdd" title="Add PDF, DOCX, text or image files (Ctrl+O)">+ Add</button><button class="btn pri" id="bAddM" title="Add files or a whole folder" aria-label="More ways to add" aria-haspopup="menu">▾</button>
   <button class="btn pri" id="bInst" hidden>Install app</button>
   <button class="btn ib" id="bFile" data-mb aria-haspopup="menu" aria-label="Menu" title="Menu"><svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="4" cy="10" r="1.7" fill="currentColor"/><circle cx="10" cy="10" r="1.7" fill="currentColor"/><circle cx="16" cy="10" r="1.7" fill="currentColor"/></svg></button>
 </div>
@@ -434,7 +548,8 @@ body.focus{grid-template-rows:0 minmax(0,1fr)}body.focus>.top{display:none}body.
 <div id="pop" role="dialog"></div>
 <div id="md" role="dialog" aria-modal="true"><section><h3 id="mdT"></h3><div id="mdB" style="overflow:auto"></div><footer id="mdF"></footer></section></div>
 <div id="toast" role="status"></div>
-<input type="file" id="fDocs" accept=".pdf,.docx,.txt,.md,application/pdf" multiple hidden>
+<input type="file" id="fDocs" accept=".pdf,.docx,.txt,.md,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" multiple hidden>
+<input type="file" id="fDir" webkitdirectory multiple hidden>
 <input type="file" id="fProj" accept=".json,application/json" hidden>
 <script>
 {
@@ -510,7 +625,7 @@ function rebuild(){DOC={};for(const d of S.docs){let n=0;d.p.forEach(q=>{if(q.h)
   S.panes=S.panes.map((p,i)=>DOC[p]?p:(S.docs[i]||S.docs[0]||{}).id||null)}
 function anchor(doc,ph){const d=DOC[doc];for(let i=0;i<d.p.length;i++){const k=d.p[i].t.indexOf(ph);if(k>-1)return {doc,p0:i,o0:k,p1:i,o1:k+ph.length}}console.warn('anchor miss',ph);return {doc,p0:0,o0:0,p1:0,o1:1}}
 const rtext=r=>{const d=DOC[r.doc],out=[];for(let i=r.p0;i<=r.p1;i++){const t=d.p[i].t;out.push(t.slice(i===r.p0?r.o0:0,i===r.p1?r.o1:t.length))}return out.join('\n\n')};
-const cite=r=>{const d=DOC[r.doc];if(!d)return 'Removed document';let i=r.p0;while(i<d.p.length-1&&d.p[i].h)i++;const q=d.p[i];let j=r.p1>i?(r.o1===0?r.p1-1:r.p1):i;while(j>i&&(!d.p[j]||d.p[j].h))j--;const z=d.p[j]||q;const n0=pnum(d,i),n1=pnum(d,j);return d.short+(q.pg?(z.pg>q.pg?` pp.${q.pg}–${z.pg}`:' p.'+q.pg):'')+(n0?' ¶'+n0+(n1&&n1!==n0?'–'+n1:''):'')};
+const cite=r=>{const d=DOC[r.doc];if(!d)return 'Removed document';let i=r.p0;while(i<d.p.length-1&&d.p[i].h)i++;const q=d.p[i];let j=r.p1>i?(r.o1===0?r.p1-1:r.p1):i;while(j>i&&(!d.p[j]||d.p[j].h))j--;const z=d.p[j]||q;const n0=pnum(d,i),n1=pnum(d,j);return exhCite(d,(q.pg?(z.pg>q.pg?` pp.${q.pg}–${z.pg}`:' p.'+q.pg):'')+(n0?' ¶'+n0+(n1&&n1!==n0?'–'+n1:''):''))};
 
 function blank(){return {pid:uid(),name:'Untitled project',docs:[],items:[],groups:[],links:[],hl:[],fold:{},marked:[false,false],panes:[null,null],split:false,v:{x:20,y:20,k:1},spf:.5,hlc:1,wsv:'nb',armed:null,sel:null,fresh:false,view:{},zoom:{},ann:{},tool:'select',color:0,asel:null}}
 function seed(){
@@ -532,21 +647,27 @@ function seed(){
   S.groups=[{id:'g1',name:'Ground 1: possession finding ignores DW-1\'s admissions'},{id:'g2',name:'Ground 2: full consideration admitted in cross'}];
   S.links=[['n1','e2'],['n2','e6']];
   S.hl=[{id:'h1',c:1,...anchor('jud','Electricity bills alone do not establish possession.')},{id:'h2',c:2,...anchor('ws','The Defendant received only Rs. 5,00,000 in all.')},{id:'h3',c:1,...anchor('pl','in the presence of two witnesses')},{id:'h4',c:3,...anchor('dw','I signed the application for transfer in 2016 because she asked me.')}];
-  S.fold={jud:[[fi,li]]};return S}
+  S.fold={jud:[[fi,li]]};
+  /* the sample case: its details and files sorted into the case folders */
+  S.folders=null;caseFix();const fo=n=>(S.folders.find(x=>x.name===n)||{}).id,nx=new Date(Date.now()+6*864e5);
+  Object.entries({jud:'Orders and judgments',pl:'Pleadings',ws:'Pleadings',dw:'Evidence',mt:'Research'}).forEach(([id,n])=>{const d=S.docs.find(x=>x.id===id);if(d&&fo(n))d.f=fo(n)});
+  S.case={court:'District Court, Pune',no:'Regular Civil Appeal No. 45 of 2026',parties:'Sunita Raghunath Shinde v. Anil Vasant Kulkarni',stage:'Admission',next:nx.getFullYear()+'-'+String(nx.getMonth()+1).padStart(2,'0')+'-'+String(nx.getDate()).padStart(2,'0')};
+  return S}
 function valid(o){return o&&Array.isArray(o.docs)&&Array.isArray(o.items)}
-function adopt(o){S={...blank(),...o,armed:null,sel:null,asel:null};fixState();if(o.spf==null&&o.sp)S.spf=Math.min(.85,Math.max(.15,o.sp/(1+o.sp)));S.docs.forEach(d=>d.p=d.p.map(normP));rebuild()}
+function adopt(o){S={...blank(),...o,armed:null,sel:null,asel:null};fixState();caseFix();if(o.spf==null&&o.sp)S.spf=Math.min(.85,Math.max(.15,o.sp/(1+o.sp)));S.docs.forEach(d=>d.p=d.p.map(normP));rebuild()}
 /* Projects are kept in IndexedDB (no 5 MB limit), one record per project, with a library list and automatic backups.
    localStorage keeps a copy too when it fits, so older versions and tests still find it. */
 const kv={get:k=>idbDo('readonly',st=>st.get(k)),put:(k,v)=>idbDo('readwrite',st=>st.put(v,k)),del:k=>idbDo('readwrite',st=>st.delete(k))};
 let LIB=[];const bakT={};
-async function libLoad(){try{const l=await kv.get('lib');LIB=Array.isArray(l)?l:[]}catch(e){LIB=[]}return LIB}
+let libOk=false;/* the cases list has been read: saving before that would drop the other cases from it */
+async function libLoad(){try{const l=await kv.get('lib');LIB=Array.isArray(l)?l:[];libOk=true}catch(e){LIB=[]}return LIB}
 async function load(){let a=null,b=null;
   try{const pid=await kv.get('cur');if(pid){const j=await kv.get('proj:'+pid);if(j)a=JSON.parse(j)}}catch(e){}
   try{b=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   const o=[a,b].filter(valid).sort((x,y)=>(y.savedAt||0)-(x.savedAt||0))[0];if(o){adopt(o);return}seed()}
 async function saveNow(){clearTimeout(saveT);saveT=0;if(!S)return;const json=projJSON();let ok=false;
   try{localStorage.setItem(KEY,json);ok=true}catch(e){try{localStorage.removeItem(KEY)}catch(_){}}
-  try{await kv.put('proj:'+S.pid,json);await kv.put('cur',S.pid);LIB=[{pid:S.pid,name:S.name,t:Date.now(),docs:S.docs.length,notes:S.items.length},...LIB.filter(x=>x.pid!==S.pid)];await kv.put('lib',LIB);ok=true;backup(json)}catch(e){}
+  try{await kv.put('proj:'+S.pid,json);await kv.put('cur',S.pid);if(!libOk)await libLoad();LIB=[{pid:S.pid,name:S.name,t:Date.now(),docs:S.docs.length,notes:S.items.length,case:S.case||null},...LIB.filter(x=>x.pid!==S.pid)];await kv.put('lib',LIB);ok=true;backup(json)}catch(e){}
   liveSay('save');
   if(!disk){if(ok)setSave('ok','Saved','Saved on this computer, in this browser');else{setSave('bad','Not saved','This browser would not store the project. Use Menu, Save project to keep a file.');if(!lsWarned){lsWarned=true;toast('This browser would not store the project. Use Menu, Save project to keep a file.',6000)}}}}
 async function backup(json){const pid=S.pid,k='bak:'+pid,t=Date.now();if(bakT[pid]&&t-bakT[pid]<20*60e3)return;let l=[];try{const v=await kv.get(k);if(Array.isArray(v))l=v}catch(e){return}
@@ -557,7 +678,7 @@ async function restoreDlg(){let l=[];try{const v=await kv.get('bak:'+S.pid);if(A
   modal('Restore an earlier version',`<p class="txt">Copies kept automatically while you worked on “${esc(S.name)}”. After restoring, Undo takes you back to how it is now.</p><div class="bk">${l.map((b,i)=>`<button class="btn" data-bk="${i}"><b>${esc(fmtT(b.t))}</b> · ${b.n} note${b.n===1?'':'s'} and quotes</button>`).join('')}</div>`,[['Close',close]]);
   $('#mdB').onclick=e=>{const x=e.target.closest('[data-bk]');if(!x)return;const b=l[+x.dataset.bk],o=JSON.parse(b.json);if(!valid(o))return;snap();const f=S.spf,w=S.wsv;adopt({...o,pid:S.pid});S.spf=f;S.wsv=w;lay();renderAll();save();close();toast('Restored the version from '+fmtT(b.t),6000,['Undo',doUndo])}}
 function projMenu(){const others=LIB.filter(x=>x.pid!==S.pid).slice(0,12);
-  popMenu([{label:'New project',fn:newProject},{label:'Open a project file…',fn:()=>$('#fProj').click()},0,{label:S.name||'Untitled project',on:true,kbd:'open now',fn:()=>{}},
+  popMenu([{label:'All cases…',fn:casesOpen},{label:'Case details…',fn:()=>csDetails(S.pid)},0,{label:'New project',fn:newProject},{label:'Open a project file…',fn:()=>$('#fProj').click()},0,{label:S.name||'Untitled project',on:true,kbd:'open now',fn:()=>{}},
     ...others.map(x=>({label:x.name||'Untitled project',on:false,kbd:fmtT(x.t),fn:()=>switchProject(x.pid)})),0,
     {label:'Restore an earlier version…',fn:restoreDlg},{label:'Delete this project…',fn:deleteProject}],$('#bProj'))}
 function fresh(o){undo=[];redo=[];pend=null;const f=S?S.spf:.5,w=S?S.wsv:'nb';adopt(o);S.spf=f;S.wsv=w;closeMenu();close();tb.style.display='none';$('#ptb').style.display='none';closeAE(true);$('#sr').style.display='none';lay();renderAll();requestAnimationFrame(()=>fit());setTimeout(dropUnused,8000)}
@@ -574,7 +695,7 @@ function save(){clearTimeout(saveT);saveT=setTimeout(saveNow,250);
 function setSave(k,t,title){const e=$('#sSave');e.className='sv'+(k==='ok'?'':' bad');e.textContent=(k==='ok'?'✓ ':'')+t;e.title=title||t}
 function snap(){undo.push(JSON.stringify(S));if(undo.length>80)undo.shift();redo=[];pend=null}
 const hold=()=>{pend=JSON.stringify(S)},commit=()=>{if(pend){undo.push(pend);if(undo.length>80)undo.shift();redo=[];pend=null}};
-function restore(from,to){const s=from.pop();if(!s)return toast(from===undo?'Nothing to undo':'Nothing to redo');to.push(JSON.stringify(S));const v=S.v,f=S.spf,w=S.wsv;adopt(JSON.parse(s));S.v=v;S.spf=f;S.wsv=w;pend=null;lay();renderAll();save();undoShown(to[to.length-1])}
+function restore(from,to){const s=from.pop();if(!s)return toast(from===undo?'Nothing to undo':'Nothing to redo');to.push(JSON.stringify(S));const v=S.v,f=S.spf,w=S.wsv,ty=S.tray;adopt(JSON.parse(s));S.v=v;S.spf=f;S.wsv=w;if(ty)S.tray=ty;pend=null;lay();renderAll();save();undoShown(to[to.length-1])}
 const doUndo=()=>restore(undo,redo),doRedo=()=>restore(redo,undo);
 function toast(m,ms=2400,act){const t=$('#toast');t.textContent=m;if(act){const b=document.createElement('button');b.className='ta';b.textContent=act[0];b.onclick=()=>{t.style.display='none';act[1]()};t.append(b);ms=Math.max(ms,6000)}t.style.display='block';clearTimeout(t._t);if(ms)t._t=setTimeout(()=>t.style.display='none',ms)}
 
@@ -608,22 +729,22 @@ function foldsFor(d,pi){
   if(!S.marked[pi])return (S.fold[d.id]||[]).map(f=>({a:f[0],b:f[1]}));
   const out=[];let s=-1;d.p.forEach((q,i)=>{const keep=marksIn(d,i).length>0;if(!keep&&s<0)s=i;if(keep&&s>-1){out.push({a:s,b:i-1,auto:1});s=-1}});
   if(s>-1)out.push({a:s,b:d.p.length-1,auto:1});return out}
-function docHTML(d,pi){const fs=foldsFor(d,pi),mk=mmap(d);let h=`<article><header class="dh"><h2>${esc(d.title)}</h2><p>${esc(d.meta)}</p></header>`,pg=null;
+function docHTML(d,pi){const fs=foldsFor(d,pi),mk=mmap(d);let h=`<article><header class="dh">${exhHead(d)}<h2>${esc(d.title)}</h2><p>${esc(d.meta)}</p></header>`,pg=null;
   for(let i=0;i<d.p.length;){const f=fs.find(f=>f.a===i);
     if(f){const hid=d.p.slice(f.a,f.b+1),ch=hid.reduce((s,q)=>s+q.t.length,0),n=hid.filter(q=>!q.h).length;
       h+=`<button class="fold" data-fold="${f.a}" data-auto="${f.auto?1:0}" title="Open folded text">${'<i></i>'.repeat(Math.min(9,Math.max(2,Math.round(ch/170))))}<span>${n} paragraph${n===1?'':'s'} folded. Click to open.</span></button>`;pg=hid[hid.length-1].pg||pg;i=f.b+1;continue}
     const q=d.p[i];if(q.pg&&q.pg!==pg){h+=`<div class="pgm">Page ${q.pg}</div>`;pg=q.pg}
     h+=q.h?`<h3 data-d="${d.id}" data-p="${i}">${paraHTML(d,i)}${mmHTML(mk.get(i))}</h3>`:`<p data-d="${d.id}" data-p="${i}" data-n="${pgut(d,i)}">${paraHTML(d,i)}${mmHTML(mk.get(i))}</p>`;i++}
   return h+'</article>'}
-function renderDocs(){const box=$('#docs');box.querySelectorAll('.pane,.blank').forEach(e=>{if(!S.docs.length||e.classList.contains('blank'))e.remove()});
-  if(!S.docs.length){box.classList.remove('split');box.insertAdjacentHTML('beforeend',`<div class="blank"><div><h2>Add the documents for this matter</h2><p>PDF, DOCX and text files. Drop them here or choose them. Scanned PDFs need text recognition first.</p><button class="btn pri" data-pick>Choose files</button></div></div>`);return}
+function renderDocs(){trayDraw();const box=$('#docs');box.querySelectorAll('.pane,.blank').forEach(e=>{if(!S.docs.length||e.classList.contains('blank'))e.remove()});
+  if(!S.docs.length){box.classList.remove('split');box.insertAdjacentHTML('beforeend',`<div class="blank"><div><h2>Add the documents for this matter</h2><p>PDF, DOCX, text and photo (JPG, PNG) files. Drop them here or choose them. Scanned PDFs need text recognition first.</p><button class="btn pri" data-pick>Choose files</button> <button class="btn" data-tray>Case folders</button></div></div>`);return}
   const split=S.split&&S.docs.length>1;box.classList.toggle('split',split);
   const n=split?2:1;[...box.querySelectorAll('.pane')].forEach((p,k)=>{if(k>=n)p.remove()});
   for(let pi=0;pi<n;pi++){let pane=box.querySelector(`.pane[data-pi="${pi}"]`);
     if(!pane){pane=document.createElement('div');pane.className='pane';pane.dataset.pi=pi;pane.innerHTML='<div class="ph" role="tablist"></div><div class="pt"></div><div class="sc"></div><div class="pfl"></div>';box.appendChild(pane)}
     if(!DOC[S.panes[pi]])S.panes[pi]=S.docs[Math.min(pi,S.docs.length-1)].id;
     const sc=pane.querySelector('.sc'),top=sc.scrollTop,same=pane.dataset.doc===S.panes[pi];
-    pane.querySelector('.ph').innerHTML=S.docs.map(d=>`<button class="tab" role="tab" data-tab="${d.id}" aria-selected="${d.id===S.panes[pi]}" title="${esc(d.title)}">${esc(d.short)}</button>`).join('')+`<span class="sp"></span><button class="tl" data-pmenu data-mb aria-haspopup="menu" aria-label="Document options" title="Document options">⋯</button>`;
+    const tds=tabDocs(pi);pane.querySelector('.ph').innerHTML=(pi===0?tyBtn():'')+tds.map(d=>`<button class="tab" role="tab" data-tab="${d.id}" aria-selected="${d.id===S.panes[pi]}" title="${esc(d.title)}">${exhTag(d)}${esc(d.short)}</button>${tyX(d,tds.length)}`).join('')+`<span class="sp"></span><button class="tl" data-pmenu data-mb aria-haspopup="menu" aria-label="Document options" title="Document options">⋯</button>`;
     const d=DOC[S.panes[pi]];pane.querySelector('.pt').innerHTML=ptHTML(d,pi);pane.querySelector('.pfl').innerHTML=isPages(d)?pflHTML():'';
     if(isPages(d)){pane.dataset.doc=d.id;pane.dataset.mode='pages';buildPages(pane,d);continue}
     const wasText=pane.dataset.mode==='text';pane.dataset.mode='text';pane.dataset.pk='';pane._io?.disconnect();pane._n=0;
@@ -640,7 +761,7 @@ function readSel(){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return
   if(r.o1===0&&r.p1>r.p0){r.p1--;r.o1=DOC[r.doc].p[r.p1].t.length}
   if(r.p0===r.p1&&r.o1<=r.o0)return null;return {r,rect:rg.getBoundingClientRect()}}
 function addFold(doc,a,b){const fs=(S.fold[doc]||[]).concat([[a,b]]).sort((x,y)=>x[0]-y[0]),m=[];fs.forEach(f=>{const l=m[m.length-1];if(l&&f[0]<=l[1]+1)l[1]=Math.max(l[1],f[1]);else m.push([...f])});S.fold[doc]=m}
-function removeDoc(id){const d=DOC[id];snap();S.docs=S.docs.filter(x=>x.id!==id);const gone=S.items.filter(i=>i.type==='ex'&&i.src.doc===id).map(i=>i.id);
+function removeDoc(id){const d=DOC[id];snap();S.docs=S.docs.filter(x=>x.id!==id);if(S.tabs)S.tabs=S.tabs.filter(t=>t!==id);const gone=S.items.filter(i=>i.type==='ex'&&i.src.doc===id).map(i=>i.id);
   S.items=S.items.filter(i=>!gone.includes(i.id));S.items.forEach(i=>{if(i.anchors)i.anchors=i.anchors.filter(a=>a.doc!==id);if(i.at&&i.at.doc===id)delete i.at});S.links=S.links.filter(l=>!l.some(x=>gone.includes(x)));
   S.hl=S.hl.filter(h=>h.doc!==id);delete S.fold[id];delete S.ann[id];delete S.view[id];delete S.zoom[id];if(S.asel&&S.asel.doc===id)S.asel=null;cleanGroups();rebuild();renderAll();save();toast(`Removed ${d.short}${gone.length?` and ${gone.length} quote${gone.length>1?'s':''}`:''}.`,6000,['Undo',doUndo])}
 
@@ -668,24 +789,27 @@ async function readPdf(f,u8){const lib=await pdfjs();
       if(brk){if(para)out.push(para);para={h:0,t:l.t,pg:n}}else para.t=/[A-Za-z]-$/.test(para.t)?para.t.slice(0,-1)+l.t:para.t+' '+l.t});
     if(para)out.push(para)}
   return mkDoc(f.name,out,`, ${pdf.numPages} page${pdf.numPages>1?'s':''}`)}
-async function importFiles(list){const files=[...list];if(!files.length)return;let added=0,first=null;
-  for(const f of files){const ext=(f.name.split('.').pop()||'').toLowerCase();
+async function importFiles(list,fid){if(!list._w4&&typeof caseIntake==='function')return caseIntake(list,fid);
+  fid=fid===undefined?addTo:fid;addTo=undefined;const files=[...list],q=list._w4,out=[];if(!files.length)return out;let added=0,first=null;
+  for(const [fi,f] of files.entries()){const ext=(f.name.split('.').pop()||'').toLowerCase();
     try{if(ext==='json'){await openProject(f);continue}
-      toast(`Reading ${f.name}…`,0);
+      toast(files.length>2?`Adding ${fi+1} of ${files.length}…`:`Reading ${f.name}…`,0);
       const u8=ext==='pdf'?new Uint8Array(await f.arrayBuffer()):null;
       const d=ext==='pdf'?await readPdf(f,u8):ext==='docx'?await readDocx(f):['txt','md','markdown','text'].includes(ext)?await readText(f):null;
       if(!d){toast(ext==='doc'?`${f.name}: save it in the newer .docx format first.`:`${f.name}: this file type can't be read.`,4000);continue}
       if(u8&&await relinkPdf(d,u8))continue;
       if(!d.p.length&&!u8){toast(`${f.name}: no text found.`,5000);continue}
-      if(!d.p.length)toast(`${f.name}: no selectable text (a scan). You can view and mark its pages; to quote or search it, choose Recognise text in the bar above the pages.`,6000);
-      if(!added)snap();if(u8){d.pdf=true;S.view[d.id]='pages';await putBytes(d.id,u8)}S.docs.push(d);added++;first=first||d.id;rebuild()}
+      if(!d.p.length&&!q)toast(`${f.name}: no selectable text (a scan). You can view and mark its pages; to quote or search it, choose Recognise text in the bar above the pages.`,6000);
+      if(!added)snap();if(u8){d.pdf=true;S.view[d.id]='pages';await putBytes(d.id,u8)}if(fid&&S.folders&&S.folders.some(x=>x.id===fid))d.f=fid;S.docs.push(d);if(S.tabs&&!S.tabs.includes(d.id)&&(files.length<5||!added))S.tabs.push(d.id);added++;out.push([f,d]);first=first||d.id;rebuild()}
     catch(e){console.error(e);toast(`${f.name}: ${e&&e.name==='PasswordException'?'this PDF is password protected. Remove the password, then add it again.':e&&e.name==='InvalidPDFException'?'this file is damaged or is not a real PDF.':e.message||'could not be read'}`,6000)}}
-  if(added){S.panes[0]=first;renderAll();save();const tt=$('#toast');if(!(tt.style.display==='block'&&/no selectable text/.test(tt.textContent)))toast(`Added ${added} document${added>1?'s':''}`)}}
+  if(added){S.panes[0]=first;renderAll();save();const tt=$('#toast');if(!q&&!(tt.style.display==='block'&&/no selectable text/.test(tt.textContent)))toast(`Added ${added} document${added>1?'s':''}`)}return out}
 async function openProject(f){let o;try{o=JSON.parse(await f.text())}catch(e){return toast('That file is not a Fluid Reader project.',4000)}
   if(!valid(o))return toast('That file is not a Fluid Reader project.',4000);
   if(o.files){for(const [id,b] of Object.entries(o.files)){try{delete pdfs[id];await putBytes(id,unb64(b))}catch(e){}}delete o.files}
   if(o.ocr){for(const [id,v] of Object.entries(o.ocr)){OCR[id]=v;await ocrPut(id)}delete o.ocr}
-  await saveNow();snap();adopt(o);renderAll();requestAnimationFrame(fit);save();toast(`Opened ${S.name}`)}
+  /* the same case is already on this computer (in the cases list) but not open: open the file as a copy, so the work kept here is not overwritten */
+  let copy=false;await libLoad();if(o.pid&&o.pid!==S.pid&&LIB.some(x=>x.pid===o.pid)){o.pid=uid();o.name=(o.name||'Untitled project')+' (copy from file)';copy=true}
+  await saveNow();snap();adopt(o);renderAll();requestAnimationFrame(fit);save();toast(copy?`Opened ${S.name}. This case is already on this computer, so the file opened as a copy.`:`Opened ${S.name}`,copy?7000:2400)}
 
 /* ---------- workspace ---------- */
 const plane=$('#plane'),wsEl=$('#ws');
@@ -723,7 +847,7 @@ function toRaw(el,c){if(!el.classList.contains('rd'))return;const it=S.items.fin
 function toRich(el){const it=S.items.find(i=>i.id===el.closest('.card')?.dataset.id);if(it&&isRich(it.text)){el.innerHTML=mdHTML(it.text);el.classList.add('rd')}}
 const nbEl=$('#nb'),nbOn=()=>S.wsv!=='board',cardEl=id=>(nbOn()?nbEl:plane).querySelector(`.card[data-id="${id}"]`);
 const short=o=>o.type==='ex'?cite(o.src):((t=>t.length>32?t.slice(0,31).trimEnd()+'…':t)((o.text||'').trim().split('\n')[0])||'Empty note');
-function atCite(a){const d=DOC[a.doc];if(!d)return 'Removed document';return a.p>=0&&d.p[a.p]?cite({doc:a.doc,p0:a.p}):d.short+(a.pg?' p.'+a.pg:'')}
+function atCite(a){const d=DOC[a.doc];if(!d)return 'Removed document';return a.p>=0&&d.p[a.p]?cite({doc:a.doc,p0:a.p}):exhCite(d,a.pg?' p.'+a.pg:'')}
 const linked=id=>S.links.filter(l=>l.includes(id)).map(l=>l[0]===id?l[1]:l[0]);
 function chipsHTML(it,nb){const c=[...(it.anchors||[]).map((a,k)=>`<button class="chip" data-anc="${k}" title="${esc(rtext(a).slice(0,140))}">${esc(cite(a))}</button>`),
     ...(it.at&&DOC[it.at.doc]?[`<button class="chip at" data-at title="The page you were reading when you wrote this note. Click to go there.">📄 ${esc(atCite(it.at))}</button>`]:[]),
@@ -745,7 +869,7 @@ function overlay(){if(nbOn())return;
     return `<div class="grp" data-g="${g.id}" style="left:${x0}px;top:${y0}px;width:${x1-x0}px;height:${y1-y0}px"><input value="${esc(g.name)}" placeholder="Name this group" aria-label="Group name" data-gn="${g.id}"></div>`}).join('');
   const c=id=>{const it=S.items.find(i=>i.id===id);if(!it)return null;const b=box(it);return [b.x+b.w/2,b.y+b.h/2]};
   $('#lk').innerHTML=S.links.map(([a,b])=>{const p=c(a),q=c(b);return p&&q?`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/><line class="lkx" data-a="${a}" data-b="${b}" x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}"/>`:''}).join('')}
-function renderAll(){$('#proj').value=S.name;renderDocs();renderWS()}
+function renderAll(){$('#proj').value=S.name;caseHdr();renderDocs();renderWS()}
 function status(){}
 
 function viewCenter(){const r=wsEl.getBoundingClientRect();return {x:(r.width/2-S.v.x)/S.v.k-130,y:(r.height/2-S.v.y)/S.v.k-60}}
@@ -828,7 +952,7 @@ docs.addEventListener('dragstart',e=>{dragPs=null;let s=readSel();if(!s){const p
 docs.addEventListener('dragend',()=>{dropLine(null);cxMark(null);setTimeout(()=>{dragSel=null;dragPs=null},50)});
 docs.addEventListener('dragover',e=>{if(!dragSel&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();docs.classList.add('over')}});
 docs.addEventListener('dragleave',e=>{if(!docs.contains(e.relatedTarget))docs.classList.remove('over')});
-docs.addEventListener('drop',e=>{docs.classList.remove('over');if(e.dataTransfer.files.length){e.preventDefault();importFiles(e.dataTransfer.files)}});
+docs.addEventListener('drop',e=>{docs.classList.remove('over');if(e.dataTransfer.files.length){e.preventDefault();importDrop(e.dataTransfer)}});
 let pin=null;
 docs.addEventListener('touchstart',e=>{if(e.touches.length!==2){pin=null;return}const [a,b]=e.touches,pa=document.elementFromPoint(a.clientX,a.clientY)?.closest('[data-p]'),pb=document.elementFromPoint(b.clientX,b.clientY)?.closest('[data-p]');
   pin=pa&&pb&&pa.dataset.d===pb.dataset.d?{d0:Math.abs(a.clientY-b.clientY),p:[+pa.dataset.p,+pb.dataset.p].sort((x,y)=>x-y),doc:pa.dataset.d}:null},{passive:true});
@@ -847,7 +971,7 @@ function termPop(t,rect){const tm=TERMS.find(x=>x.t===t);if(!tm)return;const use
 /* ---------- workspace events ---------- */
 wsEl.addEventListener('dragover',e=>{if(dragSel){e.preventDefault();e.dataTransfer.dropEffect='copy';const nc=cxNoteAt(e.clientX,e.clientY);cxMark(nc);dropLine(nc?null:e.clientY)}else if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
 wsEl.addEventListener('dragleave',e=>{if(!wsEl.contains(e.relatedTarget))dropLine(null)});
-wsEl.addEventListener('drop',e=>{e.preventDefault();dropLine(null);cxMark(null);if(!dragSel){if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files);return}
+wsEl.addEventListener('drop',e=>{e.preventDefault();dropLine(null);cxMark(null);if(!dragSel){if(e.dataTransfer.files.length)importDrop(e.dataTransfer);return}
   const nc=cxNoteAt(e.clientX,e.clientY);if(nc){const ps=dragPs;cxAttach(nc,dragSel,ps?()=>newHl(ps):null);dragSel=null;dragPs=null;getSelection().removeAllRanges();return}
   const {pt,where}=dropAt(e.clientX,e.clientY);
   if(dragPs){const ps=dragPs;dragPs=null;quotePdf(ps.doc,ps.first,ps.text,()=>newHl(ps),pt,where)}else makeEx(dragSel,pt,where);dragSel=null;getSelection().removeAllRanges()});
@@ -1481,6 +1605,7 @@ function cxDraw(){if(!S)return;let h='';const ids=new Set();if(cxDocShown()&&$('
   for(const id of ids){const it=S.items.find(i=>i.id===id),card=cardEl(id);if(!it||!card)continue;const cb=card.getBoundingClientRect();if(cb.bottom<wb.top||cb.top>wb.bottom||!cb.width)continue;const [x1,y1]=start(cb);
     for(const r of cxEnds(it)){const a=r&&cxAnchorRect(r);if(!a)continue;const {rc,sb}=a;let x2=Math.min(rc.right+3,sb.right-6),y2=(rc.top+rc.bottom)/2,off=false;
       if(y2<sb.top){y2=sb.top+6;off=true}else if(y2>sb.bottom){y2=sb.bottom-6;off=true}
+      if(!off&&typeof tyCover==='function'&&rc.left<tyCover()){off=true;x2=Math.max(x2,tyCover()+6)}
       if(!off)h+=`<rect class="cxr" x="${rc.left-2}" y="${rc.top-1}" width="${rc.right-rc.left+4}" height="${rc.bottom-rc.top+2}" rx="3"/>`;
       h+=`<path class="cxp${off?' off':''}" d="${cxPath(x1,y1,x2,y2)}"/><circle class="cxc" cx="${x2}" cy="${y2}" r="3.5"/><circle class="cxc" cx="${x1}" cy="${y1}" r="3.5"/>`}}
   if(cxDrag&&cxDrag.x!=null){const card=cardEl(cxDrag.id);if(card){const [x1,y1]=start(card.getBoundingClientRect());(cxDrag.t?.rects||[]).forEach(r=>h+=`<rect class="cxr t" x="${r.left-2}" y="${r.top-1}" width="${r.width+4}" height="${r.height+2}" rx="3"/>`);
@@ -1677,6 +1802,547 @@ docs.addEventListener('click',e=>{if(mvClick&&e.target.closest('svg.an')){e.stop
 {const base=cpAll;cpAll=function(){const all=base(),q=$('#cpq').value.trim(),ql=q.toLowerCase();if(q.length<2)return all;let n=0;for(const d of S.docs){for(const x of d.p){let k=0;const t=x.t.toLowerCase();while(n<150&&(k=t.indexOf(ql,k))>-1){n++;k+=ql.length}}}
   if(n)all.push({label:`Search the documents for “${q}”`,kind:`Search · ${n===150?'150+':n} result${n===1?'':'s'}`,kw:'',fn:()=>{const i=$('#q');i.value=q;search();i.focus()}});return all}}
 {const base=cpDraw;cpDraw=function(){const k=cpL.findIndex(x=>/^Search ·/.test(x.kind));if(k>-1&&k<cpL.length-1)cpL.push(...cpL.splice(k,1));base()}}
+/* ---------- cases: shared model for case folders (the tray) ---------- */
+/* A project is a case. Optional saved fields, so old projects still load:
+   S.case    {court,no,parties,client,next,stage,notes}: case details (strings; next = 'YYYY-MM-DD' next hearing date)
+   S.folders [{id,name,c}]: the case's folders, in order (c = colour index, optional)
+   d.f       a document's folder id (missing = not in a folder: shown as "Unsorted")
+   d.exh     a document's exhibit mark, e.g. "P-1" or "D-3" (optional)
+   S.tabs    ids of documents open as tabs (missing = every document is open, as before)
+   LIB entries also carry case (the details) for the cases list. */
+const CASE_FOLDERS=['Pleadings','Exhibits','Evidence','Orders and judgments','Drafts','Research','Correspondence'];
+function caseFix(){if(!S.case||typeof S.case!=='object'||Array.isArray(S.case))S.case={};
+  if(!Array.isArray(S.folders))S.folders=CASE_FOLDERS.map(name=>({id:uid(),name}));
+  S.folders=S.folders.filter(x=>x&&x.id!=null&&typeof x.name==='string');const ids=new Set(S.folders.map(x=>x.id));
+  S.docs.forEach(d=>{if(d.f!=null&&!ids.has(d.f))delete d.f});
+  if(S.tabs!=null){if(!Array.isArray(S.tabs))S.tabs=null;else{const dd=new Set(S.docs.map(d=>d.id));S.tabs=S.tabs.filter(t=>dd.has(t))}}
+  if(S.tabs)S.panes.forEach(p=>{if(p&&!S.tabs.includes(p))S.tabs.push(p)})}
+let addTo;/* folder id for the next importFiles call made by a file picker or drop (importFiles clears it) */
+const folderById=id=>(S.folders||[]).find(x=>x.id===id)||null;
+const docsIn=fid=>S.docs.filter(d=>(d.f||null)===(fid||null));/* fid null = Unsorted */
+function tabDocs(pi){const t=S.tabs;if(!t)return S.docs;const m=new Map(S.docs.map(d=>[d.id,d]));return t.map(id=>m.get(id)).filter(Boolean)}
+/* open a document in a pane (default the first), adding it to the tabs */
+function openDoc(id,pi=0){if(!DOC[id])return;if(S.spf<=0)setLay(.5,true);if(S.tabs&&!S.tabs.includes(id))S.tabs.push(id);S.panes[pi]=id;renderDocs();save()}
+/* close a tab (the document stays in the case) */
+function closeTab(id){if(!S.tabs)S.tabs=S.docs.map(d=>d.id);S.tabs=S.tabs.filter(t=>t!==id);S.panes=S.panes.map(p=>p===id?(S.tabs[0]||null):p);renderDocs();save()}
+function moveDoc(id,fid){const d=S.docs.find(x=>x.id===id);if(!d||(d.f||null)===(fid||null))return;snap();if(fid)d.f=fid;else delete d.f;trayChanged();save()}
+function addFolder(name){snap();const f={id:uid(),name:name||'New folder'};S.folders.push(f);trayChanged();save();return f}
+/* hooks so features can add to the tray without editing each other's code:
+   TRAY.badge: fns (d)=>html shown after a file's name; TRAY.fileMenu: fns (d)=>[menu items]; TRAY.changed: fns called after any tray change */
+const TRAY={badge:[],fileMenu:[],changed:[]};
+function trayChanged(){TRAY.changed.forEach(f=>{try{f()}catch(e){console.error(e)}});renderDocs()}
+
+/* ---------- tray: the case files panel ---------- */
+/* A panel on the left of the document side showing the case's folders and files.
+   S.tray (optional, saved): {open, w: width in px, shut: ids of collapsed folders ('_' = Unsorted)} */
+var TY={q:'',el:null,drag:null,ro:null};
+function tyS(){if(!S.tray||typeof S.tray!=='object'||Array.isArray(S.tray))S.tray={};const t=S.tray;if(!Array.isArray(t.shut))t.shut=[];if(!Number.isFinite(t.w))t.w=260;return t}
+const TYC=['','Red','Orange','Green','Blue','Purple','Grey'];
+const tyPi=()=>S.split&&S.docs.length>1?(lastPi===1?1:0):0;
+const tyNP=()=>S.split&&S.docs.length>1?2:1;
+function tyKind(d){if(d.pdf)return !d.p.length||d.p.every(q=>q.ocr)?['scan','Scan']:['pdf','PDF'];return /\.docx\b/i.test(d.meta||'')?['doc','DOC']:['txt','TXT']}
+function tyPages(d){const m=/(\d+) pages?\b/.exec(d.meta||'');if(m)return +m[1];if(d.pdf){let n=0;d.p.forEach(q=>{if(q.pg>n)n=q.pg});return n||0}return 0}
+const tyMatch=(d,q)=>(d.title+' '+d.short+' '+(d.exh||'')).toLowerCase().includes(q);
+const tyFold='<svg class="tyfi" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.5 4.2c0-.7.5-1.2 1.2-1.2h3.4l1.5 1.6h5.7c.7 0 1.2.5 1.2 1.2v6.5c0 .7-.5 1.2-1.2 1.2H2.7c-.7 0-1.2-.5-1.2-1.2z" fill="currentColor" fill-opacity=".22" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+/* the "Files" button at the start of the first pane's tab strip, and the × after each tab */
+function tyBtn(){const on=!!(S.tray&&S.tray.open);return `<button class="tyt" data-tray aria-pressed="${on}" title="${on?'Hide':'Show'} the case files: folders for pleadings, exhibits, drafts…" aria-label="Case files">${tyFold}<span>Files</span></button>`}
+const tyX=(d,n)=>n>1?`<button class="tbx" data-tabx="${d.id}" title="Close tab (the file stays in the case)" aria-label="Close ${esc(d.short)}">×</button>`:'';
+function tyEl(){if(TY.el&&TY.el.isConnected)return TY.el;const box=$('#docs'),a=document.createElement('aside');a.id='tray';a.className='tray';a.hidden=true;a.setAttribute('aria-label','Case files');
+  a.innerHTML=`<div class="tyh"><b>Case files</b><span class="tyn" id="tyN"></span><button class="tl" data-tyadd title="Add files to this case" aria-label="Add files">+</button><button class="tl" data-tyx title="Hide the case files" aria-label="Hide the case files">×</button></div>`+
+    `<div class="tyqw"><input class="tyq" id="tyQ" type="search" placeholder="Filter files" aria-label="Filter files by name" spellcheck="false" autocomplete="off"></div>`+
+    `<div class="tyl" id="tyL" role="tree" aria-label="Folders and files"></div>`+
+    `<div class="tyfoot"><button class="btn sm" data-tynf title="Add a folder to this case">+ New folder</button></div>`+
+    `<div class="tyrz" role="separator" aria-orientation="vertical" aria-label="Drag to resize the files panel" title="Drag to resize. Double-click for the usual width."></div>`;
+  box.prepend(a);TY.el=a;tyWire(a);
+  if(window.ResizeObserver&&!TY.ro){TY.ro=new ResizeObserver(tyNarrow);TY.ro.observe(box)}return a}
+/* right edge of the files panel while it lies over the pages (narrow window), else -1e9: connection lines stop there */
+function tyCover(){const a=TY.el;return a&&!a.hidden&&$('#docs').classList.contains('tyov')?a.getBoundingClientRect().right:-1e9}
+function tyNarrow(){const box=$('#docs');if(!box)return;const w=box.getBoundingClientRect().width;box.classList.toggle('tyov',innerWidth<=760||(w>0&&w<(tyNP()>1?880:620)))}
+/* called at the start of every renderDocs */
+function trayDraw(){try{if(!Array.isArray(S.folders))caseFix();if(TY.pid!==S.pid){TY.pid=S.pid;TY.q='';const q=$('#tyQ'),L=$('#tyL');if(q)q.value='';if(L)L.scrollTop=0}/* a filter typed in one case does not follow you to the next */
+    const t=tyS(),on=!!t.open,box=$('#docs');
+    if(S.tabs&&S.docs.length){for(let pi=0;pi<tyNP();pi++){if(!DOC[S.panes[pi]])S.panes[pi]=S.tabs.find(x=>DOC[x])||S.docs[0].id;if(!S.tabs.includes(S.panes[pi]))S.tabs.push(S.panes[pi])}}
+    const a=tyEl();a.hidden=!on;box.classList.toggle('tyon',on);box.style.setProperty('--tyw',Math.round(Math.min(520,Math.max(180,t.w)))+'px');tyNarrow();if(on)tyList();if(typeof cxLines==='function')cxLines()}
+  catch(e){console.error(e)}}
+function tyRow(d,act,shown){const [k,lab]=tyKind(d),n=tyPages(d),bd=TRAY.badge.map(f=>{try{return f(d)||''}catch(e){return ''}}).join('');
+  return `<div class="tyrow tyd${d.id===act?' on':''}${shown.has(d.id)&&d.id!==act?' op':''}" role="treeitem" tabindex="-1" draggable="true" data-tyk="d:${d.id}" data-tyd="${d.id}" title="${esc(d.title)}${n?` · ${n} page${n>1?'s':''}`:''}"${d.id===act?' aria-current="true"':''}>`+
+    `<span class="tyi ty-${k}" aria-label="${lab}">${lab}</span><span class="tynm">${esc(d.short)}</span>${bd?`<span class="tybd">${bd}</span>`:''}<span class="tyct">${n?n+' p':''}</span>`+
+    `<button class="tyk" data-tydm tabindex="-1" title="File options" aria-label="File options">⋯</button></div>`}
+function tyList(){const L=$('#tyL');if(!L||L.querySelector('.tyren'))return;const t=tyS(),q=TY.q.trim().toLowerCase(),act=S.docs.length?S.panes[tyPi()]:null,
+    shown=new Set(S.panes.slice(0,tyNP()).filter(Boolean)),gs=[...S.folders.map(f=>({f,id:f.id,ds:docsIn(f.id)})),{f:null,id:'',ds:docsIn(null)}];let h='';
+  for(const g of gs){const ds=q?g.ds.filter(d=>tyMatch(d,q)):g.ds;if(!g.f&&!g.ds.length)continue;if(q&&!ds.length)continue;
+    const sk=g.id||'_',shut=!q&&t.shut.includes(sk),nm=g.f?g.f.name:'Unsorted';
+    h+=`<div class="tyg${g.f?'':' tyun'}" data-tyg="${g.id}" role="group">`+
+      `<div class="tyrow tyf${g.f&&g.f.c?' tyc'+g.f.c:''}" role="treeitem" tabindex="-1" aria-expanded="${!shut}" data-tyk="f:${sk}" data-tyf="${g.id}"${g.f?' draggable="true"':''} title="${esc(nm)}: ${g.ds.length} file${g.ds.length===1?'':'s'}">`+
+      `<span class="tyar" aria-hidden="true"></span>${tyFold}<span class="tynm">${esc(nm)}</span><span class="tyct">${g.ds.length||''}</span>`+
+      `<button class="tyk" data-tyfadd tabindex="-1" title="Add files to ${esc(nm)}" aria-label="Add files to ${esc(nm)}">+</button>${g.f?`<button class="tyk" data-tyfm tabindex="-1" title="Folder options" aria-label="Folder options">⋯</button>`:''}</div>`+
+      (shut?'':ds.map(d=>tyRow(d,act,shown)).join(''))+'</div>'}
+  if(!S.docs.length&&!q&&h)h+='<div class="tye tyhint">No files yet. Drop files on a folder, or point at a folder and choose +.</div>';
+  if(!h)h=`<div class="tye">${q?'No files match.':'No folders yet.'}</div>`;
+  const st=L.scrollTop,fe=document.activeElement,foc=fe&&L.contains(fe)?(fe.closest('[data-tyk]')||{}).dataset?.tyk:null;
+  L.innerHTML=h;L.scrollTop=st;const rows=[...L.querySelectorAll('.tyrow')];
+  const cur=(foc&&rows.find(r=>r.dataset.tyk===foc))||rows.find(r=>r.classList.contains('on'))||rows[0];if(cur)cur.tabIndex=0;if(foc&&cur&&cur.dataset.tyk===foc)cur.focus({preventScroll:true});
+  $('#tyN').textContent=S.docs.length?`${S.docs.length} file${S.docs.length>1?'s':''}`:''}
+function trayToggle(on){const t=tyS();on=on==null?!t.open:!!on;if(on&&S.tabs==null)S.tabs=S.docs.length>8?[...new Set(S.panes.slice(0,tyNP()).filter(x=>DOC[x]))]:S.docs.map(d=>d.id);
+  t.open=on;if(S.spf<=0&&on)setLay(.5,true);renderDocs();save();if(on)requestAnimationFrame(()=>{const r=$('#tyL .tyrow[tabindex="0"]');if(r&&!$('#docs').classList.contains('tyov'))r.scrollIntoView({block:'nearest'})})}
+function tyOpen(id,beside){if(!DOC[id])return;const n=tyNP();if($('#docs').classList.contains('tyov'))tyS().open=false;
+  if(beside){if(S.docs.length<2)return toast('Add a second document to compare two side by side');
+    if(S.split&&S.panes[1]===id){lastPi=1;renderDocs();return}
+    S.split=true;if(S.panes[0]===id){S.panes[0]=(S.tabs||[]).find(x=>x!==id&&DOC[x])||S.docs.find(d=>d.id!==id).id}lastPi=1;openDoc(id,1);
+    if($('#docs').classList.contains('tyov')&&tyS().open){tyS().open=false;renderDocs();save()}/* two panes leave no room: the panel would cover the first one */}
+  else{const at=S.panes.slice(0,n).indexOf(id);if(at>-1){lastPi=at;if(S.tabs&&!S.tabs.includes(id))S.tabs.push(id);renderDocs();save()}else openDoc(id,tyPi())}
+}
+function tyCloseTab(id){const open=tabDocs(0);if(open.length<=1)return toast('This is the only open file. Open another from the case files first.',3500);
+  snap();closeTab(id);if(S.split&&S.panes[0]===S.panes[1]){const o=S.tabs.find(x=>x!==S.panes[0]);if(o)S.panes[1]=o;else S.split=false;renderDocs();save()}}
+function tyPick(fid){if(fid){const t=tyS();t.shut=t.shut.filter(x=>x!==fid)}addTo=fid||undefined;$('#fDocs').click()}
+function tyPt(at){if(at&&at.nodeType){const r=at.getBoundingClientRect();return {x:r.left,y:r.bottom+4}}return at}
+function tyNewFolder(then){const names=new Set(S.folders.map(f=>f.name));let nm='New folder',k=2;while(names.has(nm))nm='New folder '+k++;const f=addFolder(nm);if(then)then(f);requestAnimationFrame(()=>tyRename('f',f.id));return f}
+function tyMoveF(fid,dir){const i=S.folders.findIndex(f=>f.id===fid),j=i+dir;if(i<0||j<0||j>=S.folders.length)return;snap();const [f]=S.folders.splice(i,1);S.folders.splice(j,0,f);trayChanged();save();tyFocus('f:'+fid)}
+function tyColour(fid,at){const f=folderById(fid);if(!f)return;popMenu(TYC.map((nm,i)=>({label:i?nm:'No colour',on:(f.c||0)===i,sw:i?`var(--ty${i})`:'transparent',fn:()=>{if((f.c||0)===i)return;snap();if(i)f.c=i;else delete f.c;trayChanged();save()}})),tyPt(at))}
+function tyDelF(fid){const f=folderById(fid);if(!f)return;const n=docsIn(fid).length;
+  const go=()=>{snap();S.docs.forEach(d=>{if(d.f===fid)delete d.f});S.folders=S.folders.filter(x=>x.id!==fid);const t=tyS();t.shut=t.shut.filter(x=>x!==fid&&x!=='_');trayChanged();save();toast(`Deleted the folder ${f.name}${n?`. Its ${n} file${n>1?'s are':' is'} now in Unsorted`:''}.`,6000,['Undo',doUndo])};
+  if(!n)return go();
+  modal('Delete this folder?',`<p class="txt">“${esc(f.name)}” holds ${n} file${n>1?'s':''}. ${n>1?'They':'It'} will move to Unsorted. No file is removed from the case.</p>`,[['Delete folder',()=>{close();go()}],['Cancel',close]])}
+function tyMoveMenu(id,at){const d=DOC[id];if(!d)return;const cur=d.f||null;
+  popMenu([...S.folders.map(f=>({label:f.name,on:cur===f.id,icon:'',fn:()=>moveDoc(id,f.id)})),{label:'Unsorted',on:!cur,fn:()=>moveDoc(id,null)},0,{label:'New folder…',fn:()=>tyNewFolder(f=>{moveDoc(id,f.id);undo.pop()})}],tyPt(at))}
+function tyFolderMenu(fid,at){const f=folderById(fid);if(!f)return;const i=S.folders.indexOf(f),pt=tyPt(at);
+  popMenu([{label:'Add files…',fn:()=>tyPick(fid)},{label:'Rename',kbd:'F2',fn:()=>tyRename('f',fid)},{label:'Colour…',fn:()=>tyColour(fid,pt)},0,
+    {label:'Move up',kbd:'Alt+↑',dis:i===0,fn:()=>tyMoveF(fid,-1)},{label:'Move down',kbd:'Alt+↓',dis:i===S.folders.length-1,fn:()=>tyMoveF(fid,1)},0,{label:'Delete folder…',fn:()=>tyDelF(fid)}],at)}
+function tyFileMenu(id,at){const d=DOC[id];if(!d)return;const pt=tyPt(at),ex=TRAY.fileMenu.flatMap(f=>{try{return f(d)||[]}catch(e){console.error(e);return []}}),isTab=!S.tabs||S.tabs.includes(id);
+  popMenu([{label:'Open',fn:()=>tyOpen(id)},{label:'Open beside',kbd:'Ctrl+click',dis:S.docs.length<2,fn:()=>tyOpen(id,true)},{label:'Move to folder…',fn:()=>tyMoveMenu(id,pt)},{label:'Rename',kbd:'F2',fn:()=>tyRename('d',id)},
+    ...(isTab&&tabDocs(0).length>1?[{label:'Close tab',fn:()=>tyCloseTab(id)}]:[]),...(ex.length?[0,...ex]:[]),0,{label:'Remove from case…',fn:()=>removeDocAsk(id)}],at)}
+function tyFocus(k){const r=$('#tyL')&&[...$('#tyL').querySelectorAll('.tyrow')].find(x=>x.dataset.tyk===k);if(!r)return;$('#tyL').querySelectorAll('.tyrow[tabindex="0"]').forEach(x=>x.tabIndex=-1);r.tabIndex=0;r.focus({preventScroll:true});r.scrollIntoView({block:'nearest'})}
+/* rename a folder ('f') or a file ('d') in place */
+function tyRename(kind,id){const t=tyS();if(!t.open){t.open=true;renderDocs()}
+  const obj=kind==='f'?folderById(id):DOC[id];if(!obj)return;if(kind==='d'){const sk=obj.f||'_';t.shut=t.shut.filter(x=>x!==sk)}
+  let row=$('#tyL').querySelector(`[data-tyk="${kind}:${CSS.escape(id)}"]`);if(!row&&TY.q){TY.q='';$('#tyQ').value='';tyList();row=$('#tyL').querySelector(`[data-tyk="${kind}:${CSS.escape(id)}"]`)}
+  if(!row){tyList();row=$('#tyL').querySelector(`[data-tyk="${kind}:${CSS.escape(id)}"]`)}if(!row)return;
+  const nm=row.querySelector('.tynm'),inp=document.createElement('input');inp.className='tyren';inp.value=kind==='f'?obj.name:obj.title;inp.setAttribute('aria-label',kind==='f'?'Folder name':'File name');inp.spellcheck=false;
+  row.draggable=false;nm.replaceWith(inp);inp.focus();inp.select();let done=false;
+  const fin=ok=>{if(done)return;done=true;const v=inp.value.replace(/\s+/g,' ').trim();inp.remove();
+    if(ok&&v&&v!==(kind==='f'?obj.name:obj.title)){snap();if(kind==='f')obj.name=v;else{obj.title=v;obj.short=v.length>26?v.slice(0,24)+'…':v}trayChanged();save()}else tyList();tyFocus(kind+':'+(kind==='f'?id:id))};
+  inp.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();fin(true)}else if(e.key==='Escape'){e.preventDefault();fin(false)}});
+  inp.addEventListener('blur',()=>fin(true));['click','dblclick','pointerdown'].forEach(ev=>inp.addEventListener(ev,e=>e.stopPropagation()))}
+function tyClear(){document.querySelectorAll('.tyhot,.tyb4,.tyaf,.tydrg,.tydrop,.tybes').forEach(e=>e.classList.remove('tyhot','tyb4','tyaf','tydrg','tydrop','tybes'))}
+/* fid: a folder id, null for Unsorted, undefined (dropped beside the folders) to sort by file name */
+function tyImport(dt,fid){const t=tyS();if(fid!==undefined)fid=fid||null;t.shut=t.shut.filter(x=>x!==(fid||'_'));if(typeof importDrop==='function')return importDrop(dt,fid);return importFiles(dt.files,fid)}
+function tyWire(a){
+  a.addEventListener('click',e=>{e.stopPropagation();const b=e.target;
+    if(b.closest('.tyren'))return;
+    if(b.closest('[data-tyx]'))return trayToggle(false);
+    if(b.closest('[data-tyadd]')){addTo=undefined;return $('#fDocs').click()}
+    if(b.closest('[data-tynf]'))return tyNewFolder();
+    const fr=b.closest('.tyf'),dr=b.closest('.tyd');
+    if(fr&&b.closest('[data-tyfadd]'))return tyPick(fr.dataset.tyf);
+    if(fr&&b.closest('[data-tyfm]'))return tyFolderMenu(fr.dataset.tyf,b.closest('[data-tyfm]'));
+    if(dr&&b.closest('[data-tydm]'))return tyFileMenu(dr.dataset.tyd,b.closest('[data-tydm]'));
+    if(fr&&e.detail===2&&fr.dataset.tyf&&b.closest('.tynm')){tyShut(fr);return tyRename('f',fr.dataset.tyf)}/* double-click on the name: the first click redrew the row, so no dblclick event comes */
+    if(fr){tyFocus(fr.dataset.tyk);return tyShut(fr)}
+    if(dr){tyFocus(dr.dataset.tyk);return tyOpen(dr.dataset.tyd,e.ctrlKey||e.metaKey||e.shiftKey)}});
+  a.addEventListener('auxclick',e=>{const dr=e.target.closest('.tyd');if(e.button===1&&dr){e.preventDefault();tyOpen(dr.dataset.tyd,true)}});
+  a.addEventListener('dblclick',e=>e.stopPropagation());
+  a.addEventListener('contextmenu',e=>{e.stopPropagation();const fr=e.target.closest('.tyf'),dr=e.target.closest('.tyd');if(e.target.closest('.tyren,.tyq'))return;e.preventDefault();const pt={x:e.clientX,y:e.clientY};
+    if(fr&&fr.dataset.tyf)tyFolderMenu(fr.dataset.tyf,pt);else if(dr)tyFileMenu(dr.dataset.tyd,pt);else popMenu([{label:'New folder',fn:()=>tyNewFolder()},{label:'Add files…',fn:()=>{addTo=undefined;$('#fDocs').click()}}],pt)});
+  ['mouseup','keyup','touchend'].forEach(ev=>a.addEventListener(ev,e=>e.stopPropagation()));
+  const q=a.querySelector('#tyQ');q.addEventListener('input',()=>{TY.q=q.value;tyList()});
+  q.addEventListener('keydown',e=>{if(e.key==='Escape'&&q.value){e.preventDefault();e.stopPropagation();q.value='';TY.q='';tyList()}
+    else if(e.key==='ArrowDown'){e.preventDefault();e.stopPropagation();const r=$('#tyL .tyrow');r&&tyFocus(r.dataset.tyk)}
+    else if(e.key==='Enter'){e.preventDefault();e.stopPropagation();const r=$('#tyL .tyd');if(r)tyOpen(r.dataset.tyd,e.ctrlKey||e.metaKey)}});
+  const L=a.querySelector('#tyL');
+  L.addEventListener('keydown',e=>{if(e.target.closest('.tyren'))return;const rows=[...L.querySelectorAll('.tyrow')],r=e.target.closest('.tyrow');if(!r)return;const i=rows.indexOf(r),k=e.key,c=e.ctrlKey||e.metaKey;
+    const go=j=>{const x=rows[Math.max(0,Math.min(rows.length-1,j))];if(x)tyFocus(x.dataset.tyk)},isF=r.classList.contains('tyf'),open=r.getAttribute('aria-expanded')==='true';let hit=true;
+    if(k==='ArrowDown')go(i+1);else if(k==='ArrowUp')go(i-1);else if(k==='Home')go(0);else if(k==='End')go(rows.length-1);
+    else if(isF&&e.altKey&&(k==='ArrowUp'||k==='ArrowDown')&&r.dataset.tyf)tyMoveF(r.dataset.tyf,k==='ArrowUp'?-1:1);
+    else if(k==='ArrowRight'){if(isF&&!open)tyShut(r);else if(isF)go(i+1)}
+    else if(k==='ArrowLeft'){if(isF&&open)tyShut(r);else if(!isF){const g=r.closest('.tyg').querySelector('.tyf');g&&tyFocus(g.dataset.tyk)}}
+    else if(k==='Enter'||k===' '){if(isF)tyShut(r);else tyOpen(r.dataset.tyd,c||e.shiftKey)}
+    else if(k==='F2'){if(isF){if(r.dataset.tyf)tyRename('f',r.dataset.tyf)}else tyRename('d',r.dataset.tyd)}
+    else if(k==='Delete'||k==='Backspace'){if(isF){if(r.dataset.tyf)tyDelF(r.dataset.tyf)}else removeDocAsk(r.dataset.tyd)}
+    else if(k==='ContextMenu'||(e.shiftKey&&k==='F10')){if(isF){if(r.dataset.tyf)tyFolderMenu(r.dataset.tyf,r)}else tyFileMenu(r.dataset.tyd,r)}
+    else hit=false;
+    if(hit){e.preventDefault();e.stopPropagation()}});
+  /* drag and drop: files between folders, folders to reorder, files from the computer into a folder */
+  a.addEventListener('dragstart',e=>{e.stopPropagation();const r=e.target.closest&&e.target.closest('.tyrow');if(!r||r.querySelector('.tyren')){e.preventDefault();return}
+    if(r.dataset.tyd){TY.drag={t:'d',id:r.dataset.tyd};e.dataTransfer.setData('application/x-fr-file',r.dataset.tyd);e.dataTransfer.effectAllowed='move'}
+    else if(r.dataset.tyf){TY.drag={t:'f',id:r.dataset.tyf};e.dataTransfer.setData('application/x-fr-folder',r.dataset.tyf);e.dataTransfer.effectAllowed='move'}
+    else{e.preventDefault();return}
+    try{e.dataTransfer.setDragImage(r,16,14)}catch(x){}setTimeout(()=>r.classList.add('tydrg'),0);closeMenu()});
+  a.addEventListener('dragend',e=>{e.stopPropagation();TY.drag=null;tyClear()});
+  /* the folder group under the pointer; on empty space in the list, Unsorted (g null, inl true) */
+  const tgt=e=>{const g=e.target.closest&&e.target.closest('.tyg');if(g)return g;return null},inl=e=>!!(e.target.closest&&e.target.closest('.tyl,.tyfoot'));
+  a.addEventListener('dragover',e=>{e.stopPropagation();$('#docs').classList.remove('over');const files=!TY.drag&&[...e.dataTransfer.types].includes('Files');if(!TY.drag&&!files)return;
+    const g=tgt(e);tyClear();if(TY.drag)L.querySelector(`[data-tyk="${TY.drag.t}:${CSS.escape(TY.drag.id)}"]`)?.classList.add('tydrg');
+    if(TY.drag&&TY.drag.t==='f'){if(!g||g.classList.contains('tyun')){e.preventDefault();e.dataTransfer.dropEffect='move';const gs=L.querySelectorAll('.tyg:not(.tyun)');if(gs.length&&(!g||g.classList.contains('tyun')))gs[gs.length-1].classList.add('tyaf');return}
+      e.preventDefault();e.dataTransfer.dropEffect='move';const hr=g.querySelector('.tyf').getBoundingClientRect();g.classList.add(e.clientY<hr.top+hr.height/2?'tyb4':'tyaf');return}
+    if(files){e.preventDefault();e.dataTransfer.dropEffect='copy';(g||a).classList.add('tyhot');return}
+    if(g||inl(e)){e.preventDefault();e.dataTransfer.dropEffect='move';(g||L).classList.add('tyhot')}});
+  a.addEventListener('dragleave',e=>{if(!a.contains(e.relatedTarget))tyClear()});
+  a.addEventListener('drop',e=>{e.stopPropagation();$('#docs').classList.remove('over');const g=tgt(e),dr=TY.drag;tyClear();
+    if(!dr){if(e.dataTransfer.files&&e.dataTransfer.files.length){e.preventDefault();tyImport(e.dataTransfer,g?g.dataset.tyg:undefined)}return}
+    e.preventDefault();TY.drag=null;
+    if(dr.t==='d'){if(g||inl(e))moveDoc(dr.id,g?g.dataset.tyg||null:null);return}
+    const i=S.folders.findIndex(f=>f.id===dr.id);if(i<0)return;let j;
+    if(!g||g.classList.contains('tyun'))j=S.folders.length;else{const hr=g.querySelector('.tyf').getBoundingClientRect(),k=S.folders.findIndex(f=>f.id===g.dataset.tyg);if(k<0)return;j=e.clientY<hr.top+hr.height/2?k:k+1}
+    if(j===i||j===i+1)return;snap();const [f]=S.folders.splice(i,1);S.folders.splice(j>i?j-1:j,0,f);trayChanged();save();tyFocus('f:'+f.id)});
+  /* resize by dragging the right edge */
+  const rz=a.querySelector('.tyrz');
+  rz.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();rz.setPointerCapture(e.pointerId);const x0=e.clientX,w0=a.getBoundingClientRect().width,box=$('#docs'),max=()=>Math.min(520,box.getBoundingClientRect().width-260);document.body.classList.add('tyrzing');
+    const mv=ev=>{tyS().w=Math.round(Math.max(180,Math.min(max(),w0+ev.clientX-x0)));box.style.setProperty('--tyw',tyS().w+'px')},
+      up=()=>{rz.removeEventListener('pointermove',mv);rz.removeEventListener('pointerup',up);rz.removeEventListener('pointercancel',up);document.body.classList.remove('tyrzing');renderDocs();save()};
+    rz.addEventListener('pointermove',mv);rz.addEventListener('pointerup',up);rz.addEventListener('pointercancel',up)});
+  rz.addEventListener('dblclick',()=>{tyS().w=260;renderDocs();save()})}
+function tyShut(r){const t=tyS(),sk=r.dataset.tyf||'_';t.shut=t.shut.includes(sk)?t.shut.filter(x=>x!==sk):[...t.shut,sk];tyList();tyFocus(r.dataset.tyk);save()}
+/* tab strip and panes: Files button, × on tabs, dropping a file from the tray onto a pane */
+docs.addEventListener('click',e=>{const tb=e.target.closest('[data-tray]');if(tb){e.stopPropagation();return trayToggle()}
+  const x=e.target.closest('[data-tabx]');if(x){e.stopPropagation();tyCloseTab(x.dataset.tabx)}},true);
+docs.addEventListener('auxclick',e=>{const t=e.target.closest('[data-tab]');if(e.button===1&&t){e.preventDefault();tyCloseTab(t.dataset.tab)}});
+docs.addEventListener('pointerdown',e=>{if(docs.classList.contains('tyov')&&S.tray&&S.tray.open&&!e.target.closest('#tray,[data-tray]')){S.tray.open=false;trayDraw();save()}},true);
+docs.addEventListener('dragover',e=>{if(!TY.drag||TY.drag.t!=='d')return;const p=e.target.closest('.pane');if(!p)return;e.preventDefault();e.dataTransfer.dropEffect='move';
+  const r=p.getBoundingClientRect(),bes=tyNP()===1&&S.docs.length>1&&e.clientX>r.left+r.width*.62;if(!p.classList.contains('tydrop')||p.classList.contains('tybes')!==bes){tyClear();p.classList.add('tydrop');p.classList.toggle('tybes',bes)}});
+docs.addEventListener('dragleave',e=>{if(TY.drag&&!docs.contains(e.relatedTarget))docs.querySelectorAll('.tydrop').forEach(p=>p.classList.remove('tydrop','tybes'))});
+docs.addEventListener('drop',e=>{if(!TY.drag||TY.drag.t!=='d')return;const p=e.target.closest('.pane'),id=TY.drag.id;TY.drag=null;const bes=p&&p.classList.contains('tybes');tyClear();if(!p)return;e.preventDefault();
+  if(bes)tyOpen(id,true);else{const pi=+p.dataset.pi,o=S.panes.slice(0,tyNP()).indexOf(id);if(o>-1&&o!==pi){S.panes[o]=S.panes[pi]}lastPi=pi;openDoc(id,pi)}});
+$('#fDocs').addEventListener('cancel',()=>{addTo=undefined});
+$('#bAdd').addEventListener('click',()=>{addTo=undefined},true);
+/* ---------- cases shelf (w2): every case as a folder, new case, case details, upcoming hearings ---------- */
+/* Uses the shared case model above (S.case, S.folders, LIB[].case). The list comes from LIB, with the open case read live from S. */
+const CS={sort:'hear',q:'',on:false};
+const csIso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const csDays=s=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(s||''))return null;const [y,m,d]=s.split('-').map(Number),t=new Date();return Math.round((Date.UTC(y,m-1,d)-Date.UTC(t.getFullYear(),t.getMonth(),t.getDate()))/864e5)};
+const csDate=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString([],{weekday:'short',day:'numeric',month:'short',year:'numeric'})};
+const csWhen=n=>n<-1?`Overdue, ${-n} days ago`:n===-1?'Overdue, yesterday':n===0?'Today':n===1?'Tomorrow':`In ${n} days`;
+const csSub=c=>[c&&c.court,c&&c.no].filter(Boolean).join(' · ');
+const csName=x=>x.name||'Untitled project';
+function csList(){return [{pid:S.pid,name:S.name,t:Date.now(),docs:S.docs.length,notes:S.items.length,case:S.case||{},cur:true},...LIB.filter(x=>x&&x.pid&&x.pid!==S.pid).map(x=>({...x,case:x.case&&typeof x.case==='object'?x.case:{}}))]}
+const csHay=x=>[x.name,x.case.court,x.case.no,x.case.parties,x.case.client,x.case.stage].filter(Boolean).join(' ').toLowerCase();
+function csSorted(){const ws=CS.q.toLowerCase().split(/\s+/).filter(Boolean);let l=csList().filter(x=>ws.every(w=>csHay(x).includes(w)));
+  const byName=(a,b)=>csName(a).localeCompare(csName(b),undefined,{sensitivity:'base',numeric:true});
+  if(CS.sort==='name')l.sort(byName);else if(CS.sort==='recent')l.sort((a,b)=>(b.t||0)-(a.t||0));
+  else l.sort((a,b)=>{const x=csDays(a.case.next),y=csDays(b.case.next);if(x==null&&y==null)return (b.t||0)-(a.t||0);if(x==null)return 1;if(y==null)return -1;return x-y||byName(a,b)});return l}
+const csIcon='<svg class="csfi" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5A1.5 1.5 0 014.5 5h4.2l2 2.2h8.8A1.5 1.5 0 0121 8.7v9.8a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>';
+function csEl(){let el=$('#cases');if(el)return el;el=document.createElement('div');el.id='cases';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','All cases');
+  el.innerHTML=`<div class="csw"><header class="csh"><h2>${csIcon}Cases</h2><input id="csq" type="search" placeholder="Search by name, court, number, party" aria-label="Search cases" autocomplete="off">
+    <div class="cssrt" role="group" aria-label="Sort cases"><span>Sort</span><button class="btn sm" data-csort="hear">Next hearing</button><button class="btn sm" data-csort="recent">Recently opened</button><button class="btn sm" data-csort="name">Name</button></div>
+    <span class="sp"></span><button class="btn pri" id="csNew">New case…</button><button class="btn ib" id="csX" aria-label="Close" title="Close (Esc)"><svg width="16" height="16" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></header>
+    <div class="csb"><section id="csUp" aria-label="Upcoming hearings"></section><div id="csG" class="csg" role="list"></div></div></div>`;
+  document.body.append(el);
+  $('#csq').addEventListener('input',e=>{CS.q=e.target.value;csDraw()});
+  $('#csX').onclick=casesClose;$('#csNew').onclick=()=>csNewDlg();
+  el.addEventListener('click',e=>{const s=e.target.closest('[data-csort]');if(s){CS.sort=s.dataset.csort;csDraw();return}
+    const m=e.target.closest('[data-cm]');if(m){e.stopPropagation();csMenu(m.dataset.cm,m);return}
+    const o=e.target.closest('[data-co]');if(o){csOpen(o.dataset.co);return}
+    if(e.target.closest('#csNew2'))csNewDlg()});
+  el.addEventListener('contextmenu',e=>{const c=e.target.closest('[data-cpid]');if(!c)return;e.preventDefault();csMenu(c.dataset.cpid,{x:e.clientX,y:e.clientY})});
+  return el}
+function csDraw(){if(!CS.on)return;const all=csList(),l=csSorted();
+  document.querySelectorAll('#cases [data-csort]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.csort===CS.sort));
+  const up=all.map(x=>({x,n:csDays(x.case.next)})).filter(o=>o.n!=null&&o.n<=14).sort((a,b)=>a.n-b.n);
+  $('#csUp').innerHTML=`<h3>Upcoming hearings <small>next 14 days</small></h3>`+(up.length?`<div class="csus">${up.map(({x,n})=>`<button class="csu${n<0?' od':n<=1?' soon':''}" data-co="${esc(x.pid)}" title="Open ${esc(csName(x))}"><span class="csud">${esc(csDate(x.case.next))}</span><b>${esc(csName(x))}</b><small>${esc(csWhen(n))}${csSub(x.case)?' · '+esc(csSub(x.case)):''}</small></button>`).join('')}</div>`:'<p class="csnone">No hearings in the next 14 days.</p>');
+  const card=x=>{const c=x.case,n=csDays(c.next);
+    return `<div class="csc${x.cur?' cur':''}" role="listitem" data-cpid="${esc(x.pid)}"><button class="cso" data-co="${esc(x.pid)}" title="${x.cur?'This case is open. Click to go back to it.':'Open this case'}">
+      <span class="csn">${csIcon}<b>${esc(csName(x))}</b>${x.cur?'<em class="csnow">Open now</em>':''}</span>
+      ${csSub(c)?`<span class="csl">${esc(csSub(c))}</span>`:''}${c.parties?`<span class="csl csp">${esc(c.parties)}</span>`:''}${c.client?`<span class="csl">Client: ${esc(c.client)}</span>`:''}
+      <span class="csh2${n==null?' none':n<0?' od':n<=1?' soon':''}">${n==null?'No hearing date':`Next hearing ${esc(csDate(c.next))} · ${esc(csWhen(n))}`}</span>
+      <span class="csm">${x.docs||0} file${x.docs===1?'':'s'} · ${x.notes||0} note${x.notes===1?'':'s'}${x.cur?'':' · opened '+esc(fmtT(x.t||0))}</span></button>
+      <button class="more" data-cm="${esc(x.pid)}" data-mb aria-haspopup="menu" aria-label="Case options for ${esc(csName(x))}" title="Case options">⋯</button></div>`};
+  $('#csG').innerHTML=l.length?l.map(card).join(''):CS.q.trim()?`<div class="csempty"><p>No case matches “${esc(CS.q.trim())}”.</p></div>`:`<div class="csempty"><p>No cases yet.</p><button class="btn pri" id="csNew2">New case</button></div>`}
+async function casesOpen(){closeMenu();closeCP?.();const el=csEl();await libLoad();CS.on=true;el.style.display='block';$('#csq').value=CS.q;csDraw();$('#csq').focus()}
+function casesClose(){if(!CS.on)return;CS.on=false;$('#cases').style.display='none';$('#bCases')?.focus({preventScroll:true})}
+async function csOpen(pid){if(pid===S.pid){casesClose();return}casesClose();await switchProject(pid)}
+async function csGet(pid){try{const j=await kv.get('proj:'+pid);const o=j?JSON.parse(j):null;return valid(o)?o:null}catch(e){return null}}
+async function csPutLib(){try{await kv.put('lib',LIB)}catch(e){}}
+function csMenu(pid,at){const x=csList().find(o=>o.pid===pid);if(!x)return;
+  popMenu([{label:x.cur?'Go to this case':'Open',fn:()=>csOpen(pid)},{label:'Case details…',fn:()=>csDetails(pid)},{label:'Rename…',fn:()=>csRename(pid)},0,
+    {label:'Save case file',fn:async()=>{if(pid!==S.pid){casesClose();await switchProject(pid)}saveProject()}},0,{label:'Delete case…',fn:()=>csDelAsk(pid)}],at)}
+/* the form shared by New case and Case details */
+function csForm(name,c,o={}){const v=k=>esc(c[k]||'');
+  return `<div class="csf"><label class="w"><span>Case name <span class="req">(required)</span></span><input id="cfName" value="${esc(name||'')}" placeholder="e.g. Sharma v. Mehta" autocomplete="off"></label><p class="cferr" id="cfErr" hidden>Give the case a name.</p>
+    <label>Court<input id="cfCourt" value="${v('court')}" placeholder="e.g. Civil Judge, Senior Division, Pune" autocomplete="off"></label>
+    <label>Case number<input id="cfNo" value="${v('no')}" placeholder="e.g. RCS 112/2024" autocomplete="off"></label>
+    <label class="w">Parties<input id="cfParties" value="${v('parties')}" placeholder="e.g. A. Sharma v. R. Mehta and others" autocomplete="off"></label>
+    <label>Client<input id="cfClient" value="${v('client')}" autocomplete="off"></label>
+    <label>Next hearing<input id="cfNext" type="date" value="${/^\d{4}-\d{2}-\d{2}$/.test(c.next||'')?c.next:''}"></label>
+    <label class="w">Stage<input id="cfStage" value="${v('stage')}" placeholder="e.g. Evidence, final arguments" autocomplete="off"></label>
+    ${o.notes?`<label class="w">Notes<textarea id="cfNotes" rows="4" placeholder="Anything to remember about this case">${v('notes')}</textarea></label>`:''}
+    ${o.folders?`<fieldset class="w cffs"><legend>Start with these folders</legend><div class="cffl" id="cfFl">${CASE_FOLDERS.map(n=>`<label><input type="checkbox" checked value="${esc(n)}"> ${esc(n)}</label>`).join('')}</div><button class="btn sm" type="button" id="cfMore">+ Add another folder</button></fieldset>`:''}</div>`}
+function csRead(){const g=id=>($('#'+id)?.value||'').trim(),c={};[['court','cfCourt'],['no','cfNo'],['parties','cfParties'],['client','cfClient'],['next','cfNext'],['stage','cfStage'],['notes','cfNotes']].forEach(([k,id])=>{const v=g(id);if(v)c[k]=v});return {name:g('cfName'),case:c}}
+function csFormWire(go){const b=$('#mdB'),f=$('#mdF');f.lastChild.classList.add('pri');
+  b.querySelector('.csf').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input:not([type=checkbox])')){e.preventDefault();go()}});
+  $('#cfName').addEventListener('input',()=>$('#cfErr').hidden=true);
+  const m=$('#cfMore');if(m)m.onclick=()=>{const l=document.createElement('label');l.className='cfx';l.innerHTML='<input type="checkbox" checked> <input type="text" class="cfxn" placeholder="Folder name" aria-label="New folder name">';$('#cfFl').append(l);l.querySelector('.cfxn').focus()};
+  setTimeout(()=>{$('#cfName').focus();$('#cfName').select()},0)}
+const csNeedName=v=>{if(v.name)return false;$('#cfErr').hidden=false;$('#cfName').focus();return true};
+function csNewDlg(){const go=async()=>{const v=csRead();if(csNeedName(v))return;
+    const names=[...$('#cfFl').querySelectorAll('label')].filter(l=>l.querySelector('input[type=checkbox]').checked).map(l=>(l.querySelector('.cfxn')?l.querySelector('.cfxn').value:l.querySelector('input').value).trim()).filter(Boolean);
+    close();casesClose();await saveNow();const o=blank();o.name=v.name;o.case=v.case;o.folders=[...new Set(names)].map(name=>({id:uid(),name}));o.tray={open:true};fresh(o);await saveNow();
+    toast(`New case “${v.name}”. Add its files to begin.`,4000)};
+  modal('New case',csForm('',{},{folders:true}),[['Cancel',close],['Create case',go]]);csFormWire(go)}
+/* edit a case that is not open: change its stored copy, with Undo */
+async function csEditStored(pid,fn,msg){const o=await csGet(pid);if(!o)return toast('That case could not be read.',4000);const before=JSON.stringify(o),li=LIB.findIndex(x=>x.pid===pid),lb=li>=0?{...LIB[li]}:null;
+  fn(o);o.savedAt=Date.now();try{await kv.put('proj:'+pid,JSON.stringify(o))}catch(e){return toast('Could not save the change.',4000)}
+  if(li>=0){LIB[li]={...LIB[li],name:o.name,case:o.case||null};await csPutLib()}csDraw();
+  toast(msg,6000,['Undo',async()=>{try{await kv.put('proj:'+pid,before)}catch(e){}const k=LIB.findIndex(x=>x.pid===pid);if(k>=0&&lb){LIB[k]=lb;await csPutLib()}csDraw()}])}
+async function csDetails(pid){const cur=pid===S.pid,o=cur?S:await csGet(pid);if(!o)return toast('That case could not be read.',4000);
+  const go=()=>{const v=csRead();if(csNeedName(v))return;close();
+    if(cur){snap();S.name=v.name;S.case=v.case;renderAll();save();csDraw();toast('Case details saved.',4000,['Undo',doUndo])}
+    else csEditStored(pid,p=>{p.name=v.name;p.case=v.case},'Case details saved.')};
+  modal('Case details',csForm(o.name,o.case&&typeof o.case==='object'?o.case:{},{notes:true}),[['Cancel',close],['Save',go]]);csFormWire(go)}
+function csRename(pid){const x=csList().find(o=>o.pid===pid);if(!x)return;
+  const go=()=>{const n=($('#cfName').value||'').trim();if(!n){$('#cfErr').hidden=false;return}close();if(n===x.name)return;
+    if(pid===S.pid){snap();S.name=n;renderAll();save();csDraw();toast('Case renamed.',4000,['Undo',doUndo])}else csEditStored(pid,p=>{p.name=n},'Case renamed.')};
+  modal('Rename case',`<div class="csf"><label class="w">Case name<input id="cfName" value="${esc(csName(x))}" autocomplete="off"></label><p class="cferr" id="cfErr" hidden>Give the case a name.</p></div>`,[['Cancel',close],['Rename',go]]);csFormWire(go)}
+function csDelAsk(pid){const x=csList().find(o=>o.pid===pid);if(!x)return;
+  modal('Delete this case?',`<p class="txt csw2"><b>“${esc(csName(x))}”</b>${csSub(x.case)?' ('+esc(csSub(x.case))+')':''} will be removed from this computer: its ${x.docs||0} file${x.docs===1?'':'s'}, ${x.notes||0} note${x.notes===1?'':'s'} and quote${x.notes===1?'':'s'}, its folders and its earlier versions. Case files you saved yourself are not touched. You can undo this for a few seconds afterwards.</p>`,
+    [['Cancel',close],['Delete case',()=>{close();csDelete(pid)}]]);$('#mdF').firstChild.focus()}
+async function csDelete(pid){const cur=pid===S.pid,name=csName(csList().find(o=>o.pid===pid)||{});let json=null,bak=null;
+  if(cur){clearTimeout(saveT);saveT=0;json=projJSON()}else{try{json=await kv.get('proj:'+pid)}catch(e){}}
+  try{bak=await kv.get('bak:'+pid)}catch(e){}const entry=LIB.find(x=>x.pid===pid)||null,at=LIB.findIndex(x=>x.pid===pid);
+  try{await kv.del('proj:'+pid);await kv.del('bak:'+pid)}catch(e){}LIB=LIB.filter(x=>x.pid!==pid);await csPutLib();
+  if(cur){let o=null;for(const x of LIB){const p=await csGet(x.pid);if(p){o=p;break}}fresh(o||blank());await saveNow();await libLoad()}
+  csDraw();
+  toast(`Deleted “${name}”.`,8000,json?['Undo',async()=>{try{await kv.put('proj:'+pid,json);if(bak)await kv.put('bak:'+pid,bak)}catch(e){return}
+    await libLoad();if(entry&&!LIB.some(x=>x.pid===pid)){LIB.splice(Math.max(0,Math.min(at,LIB.length)),0,entry);await csPutLib()}
+    if(cur)await switchProject(pid);csDraw()}]:null)}
+/* the project name in the top bar shows the court and case number underneath */
+function caseHdr(){const s=$('#pCase');if(!s||!S)return;const c=S.case||{},t=csSub(c),n=csDays(c.next);
+  s.textContent=t+(n!=null&&n>=0&&n<=14?(t?' · ':'')+'Hearing '+csWhen(n).toLowerCase():'');s.hidden=!s.textContent;s.closest('.pnm').classList.toggle('two',!s.hidden);
+  s.title=[c.parties,c.next?'Next hearing '+csDate(c.next):'','Click for case details'].filter(Boolean).join('\n')}
+{const p=$('#proj'),w=document.createElement('div');w.className='pnm';p.before(w);w.append(p);
+  const s=document.createElement('button');s.id='pCase';s.type='button';s.hidden=true;s.onclick=()=>csDetails(S.pid);w.append(s);
+  const b=document.createElement('button');b.className='btn ib';b.id='bCases';b.setAttribute('aria-label','All cases');b.title='All cases: open, add or find a case';b.innerHTML=csIcon;b.onclick=casesOpen;$('.brand').after(b);
+  TRAY.changed.push(caseHdr)}
+/* while the cases screen is up, Esc closes it and other shortcuts do not reach the case behind it */
+document.addEventListener('keydown',e=>{if(!CS.on||$('#md').style.display==='grid'||$('#menu').style.display==='block'||$('#cp').style.display==='grid')return;
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();casesClose();return}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k')return;e.stopPropagation()},true);
+/* ---------- exhibits: mark case files as exhibits (Exh. P-1, D-1, C-1, 21 or any mark) ---------- */
+/* Optional saved fields on a document: d.exh the mark ("P-1", "D-2", "C-1", "21" or free text),
+   d.exhDesc a short description, d.exhDate 'YYYY-MM-DD'. Citations of a marked document read "Exh. P-1, p.2 ¶4". */
+const EXH_SIDES=[['P','P','Plaintiff or petitioner'],['D','D','Defendant or respondent'],['C','C','Court'],['','None','Plain number, such as Exh. 21']];
+const EXH_ORD={P:0,D:1,C:2,'':3,'?':4};
+/* side and number of a mark: P-3 -> {s:'P',n:3}; 21 -> {s:'',n:21}; anything else -> {s:'?',n:0} */
+function exhSide(m){m=String(m||'');let x=/^\s*([PDC])\s*-\s*(\d+)\s*$/i.exec(m);if(x)return {s:x[1].toUpperCase(),n:+x[2]};x=/^\s*(\d+)\s*$/.exec(m);return x?{s:'',n:+x[1]}:{s:'?',n:0}}
+/* tidy what the user typed: drops a leading "Exh." and writes p3 / P 3 / P.3 as P-3 */
+function exhNorm(s){s=String(s||'').replace(/\s+/g,' ').trim().replace(/^(?:exhibit|exh|ex)\b\.?\s*/i,'').trim();const x=/^([PDC])\s*[-–.]?\s*(\d+)$/i.exec(s);return (x?x[1].toUpperCase()+'-'+(+x[2]):s).slice(0,30)}
+/* the next free mark for a side ('' = plain numbers), ignoring document skip */
+function exhNext(s,skip){let n=0;S.docs.forEach(d=>{if(d===skip||!d.exh)return;const k=exhSide(d.exh);if(k.s===s)n=Math.max(n,k.n)});return (s?s+'-':'')+(n+1)}
+/* how citations name a document: its exhibit mark when it has one. rest is the " p.2 ¶4" part */
+function exhCite(d,rest){return d.exh?'Exh. '+d.exh+(rest?','+rest:''):d.short+rest}
+function exhCmp(a,b){const x=exhSide(a.exh),y=exhSide(b.exh);return EXH_ORD[x.s]-EXH_ORD[y.s]||x.n-y.n||String(a.exh).localeCompare(String(b.exh),undefined,{numeric:true})}
+const exhAll=()=>S.docs.filter(d=>d.exh).sort(exhCmp);
+const exhDate=v=>{const m=/^(\d{4})-(\d\d)-(\d\d)$/.exec(v||'');return m?`${m[3]}.${m[2]}.${m[1]}`:(v||'')};
+const exhPages=d=>{let n=0;d.p.forEach(q=>{if(q.pg>n)n=q.pg});if(!n&&typeof tyPages==='function')n=tyPages(d);return n};/* scans and photos have no text: tyPages reads the page count from the file note */
+const exhTip=d=>'Exhibit '+d.exh+(d.exhDesc?': '+d.exhDesc:'')+(d.exhDate?' ('+exhDate(d.exhDate)+')':'');
+/* small badges: in tabs and the tray (sm), and a larger one in the document header */
+const exhTag=d=>d&&d.exh?`<span class="exb" title="${esc(exhTip(d))}">${esc(d.exh)}</span>`:'';
+const exhHead=d=>d&&d.exh?`<span class="exh" title="${esc(exhTip(d))}"><b>Exh. ${esc(d.exh)}</b>${d.exhDesc?`<span>${esc(d.exhDesc)}</span>`:''}${d.exhDate?`<span>${esc(exhDate(d.exhDate))}</span>`:''}</span>`:'';
+function exhChanged(){trayChanged();renderWS();save()}
+function exhItems(d){return d?[{label:d.exh?`Change exhibit mark (Exh. ${d.exh})…`:'Mark as exhibit…',fn:()=>exhDlg(d.id)},...(d.exh?[{label:'Remove exhibit mark',fn:()=>exhRemove(d.id)}]:[])]:[]}
+function exhRemove(id){closeMenu();const d=S.docs.find(x=>x.id===id);if(!d||!d.exh)return;const m=d.exh;snap();delete d.exh;delete d.exhDesc;delete d.exhDate;exhChanged();toast(`Removed the mark Exh. ${m} from ${d.short}`,5000,['Undo',doUndo])}
+function exhDlg(id){closeMenu();const d=S.docs.find(x=>x.id===id);if(!d)return;const was=d.exh||'';
+  let side=was?exhSide(was).s:'P';const mark0=was||exhNext(side,d);
+  modal(was?'Change exhibit mark':'Mark as exhibit',`<div class="exf"><p class="exn">${esc(d.title)}</p>
+    <div class="exr"><span class="exk" id="exSL">Side</span><div class="exs" role="radiogroup" aria-labelledby="exSL">${EXH_SIDES.map(([k,l,t])=>`<button type="button" role="radio" data-exs="${k}" aria-checked="${side===k}" title="${esc(t)}">${esc(l)}</button>`).join('')}</div></div>
+    <label class="exr"><span class="exk">Mark</span><span class="exi"><span class="exp">Exh.</span><input id="exM" value="${esc(mark0)}" maxlength="30" autocomplete="off" aria-describedby="exH"></span></label>
+    <p class="exhn" id="exH">The next free number is filled in. You can type any mark, such as P-12, 21 or A.</p>
+    <label class="exr"><span class="exk">Description</span><input id="exD" value="${esc(d.exhDesc||'')}" maxlength="200" placeholder="For example, sale deed" autocomplete="off"></label>
+    <label class="exr"><span class="exk">Date</span><input id="exT" type="date" value="${esc(d.exhDate||'')}"></label>
+    <p class="exw" id="exW" role="alert"></p></div>`,
+    [...(was?[['Remove mark',()=>{close();exhRemove(id)}]]:[]),['Cancel',close],[was?'Save':'Mark',()=>ok()]]);
+  const M=$('#exM'),W=$('#exW'),pick=()=>$('#mdB').querySelectorAll('[data-exs]').forEach(b=>b.setAttribute('aria-checked',b.dataset.exs===side));
+  const ok=()=>{const m=exhNorm(M.value);if(!m){W.textContent='Type a mark, such as P-1.';M.focus();return}
+    const dup=S.docs.find(x=>x!==d&&x.exh&&x.exh.toLowerCase()===m.toLowerCase());if(dup){W.textContent=`Exh. ${m} is already given to “${dup.short}”. Choose another mark.`;M.focus();M.select();return}
+    const ds=$('#exD').value.replace(/\s+/g,' ').trim(),dt=$('#exT').value;
+    if(m===was&&ds===(d.exhDesc||'')&&dt===(d.exhDate||'')){close();return}
+    snap();d.exh=m;if(ds)d.exhDesc=ds;else delete d.exhDesc;if(dt)d.exhDate=dt;else delete d.exhDate;close();exhChanged();
+    toast(`${d.short} is now Exh. ${m}`,5000,['Undo',doUndo])};
+  $('#mdB').onclick=e=>{const b=e.target.closest('[data-exs]');if(!b)return;side=b.dataset.exs;pick();M.value=exhNext(side,d);W.textContent='';M.focus();M.select()};
+  $('#mdB').onkeydown=e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();ok()}};
+  M.oninput=()=>{W.textContent='';const k=exhSide(exhNorm(M.value)).s;if(k!=='?'){side=k;pick()}};
+  M.focus();M.select()}
+function exhList(){closeMenu();const L=exhAll();
+  const fold=d=>{const f=d.f&&folderById(d.f);return f?f.name:'Unsorted'};
+  modal('Exhibit list',L.length?`<div class="exl"><table><thead><tr><th scope="col">Exh.</th><th scope="col">Description</th><th scope="col">Date</th><th scope="col">Pages</th><th scope="col">Folder</th></tr></thead><tbody>${L.map(d=>`<tr data-exo="${esc(d.id)}" title="Open ${esc(d.title)}"><td><button class="exb" data-exo="${esc(d.id)}">${esc(d.exh)}</button></td><td>${esc(d.exhDesc||d.title)}</td><td>${esc(exhDate(d.exhDate))}</td><td>${exhPages(d)||''}</td><td>${esc(fold(d))}</td></tr>`).join('')}</tbody></table>
+    <p class="exhn">${L.length} exhibit${L.length===1?'':'s'}. Click a row to open the file.</p></div>`:'<p class="txt">No exhibits yet. To mark a file, open its ⋯ menu and choose Mark as exhibit.</p>',
+    [...(L.length?[['Save as DOCX',()=>saveFile(safeName(S.name)+' exhibit list.docx',exhDocx())]]:[]),['Close',close]]);
+  $('#mdB').onclick=e=>{const r=e.target.closest('[data-exo]');if(!r)return;close();openDoc(r.dataset.exo)}}
+/* a court-style list of exhibits as a Word file, with the case details at the top and a real table */
+function exhDocx(){const x=s=>String(s==null?'':s).replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/g,'').replace(/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(^|[^\uD800-\uDBFF])[\uDC00-\uDFFF]/g,'$1').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const run=(t,o={})=>`<w:r><w:rPr><w:rFonts w:ascii="Times New Roman" w:hAnsi="Times New Roman" w:cs="Nirmala UI"/>${o.b?'<w:b/><w:bCs/>':''}${o.u?'<w:u w:val="single"/>':''}<w:sz w:val="${o.sz||24}"/><w:szCs w:val="${o.sz||24}"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`;
+  const para=(t,o={})=>`<w:p><w:pPr>${o.keep?'<w:keepNext/>':''}<w:spacing w:before="${o.before||0}" w:after="${o.after==null?80:o.after}"/>${o.jc?`<w:jc w:val="${o.jc}"/>`:''}</w:pPr>${t?String(t).split('\n').map(l=>run(l,o)).join('<w:r><w:br/></w:r>'):''}</w:p>`;
+  const C=S.case||{},W=[700,1200,4126,1500,1500],cell=(w,t,o={})=>`<w:tc><w:tcPr><w:tcW w:w="${w}" w:type="dxa"/>${o.sh?'<w:shd w:val="clear" w:color="auto" w:fill="EDEDED"/>':''}</w:tcPr>${para(t,{after:0,...o})}</w:tc>`;
+  const B=['top','left','bottom','right','insideH','insideV'].map(s=>`<w:${s} w:val="single" w:sz="6" w:space="0" w:color="000000"/>`).join('');
+  let body='';
+  if(C.court)body+=para(C.court,{b:1,jc:'center',sz:26,after:60});
+  if(C.no)body+=para(C.no,{b:1,jc:'center',after:120});
+  if(C.parties)body+=para(C.parties,{jc:'center',after:120});
+  if(!C.court&&!C.no&&!C.parties)body+=para(S.name,{b:1,jc:'center',sz:26,after:120});
+  body+=para('LIST OF DOCUMENTS / EXHIBITS',{b:1,u:1,jc:'center',before:120,after:200,sz:26});
+  const rows=exhAll().map((d,i)=>`<w:tr><w:trPr><w:cantSplit/></w:trPr>${cell(W[0],String(i+1)+'.',{jc:'center'})}${cell(W[1],'Exh. '+d.exh,{b:1})}${cell(W[2],d.exhDesc||d.title)}${cell(W[3],exhDate(d.exhDate),{jc:'center'})}${cell(W[4],exhPages(d)?String(exhPages(d)):'',{jc:'center'})}</w:tr>`).join('');
+  body+=`<w:tbl><w:tblPr><w:tblW w:w="${W.reduce((a,b)=>a+b,0)}" w:type="dxa"/><w:tblBorders>${B}</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="100" w:type="dxa"/><w:bottom w:w="60" w:type="dxa"/><w:right w:w="100" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid>${W.map(w=>`<w:gridCol w:w="${w}"/>`).join('')}</w:tblGrid>`+
+    `<w:tr><w:trPr><w:tblHeader/><w:cantSplit/></w:trPr>${['Sr. No.','Exhibit','Description of document','Date','Pages'].map((t,i)=>cell(W[i],t,{b:1,sh:1,jc:'center'})).join('')}</w:tr>${rows}</w:tbl>`;
+  body+=para('',{after:240})+para('Place:',{after:60})+para('Date:',{after:360})+para('Advocate',{b:1,jc:'right'});
+  const doc=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1440" w:right="1440" w:bottom="1440" w:left="1440" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
+  return zip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>'],...DOCX_STY,
+    ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+    ['word/document.xml',doc]])}
+/* "Save PDF with marks": for a marked document, ask whether to stamp the mark on page 1 (off by default) */
+let exhStampFor=null;
+function exhSavePdf(id){const d=DOC[id];if(!d||!d.exh)return savePdf(id);
+  modal('Save PDF with marks',`<div class="exf"><label class="exc"><input type="checkbox" id="exSt"> Stamp “Exh. ${esc(d.exh)}” in the top-right corner of page 1</label></div>`,
+    [['Cancel',close],['Save PDF',async()=>{const on=$('#exSt').checked;close();exhStampFor=on?id:null;try{await savePdf(id)}finally{exhStampFor=null}}]])}
+/* called by savePdf with the pdf-lib pages; draws the stamp when asked for */
+function exhStamp(d,pages,L,font,K){if(exhStampFor!==d.id||!d.exh||!pages[0])return;const pg=pages[0],cb=pg.getCropBox(),rot=((pg.getRotation().angle%360)+360)%360,{rgb}=L;
+  const t='Exh. '+d.exh,s=13,pr=K.prep(t),w=K.wid(pr,s,font)+16,h=s+12,vw=rot%180?cb.height:cb.width,vx=vw-w-24,vy=24;
+  const T=(px,py)=>rot===90?{x:cb.x+py,y:cb.y+px}:rot===180?{x:cb.x+cb.width-px,y:cb.y+py}:rot===270?{x:cb.x+cb.width-py,y:cb.y+cb.height-px}:{x:cb.x+px,y:cb.y+cb.height-py};
+  const a=T(vx,vy),b=T(vx+w,vy+h);pg.drawRectangle({x:Math.min(a.x,b.x),y:Math.min(a.y,b.y),width:Math.abs(b.x-a.x),height:Math.abs(b.y-a.y),color:rgb(1,1,1),opacity:.92,borderColor:rgb(.08,.16,.55),borderWidth:1.4});
+  K.draw(pg,pr,{...T(vx+8,vy+h-8),rotate:L.degrees(rot),ang:rot*Math.PI/180,size:s,font,color:rgb(.08,.16,.55)})}
+TRAY.badge.push(exhTag);
+TRAY.fileMenu.push(d=>exhItems(d));
+/* ---------- case intake: folders, images, auto-sort, duplicates ---------- */
+/* Auto-sort rules: a file added without a target folder goes to the first folder its name fits.
+   re is tested on the file name in lower case with punctuation turned into spaces (and padded with spaces);
+   to lists folder names in order of preference; a folder whose own name fits re also counts.
+   The first name in to is created only when the case uses folders but has none of these. */
+const SORT_RULES=[
+  {re:/ (exh|exhs|exhibits?|annex|annexures?|annexes) /,to:['Exhibits']},
+  {re:/ (drafts?) /,to:['Drafts','Pleadings']},
+  {re:/ (orders?|judgments?|judgements?|decree) /,to:['Orders and judgments']},
+  {re:/ (depositions?|affidavits?|evidence|cross|examination in chief) /,to:['Evidence']},
+  {re:/ (reply|rejoinder|written statement|ws|petition|plaint|applications?|appeal|complaint) /,to:['Pleadings','Drafts']},
+  {re:/ (letters?|notices?|e ?mails?|emails?|correspondence) /,to:['Correspondence']}];
+const IN_SKIP=/^(thumbs\.db|desktop\.ini|\.ds_store|icon\r?)$/i,IN_DOC=['pdf','docx','txt','md','markdown','text'],IN_IMG=['jpg','jpeg','png'];
+const inExt=n=>(/\.([^.]+)$/.exec(n)||[])[1]?.toLowerCase()||'';
+const inNorm=n=>' '+String(n).toLowerCase().replace(/\.[a-z0-9]{1,5}$/,'').replace(/([a-z])(\d)/g,'$1 $2').replace(/(\d)([a-z])/g,'$1 $2').replace(/[^a-z0-9\u0900-\u097f]+/g,' ').trim()+' ';
+const inFolder=name=>(S.folders||[]).find(x=>x.name.trim().toLowerCase()===String(name).trim().toLowerCase())||null;
+/* which rule a file name fits, or null */
+/* a first-run sample project has no folder list until it is reloaded: give it the defaults, as caseFix does on load */
+const inReady=()=>{if(!Array.isArray(S.folders))caseFix()};
+function sortRule(name){const n=inNorm(name);return SORT_RULES.find(r=>r.re.test(n))||null}
+/* the folder name a file would be sorted into ('' = none); an existing folder wins */
+function autoFolderName(name){inReady();const r=sortRule(name);if(!r)return '';
+  for(const t of r.to){const f=inFolder(t);if(f)return f.name}
+  const f=(S.folders||[]).find(x=>r.re.test(inNorm(x.name)));if(f)return f.name;
+  return (S.folders||[]).length?r.to[0]:''}
+/* read a dropped folder tree (entries from webkitGetAsEntry, or handles from getAsFileSystemHandle) into [{file,path:[folders…]}] */
+async function caseWalk(roots){const out=[];
+  const kids=async e=>{if(e.createReader){const rd=e.createReader(),all=[];for(;;){const b=await new Promise((ok,no)=>rd.readEntries(ok,no));if(!b.length)break;all.push(...b)}return all}
+    if(e.values){const all=[];for await(const h of e.values())all.push(h);return all}return []};
+  const file=e=>e.getFile?e.getFile():new Promise((ok,no)=>e.file(ok,no));
+  const go=async(e,path)=>{try{const dir=e.isDirectory||e.kind==='directory';
+    if(dir){for(const k of await kids(e))await go(k,[...path,e.name])}else out.push({file:await file(e),path})}catch(err){console.error(err)}};
+  for(const r of roots)if(r)await go(r,[]);return out}
+/* where each walked file goes: the dropped folder's subfolders become case folders (nested ones go with their subfolder);
+   files at the top of a dropped folder go to a case folder of the same name if there is one, else they count as loose */
+function casePlan(list){return list.map(({file,path})=>{let folder=null;
+  if(path.length>=2)folder=path[1];else if(path.length===1&&inFolder(path[0]))folder=inFolder(path[0]).name;
+  return {file,folder,walk:path.length>0}})}
+function inHash(u8){let h=0x811c9dc5;for(let i=0;i<u8.length;i++){h^=u8[i];h=Math.imul(h,0x01000193)}return (h>>>0).toString(36)+'.'+u8.length}
+/* images to one PDF: one page per image, page shaped like the image, long side at most 2400 px */
+async function imagesToPdf(files,name){await loadScript(PDFLIB);const {PDFDocument}=window.PDFLib,pdf=await PDFDocument.create(),MAX=2400;
+  for(const f of files){const png=inExt(f.name)==='png';let bm;try{bm=await createImageBitmap(f)}catch(e){throw new Error(`${f.name}: this image could not be read`)}
+    const w0=bm.width,h0=bm.height,k=Math.min(1,MAX/Math.max(w0,h0)),w=Math.max(1,Math.round(w0*k)),h=Math.max(1,Math.round(h0*k));let img;
+    if(png&&k===1){img=await pdf.embedPng(new Uint8Array(await f.arrayBuffer()))}
+    else{const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');if(!png){g.fillStyle='#fff';g.fillRect(0,0,w,h)}g.drawImage(bm,0,0,w,h);
+      const b=await new Promise(ok=>c.toBlob(ok,png?'image/png':'image/jpeg',.9)),u=new Uint8Array(await b.arrayBuffer());img=png?await pdf.embedPng(u):await pdf.embedJpg(u)}
+    bm.close&&bm.close();let pw=w*72/150,ph=h*72/150;const s=Math.min(1,842/Math.max(pw,ph));pw*=s;ph*=s;
+    const pg=pdf.addPage([pw,ph]);pg.drawImage(img,{x:0,y:0,width:pw,height:ph})}
+  pdf.setTitle(name.replace(/\.pdf$/i,''));return new File([await pdf.save()],name,{type:'application/pdf'})}
+const inByName=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true,sensitivity:'base'});
+/* the original file name of a document */
+function docFileName(d){return d.fn||((/^Imported from (.+?)(, \d+ pages?)?\.$/.exec(d.meta||'')||[])[1])||''}
+/* documents already in the case that match a file by name and size, or by its bytes */
+async function inDupOf(f,hs,cache){for(const d of S.docs){if(d.sample||(d.sz!=null&&d.sz!==f.size))continue;
+    let u=null;if(d.pdf){if(!cache.has(d.id)){const b=await getBytes(d.id).catch(()=>null);cache.set(d.id,b?inHash(b):null)}u=cache.get(d.id);if(!u)continue}/* pages missing: adding it again restores them */
+    const h=d.hs||u,sz=d.sz!=null?d.sz:u?+u.split('.')[1]:null;if(sz!==f.size)continue;if(u&&d.sz==null){d.sz=sz;d.hs=u}
+    if((h&&h===hs)||docFileName(d).toLowerCase()===f.name.toLowerCase())return d}return null}
+function inAsk(title,html,btns){return new Promise(res=>{let done=false;const md=$('#md'),fin=v=>{if(done)return;done=true;mo.disconnect();close();res(v)};
+  const mo=new MutationObserver(()=>{if(md.style.display==='none')fin(null)});
+  modal(title,html,btns.map(([l,v])=>[l,()=>fin(v)]));mo.observe(md,{attributes:true,attributeFilter:['style']})})}
+function toastActs(msg,ms,acts){toast(msg,ms,acts[0]);const t=$('#toast');acts.slice(1).forEach(a=>{const b=document.createElement('button');b.className='ta';b.textContent=a[0];b.onclick=()=>{t.style.display='none';a[1]()};t.append(b)})}
+/* the whole path for adding files: skip system and unknown files, ask about duplicates, turn images into PDFs,
+   add them all as one undo step, then file them into folders (walked or auto-sorted) and say what happened */
+async function caseIntake(list,fid){fid=fid===undefined?addTo:fid;addTo=undefined;inReady();
+  let items=[...list].map(x=>x&&x.file&&'folder' in x?x:{file:x,folder:null,walk:false});if(!items.length)return;
+  let sys=0,bad=0,old=0;
+  items=items.filter(it=>{const n=it.file.name,e=inExt(n);if(IN_SKIP.test(n)||n.startsWith('.')||n.startsWith('~$')){sys++;return false}
+    if(e==='json'&&!it.walk)return true;if(IN_DOC.includes(e)||IN_IMG.includes(e))return true;if(e==='doc')old++;else bad++;return false});
+  const skipMsg=()=>{const n=sys+bad+old;if(!n)return '';const why=[sys&&`${sys} system file${sys>1?'s':''}`,bad&&`${bad} of a type that can't be read`,old&&`${old} old .doc file${old>1?'s':''} (save as .docx first)`].filter(Boolean).join(', ');return ` Skipped ${n}: ${why}.`};
+  /* duplicates */
+  const cache=new Map(),dups=[];
+  for(const it of items){if(inExt(it.file.name)==='json')continue;try{it.hs=inHash(new Uint8Array(await it.file.arrayBuffer()))}catch(e){continue}
+    const d=await inDupOf(it.file,it.hs,cache);if(d)dups.push([it,d])}
+  let openAfter=null;
+  if(dups.length){const nm=dups.map(([it])=>`<b>${esc(it.file.name)}</b>`).slice(0,5).join(', ')+(dups.length>5?` and ${dups.length-5} more`:'');
+    const v=await inAsk('Already in this case',dups.length===1?`<p class="txt">${nm} is already in this case as <b>${esc(dups[0][1].title)}</b>.</p>`:`<p class="txt">${dups.length} files are already in this case: ${nm}.</p>`,
+      dups.length===1?[['Add again','add'],['Open it','open']]:[['Add again','add'],['Skip them','skip']]);
+    if(v!=='add'){const gone=new Set(dups.map(x=>x[0]));items=items.filter(it=>!gone.has(it));if(v==='open')openAfter=dups[0][1].id}}
+  if(!items.length){if(openAfter)openDoc(openAfter);const m=skipMsg();if(m)toast(m.trim(),5000);return}
+  /* images: one PDF each (offer to join them after) */
+  const imgs=items.filter(it=>IN_IMG.includes(inExt(it.file.name)));let ii=0;
+  for(const it of imgs){if(imgs.length>1)toast(`Turning images into pages: ${++ii} of ${imgs.length}…`,0);else toast(`Reading ${it.file.name}…`,0);
+    try{it.orig=it.file;it.file=await imagesToPdf([it.file],it.file.name.replace(/\.[^.]+$/,'')+'.pdf')}catch(e){console.error(e);it.fail=e.message||'could not be read';bad++}}
+  items=items.filter(it=>!it.fail);
+  const files=items.map(it=>it.file);files._w4=1;
+  const done=items.length?await importFiles(files,fid===undefined?null:fid)||[]:[];
+  const by=new Map(done.map(([f,d])=>[f,d])),made=[],sorted=[],madeF=[];
+  const fold=name=>{let f=inFolder(name);if(!f){f={id:uid(),name:name.trim()||'New folder'};S.folders.push(f);madeF.push(f)}return f};
+  for(const it of items){const d=by.get(it.file);if(!d)continue;made.push(d);const o=it.orig||it.file;d.sz=o.size;if(it.hs)d.hs=it.hs;d.fn=o.name;
+    if(it.orig)d.meta=`Made from the image ${o.name}, 1 page.`;
+    if(it.folder){d.f=fold(it.folder).id}
+    else if(fid===undefined&&!d.f){const n=autoFolderName(o.name);if(n){d.f=fold(n).id;sorted.push(d)}}}
+  if(!made.length){if(openAfter)openDoc(openAfter);const m=skipMsg();if(m)toast(m.trim(),5000);return}
+  if(openAfter&&DOC[openAfter])S.panes[0]=openAfter;
+  trayChanged();renderAll();save();
+  const where=[...new Set(sorted.map(d=>folderById(d.f)?.name).filter(Boolean))];
+  let msg=`Added ${made.length} document${made.length>1?'s':''}`;
+  const walked=[...new Set(items.filter(it=>it.folder&&by.get(it.file)).map(it=>inFolder(it.folder)?.name).filter(Boolean))];
+  if(walked.length)msg+=` into ${walked.length} folder${walked.length>1?'s':''}`;
+  if(sorted.length)msg+=made.length===1?`, sorted into ${where[0]}`:` · ${sorted.length} sorted into ${where.join(', ')}`;
+  msg+='.';const imgDocs=made.filter(d=>/^Made from the image/.test(d.meta||''));
+  if(imgDocs.length)msg+=` Images became PDF pages; to search them, choose Recognise text.`;
+  else if(made.some(d=>d.pdf&&!d.p.length))msg+=' Some pages have no selectable text (a scan); to quote or search them, choose Recognise text.';
+  msg+=skipMsg();
+  const acts=[];
+  if(sorted.length)acts.push(['Undo sort',()=>{snap();sorted.forEach(d=>{const x=S.docs.find(o=>o.id===d.id);if(x)delete x.f});madeF.forEach(f=>{if(!S.docs.some(d=>d.f===f.id))S.folders=S.folders.filter(x=>x!==f)});trayChanged();save();toast('Left in Unsorted.')}]);
+  if(imgDocs.length>1)acts.push(['Join into one document',()=>inJoin(imgDocs,items.filter(it=>it.orig&&imgDocs.includes(by.get(it.file))).map(it=>it.orig))]);
+  if(acts.length)toastActs(msg,9000,acts);else toast(msg,msg.length>60?5000:2400)}
+/* replace several image documents with one PDF of all the images, in name order (one undo step) */
+async function inJoin(ds,origs){if(ds.some(d=>!DOC[d.id]))return toast('Some of those documents were removed already.',4000);
+  if(ds.some(d=>d.exh||S.items.some(i=>(i.src&&i.src.doc===d.id)||(i.anchors||[]).some(a=>a.doc===d.id))||(S.ann[d.id]||[]).length||S.hl.some(h=>h.doc===d.id)))return toast('These documents already have marks or quotes, so they were not joined.',5000);
+  const fs=[...origs].sort(inByName),base=fs[0].name.replace(/\.[^.]+$/,''),title=`${base} and ${fs.length-1} more`;
+  try{toast(`Joining ${fs.length} images…`,0);const f=await imagesToPdf(fs,title+'.pdf'),arr=[f];arr._w4=1;
+    const ids=new Set(ds.map(d=>d.id)),fid=S.docs.find(x=>x.id===ds[0].id)?.f,pos=S.docs.findIndex(d=>ids.has(d.id));
+    const [r]=await importFiles(arr,fid||null)||[];if(!r)return;const d=r[1];
+    d.meta=`Made from ${fs.length} images: ${fs.map(x=>x.name).join(', ')}.`;d.fn=title+'.pdf';if(fid)d.f=fid;
+    S.docs=S.docs.filter(x=>!ids.has(x.id)&&x!==d);S.docs.splice(Math.max(0,Math.min(pos,S.docs.length)),0,d);
+    if(S.tabs)S.tabs=S.tabs.filter(t=>!ids.has(t));ids.forEach(id=>{delete S.view[id];delete S.fold[id];delete S.ann[id];delete S.zoom[id]});S.view[d.id]='pages';
+    S.panes=S.panes.map(p=>ids.has(p)?d.id:p);rebuild();trayChanged();renderAll();save();toast(`Joined into one document of ${fs.length} pages.`,5000,['Undo',doUndo])}
+  catch(e){console.error(e);toast(`Could not join the images: ${e.message||e}`,6000)}}
+/* a drop (from the document side, the notes side or the tray): folders are walked, loose files go to fid */
+function importDrop(dt,fid){if(!dt)return Promise.resolve();const its=[...(dt.items||[])].filter(i=>i.kind==='file');
+  /* entries and handles must be taken before the first await, while the drop data is still readable */
+  const ents=its.map(i=>{try{return i.webkitGetAsEntry?i.webkitGetAsEntry():null}catch(e){return null}});
+  const hps=its.map((i,k)=>!ents[k]&&i.getAsFileSystemHandle?i.getAsFileSystemHandle().catch(()=>null):null);
+  const flat=[...(dt.files||[])];return (async()=>{
+  const roots=[];for(let k=0;k<its.length;k++)roots.push(ents[k]||(hps[k]?await hps[k]:null));
+  if(!roots.some(r=>r&&(r.isDirectory||r.kind==='directory')))return caseIntake(flat,fid);
+  const n0=roots.filter(Boolean).length;toast('Reading the folder…',0);
+  const list=await caseWalk(roots.filter(Boolean));
+  /* items with neither entry nor handle: keep their plain files */
+  if(n0<its.length)flat.forEach(f=>{if(!list.some(x=>x.file.name===f.name&&x.path.length===0)&&f.size)list.push({file:f,path:[]})});
+  if(!list.length)return toast('That folder has no files.',3000);
+  return caseIntake(casePlan(list),fid)})()}
+/* "Add a folder…": pick a case folder from the computer; its subfolders become folders here */
+function pickDir(fid){const i=$('#fDir');i._fid=fid;i.click()}
+$('#fDir').onchange=e=>{const fs=[...e.target.files],fid=e.target._fid;e.target.value='';e.target._fid=undefined;if(!fs.length)return;
+  caseIntake(casePlan(fs.map(f=>({file:f,path:(f.webkitRelativePath||f.name).split('/').slice(0,-1)}))),fid)};
+$('#bAddM').onclick=e=>popMenu([{label:'Add files…',kbd:'Ctrl+O',fn:()=>$('#fDocs').click()},{label:'Add a folder…',fn:()=>pickDir()}],e.currentTarget);
+$('#bAdd').addEventListener('contextmenu',e=>{e.preventDefault();$('#bAddM').click()});
+
+/* ---------- final check: files dropped where nothing takes them (the cases screen, the top bar) are ignored, so the browser does not leave the app to show the file ---------- */
+addEventListener('dragover',e=>{if(!e.defaultPrevented&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='none'}});
+addEventListener('drop',e=>{if(!e.defaultPrevented&&e.dataTransfer&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();if(typeof CS==='object'&&CS.on)toast('To add files, open the case, then drop them on its files or on a folder.',4500)}});
 /* ---------- menus, dialogs ---------- */
 /* one small menu for everything: the main menu, document options, cards, selections */
 function popMenu(items,at){const m=$('#menu');if(m.style.display==='block'&&at&&at.nodeType&&m._owner===at){closeMenu();return}
@@ -1687,8 +2353,9 @@ function popMenu(items,at){const m=$('#menu');if(m.style.display==='block'&&at&&
 const closeMenu=()=>{const m=$('#menu');m.style.display='none';m._owner=null};
 $('#menu').addEventListener('pointerdown',e=>e.preventDefault());
 $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-mi]');if(!b||b.disabled)return;const it=$('#menu')._items[+b.dataset.mi];closeMenu();it.fn()});
-const MENU=()=>[{label:'New project',fn:newProject},{label:'Open project…',fn:()=>$('#fProj').click()},{label:'Add documents…',kbd:'Ctrl+O',fn:()=>$('#fDocs').click()},0,
+const MENU=()=>[{label:'All cases…',fn:casesOpen},{label:'New project',fn:newProject},{label:'Open project…',fn:()=>$('#fProj').click()},{label:'Add documents…',kbd:'Ctrl+O',fn:()=>$('#fDocs').click()},0,
   {label:'Save project',kbd:'Ctrl+S',fn:saveProject},{label:'Export outline…',kbd:'Ctrl+E',fn:exportDlg},{label:'Restore an earlier version…',fn:restoreDlg},0,
+  {label:'Exhibit list…',fn:exhList},
   {label:'Find anything…',kbd:'Ctrl+K',fn:openCP},{label:'All marks in the project…',fn:allMarks},{label:document.body.classList.contains('focus')?'Leave focus mode':'Focus mode',kbd:'Ctrl+.',fn:toggleFocus},0,
   {label:'Load the sample project',fn:async()=>{await saveNow();const f=S.spf;undo=[];redo=[];seed();S.spf=f;renderAll();lay();requestAnimationFrame(()=>{tidy();save()})}},{label:'Help',kbd:'F1',fn:help}];
 $('#bProj').onclick=e=>{e.stopPropagation();projMenu()};
@@ -1696,7 +2363,8 @@ $('#bFile').onclick=e=>{e.stopPropagation();popMenu(MENU(),$('#bFile'))};
 function toggleSplit(){if(S.docs.length<2)return toast('Add a second document to compare two side by side');S.split=!S.split;if(S.split&&S.panes[1]===S.panes[0])S.panes[1]=S.docs.find(d=>d.id!==S.panes[0]).id;renderDocs();save()}
 function paneItems(pane){const pi=+pane.dataset.pi,d=DOC[pane.dataset.doc];if(!d)return [];const pages=isPages(d),setView=v=>()=>{S.view[d.id]=v;S.asel=null;closeAE(true);renderDocs();save()};
   return [...(d.pdf?[{label:'Show as pages',on:pages,fn:setView('pages')},{label:'Show as plain text',on:!pages,fn:setView('text')},0]:[]),
-    ...(pages?[{label:'List marks and comments…',fn:()=>commentsDlg(pane)},{label:'Save PDF with marks',fn:()=>savePdf(d.id)},{label:ocrJob&&ocrJob.doc===d.id?'Stop recognising text':'Recognise text in scanned pages…',fn:()=>ocrJob&&ocrJob.doc===d.id?ocrStop():ocrDlg(d.id)},...pfPaneItems(pane)]:[{label:'Show only marked text',on:!!S.marked[pi],fn:()=>{S.marked[pi]=!S.marked[pi];renderDocs();save()}}]),
+    ...(pages?[{label:'List marks and comments…',fn:()=>commentsDlg(pane)},{label:'Save PDF with marks',fn:()=>exhSavePdf(d.id)},{label:ocrJob&&ocrJob.doc===d.id?'Stop recognising text':'Recognise text in scanned pages…',fn:()=>ocrJob&&ocrJob.doc===d.id?ocrStop():ocrDlg(d.id)},...pfPaneItems(pane)]:[{label:'Show only marked text',on:!!S.marked[pi],fn:()=>{S.marked[pi]=!S.marked[pi];renderDocs();save()}}]),
+    ...exhItems(d),0,
     {label:'All marks in the project…',fn:allMarks},{label:'Compare with another document',on:!!(S.split&&S.docs.length>1),fn:toggleSplit},0,{label:'Remove from project…',fn:()=>removeDocAsk(d.id)}]}
 $('#menu').addEventListener('keydown',e=>{const it=[...$('#menu').querySelectorAll('.mi')],k=it.indexOf(document.activeElement);if(e.key==='ArrowDown'){e.preventDefault();it[(k+1)%it.length].focus()}if(e.key==='ArrowUp'){e.preventDefault();it[(k-1+it.length)%it.length].focus()}});
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#menu,[data-mb]'))closeMenu()});
@@ -1713,7 +2381,7 @@ $('#proj').addEventListener('change',()=>{commit();S.name=$('#proj').value.trim(
 $('#proj').addEventListener('keydown',e=>{if(e.key==='Enter')e.target.blur()});
 const help=()=>modal('How to use Fluid Reader',`<div class="hlp" tabindex="0">
 <h4>Start here</h4><ul>
-<li><b>Add documents:</b> + Add at the top, or drop PDF, DOCX or text files on the document side. PDF page numbers carry into every citation.</li>
+<li><b>Add documents:</b> + Add at the top, or drop PDF, DOCX, text or photo (JPG, PNG) files on the document side; photos become PDF pages. Drop a whole case folder, or choose ▾ then Add a folder…: its subfolders become folders here, and other files are sorted by name (exhibit, draft, order, affidavit, letter). PDF page numbers carry into every citation.</li>
 <li><b>Mark and quote:</b> select text in the document. A small bar offers Highlight, Quote and Comment; ⋯ or a right-click has the rest. Quote copies the passage into your notes with its citation; click the citation to go back.</li>
 <li><b>Write a note:</b> New note at the bottom right, <kbd class="k">N</kbd>, or double-click the notes side. A new note remembers the page you were reading.</li>
 <li><b>Connect a note to the document:</b> point at a note or quote and drag the round dot on its left edge onto a sentence, a highlight or another card. Point at the card later to see its lines. You can also drag selected text or a highlight onto a note.</li>
@@ -1737,7 +2405,9 @@ const help=()=>modal('How to use Fluid Reader',`<div class="hlp" tabindex="0">
 <li><b>Comment:</b> select text and choose Comment to write a note tied to it. To tie a note to more passages, choose Link to… in the note's ⋯ menu, then select text and choose Attach to note.</li>
 <li><b>Formatting:</b> <code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code>, <code>==highlight==</code>, <code>- </code> or <code>1. </code> for lists, <code>[ ] </code> for a checklist, <code>&gt; </code> for a quote, <code># </code> for a small heading. <kbd class="k">Ctrl+B</kbd> and <kbd class="k">Ctrl+I</kbd> work too.</li></ul>
 <h4>Projects and saving</h4><ul>
-<li><b>Projects:</b> ▾ beside the project name switches between matters, starts a new one, or restores an earlier version (a copy is kept every 20 minutes).</li>
+<li><b>Projects:</b> ▾ beside the project name switches between matters, starts a new one, or restores an earlier version (a copy is kept every 20 minutes). <b>Files</b>, left of the tabs, shows the case's folders (pleadings, exhibits, drafts…): click a file to open it, Ctrl+click to open it beside, drag files between folders or drop files from your computer onto one, right-click for more. × on a tab closes the tab; the file stays in the case.</li>
+<li><b>Cases:</b> the folder button at the top left (or Menu, All cases) shows every case as a folder, with upcoming hearings on top. New case asks for the court, number, parties and next hearing; ⋯ on a case opens, edits, renames, saves or deletes it.</li>
+<li><b>Exhibits:</b> in a file’s ⋯ menu choose Mark as exhibit to give it a mark such as P-1, D-1 or 21. Quotes from it are cited as Exh. P-1. Menu, Exhibit list shows them all and saves a DOCX list.</li>
 <li><b>Saving:</b> the tick beside the project name shows it is saved. In the installed Windows app, choose Menu, Save project once and it then saves itself to Documents\\Fluid Reader. In a browser it is kept in that browser; Save project gives you a file.</li>
 <li><b>Export:</b> Menu, Export outline gives a DOCX or Markdown outline in notebook order, with every citation.</li>
 <li><b>Undo:</b> <kbd class="k">Ctrl+Z</kbd> undoes anything, <kbd class="k">Ctrl+Y</kbd> redoes. Deleting a note or a mark also shows Undo for a few seconds.</li></ul>
@@ -1748,11 +2418,13 @@ const help=()=>modal('How to use Fluid Reader',`<div class="hlp" tabindex="0">
 let cpL=[],cpI=0;
 function cpAll(){const A=(label,fn,hint,kw)=>({label,fn,kind:hint||'Command',kw:kw||''}),notesOn=()=>{if(S.spf>=1)setLay(.5,true)};
   const cmds=[A('New note',()=>{notesOn();newNote()},'Command · N','write add'),A('Add a heading',()=>{notesOn();if(!nbOn())setWsv('nb');addHeading()},'Command','section title'),
-    A('Add documents…',()=>$('#fDocs').click(),'Command · Ctrl+O','import open pdf word docx'),A('Save project',saveProject,'Command · Ctrl+S','file'),A('Export outline…',exportDlg,'Command · Ctrl+E','word markdown docx'),
+    A('Add documents…',()=>$('#fDocs').click(),'Command · Ctrl+O','import open pdf word docx image photo'),A('Add a folder…',()=>pickDir(),'Command','import folder directory case file'),A('Save project',saveProject,'Command · Ctrl+S','file'),A('Export outline…',exportDlg,'Command · Ctrl+E','word markdown docx'),
+    A('Exhibit list…',exhList,'Command','exhibits exh documents list marks'),A('Mark this document as exhibit…',()=>{const id=S.panes[typeof tyPi==='function'?tyPi():0];if(id)exhDlg(id)},'Command','exhibit exh mark'),
     A('Show notes as a notebook',()=>{notesOn();setWsv('nb')},'Command','view list page'),A('Show notes as a board',()=>{notesOn();setWsv('board')},'Command','view cards'),
     A('Make the document bigger',()=>setLay(LAY.doc,true),'Layout · Alt+1','layout'),A('Half and half',()=>setLay(.5,true),'Layout · Alt+2','layout both'),A('Make the notes bigger',()=>setLay(LAY.notes,true),'Layout · Alt+3','layout'),
     A(document.body.classList.contains('focus')?'Leave focus mode':'Focus mode',toggleFocus,'Command · Ctrl+.','distraction full screen'),
-    A('Search all documents',()=>{$('#q').focus()},'Command · Ctrl+F','find'),A('All marks…',allMarks,'Command','highlights list every mark link comments documents'),A('New project',newProject,'Project'),A('Restore an earlier version…',restoreDlg,'Project','backup history version'),
+    A((S.tray&&S.tray.open?'Hide':'Show')+' case files',()=>trayToggle(),'Command','tray folders files exhibits pleadings drafts'),
+    A('Search all documents',()=>{$('#q').focus()},'Command · Ctrl+F','find'),A('All marks…',allMarks,'Command','highlights list every mark link comments documents'),A('All cases…',casesOpen,'Project','case cases folder tray list matters hearing'),A('New case…',()=>csNewDlg(),'Project','case matter create'),A('Case details…',()=>csDetails(S.pid),'Project','case court number parties client hearing date'),A('New project',newProject,'Project'),A('Restore an earlier version…',restoreDlg,'Project','backup history version'),
     A('Load the sample project',()=>MENU().find(x=>x&&/sample/.test(x.label)).fn(),'Project'),A('Help',help,'Command · F1','keys shortcuts'),A('Undo',doUndo,'Command · Ctrl+Z'),A('Redo',doRedo,'Command · Ctrl+Y')];
   const heads=S.groups.map(g=>A(g.name||'Untitled heading',()=>goHeading(g.id),'Heading'));
   const docs=S.docs.map(d=>A(d.title,()=>{if(S.spf<=0)setLay(.5,true);S.panes[0]=d.id;renderDocs();save()},'Document',d.short));
@@ -1867,7 +2539,7 @@ async function makeSample(d){await loadScript(PDFLIB);const {PDFDocument,Standar
   rebuild();save();setTimeout(()=>{renderWS()},0);return pdf.save()}
 const DRAW=['ul','st','text','box','arrow','ink'];
 function ptHTML(d,pi){if(!isPages(d))return '';const dr=DRAW.includes(S.tool);
-  return `<div class="tools" role="toolbar" aria-label="Mark-up tools">${[['select','Select text and marks'],['hl','Highlight text'],['note','Sticky note']].map(([k,l])=>`<button class="tl" data-tool="${k}" aria-pressed="${S.tool===k}" title="${l}" aria-label="${l}">${ico(k)}</button>`).join('')}<button class="tl wd" data-draw data-mb aria-haspopup="menu" aria-pressed="${dr}" title="More tools: underline, strike, text, box, arrow, pen" aria-label="More tools">${ico(dr?S.tool:'ink')}<span class="dd">▾</span></button><span class="colw"><button class="tl" data-colopen title="Colour: ${CNAME[S.color]}" aria-label="Colour: ${CNAME[S.color]}" aria-expanded="false"><span class="swc" style="background:${COLORS[S.color]}"></span></button><span class="cols" hidden>${COLORS.map((c,i)=>`<button class="swc" data-col="${i}" aria-pressed="${S.color===i}" style="background:${c}" aria-label="${CNAME[i]}" title="${CNAME[i]}"></button>`).join('')}</span></span></div>`}
+  return exhHead(d)+`<div class="tools" role="toolbar" aria-label="Mark-up tools">${[['select','Select text and marks'],['hl','Highlight text'],['note','Sticky note']].map(([k,l])=>`<button class="tl" data-tool="${k}" aria-pressed="${S.tool===k}" title="${l}" aria-label="${l}">${ico(k)}</button>`).join('')}<button class="tl wd" data-draw data-mb aria-haspopup="menu" aria-pressed="${dr}" title="More tools: underline, strike, text, box, arrow, pen" aria-label="More tools">${ico(dr?S.tool:'ink')}<span class="dd">▾</span></button><span class="colw"><button class="tl" data-colopen title="Colour: ${CNAME[S.color]}" aria-label="Colour: ${CNAME[S.color]}" aria-expanded="false"><span class="swc" style="background:${COLORS[S.color]}"></span></button><span class="cols" hidden>${COLORS.map((c,i)=>`<button class="swc" data-col="${i}" aria-pressed="${S.color===i}" style="background:${c}" aria-label="${CNAME[i]}" title="${CNAME[i]}"></button>`).join('')}</span></span></div>`}
 const pflHTML=()=>`<button class="tl" data-pn="-1" aria-label="Previous page" title="Previous page">‹</button><input class="pgi" aria-label="Page number" inputmode="numeric" value="1"><span class="pgn">of …</span><button class="tl" data-pn="1" aria-label="Next page" title="Next page">›</button><span class="vr"></span><button class="tl" data-z="-" aria-label="Zoom out" title="Zoom out">−</button><span class="zl">…</span><button class="tl" data-z="+" aria-label="Zoom in" title="Zoom in">+</button><button class="tl w" data-z="fit" title="Fit page width">Fit</button>`;
 async function buildPages(pane,d){const sc=pane.querySelector('.sc'),key=d.id+'|'+(S.zoom[d.id]||'fit'+Math.round(sc.clientWidth/30));
   if(pane.dataset.pk===key){if(pane._pdf)needPages(d,pane._pdf);refreshAnn(pane);updatePageNo(pane);jumpIfReady(pane);return}
@@ -2043,6 +2715,7 @@ async function savePdf(id){const d=DOC[id];lostChars=0;try{toast('Preparing the 
     else if(a.t==='ink')for(let i=1;i<a.pts.length;i++)ln(a.pts[i-1][0],a.pts[i-1][1],a.pts[i][0],a.pts[i][1]);
     else if(a.t==='text'){const s=a.size||13;a.text.split('\n').forEach((l,i)=>txt(l,a.x,a.y+s+i*s*1.25,{size:s,font,color:col(inkCol(a))}))}
     else if(a.t==='note'){notes.push(a);pg.drawRectangle({...R(a.x,a.y,20,20),color:c,borderColor:rgb(.3,.3,.3),borderWidth:.6});txt(String(notes.length),a.x+6,a.y+14,{size:10,font:bold,color:rgb(.1,.1,.1)})}}
+  if(typeof exhStamp==='function')exhStamp(d,pages,L,bold,K);
   await ocrIntoPdf(id,pages,font,uni,L);
   if(notes.length){let p=pdf.addPage([595,842]),y=780;const line=(t,f,s)=>{if(y<60){p=pdf.addPage([595,842]);y=780}K.draw(p,typeof t==='string'?K.prep(t):t,{x:60,y,size:s,font:f,color:rgb(.1,.1,.12)});y-=s*1.45};
     line('Comments',bold,16);y-=6;notes.forEach((a,i)=>{line(`${i+1}. Page ${a.pg}`,bold,11);const pp=K.prep(String(a.text||'(no text)').replace(/\n/g,' ')),Pp=t=>({u:pp.u,s:t}),W=t=>K.wid(Pp(t),11,font);let cur='';for(let w of pp.s.split(' ')){while(W(w)>470){const ch=[...w];let k=ch.length;while(k>1&&W(ch.slice(0,k).join(''))>470)k--;if(cur){line(Pp(cur),font,11);cur=''}line(Pp(ch.slice(0,k).join('')),font,11);w=ch.slice(k).join('')}const tr=cur?cur+' '+w:w;if(W(tr)>470&&cur){line(Pp(cur),font,11);cur=w}else cur=tr}if(cur)line(Pp(cur),font,11);y-=6})}

@@ -3,6 +3,8 @@
 A reading and note-taking app for legal documents. Read a document on one side, build your notes on the other, and keep every quote tied to the exact place it came from.
 
 ## What it does
+- **Case folders.** Each case is a folder of its own on the Cases screen (folder button at the top left), with its court, case number, parties and next hearing, and an upcoming hearings list. Inside a case, the Files panel holds folders such as Pleadings, Exhibits, Evidence, Orders and judgments, Drafts, Research and Correspondence. Drag files between folders, drop files or a whole folder from the computer, and open files as tabs. Files are sorted by name, photos (JPG, PNG) become PDF pages, and adding the same file twice is caught.
+- **Exhibits.** Mark a file as Exh. P-1, D-1, C-1 or any number; quotes from it are cited as "Exh. P-1, p.2". The Exhibit list saves as a DOCX table, and Save PDF with marks can stamp the mark on page 1.
 - **Document and notes side by side.** Drag the divider to make either side bigger, or press Document / Both / Notes (Alt+1, Alt+2, Alt+3).
 - **Notebook view.** Notes and quotes read top to bottom under headings. Quotes keep a citation back to the exact place in the source. A Board view lays the same notes out as cards.
 - **Quick notes.** Press N while reading; the note remembers the page. Type @ in a note to link it to another note or quote. Simple formatting: bold, italic, lists and checklists.
