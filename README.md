@@ -9,6 +9,7 @@ A reading and note-taking app for legal documents. Read a document on one side, 
 - **Margin markers.** Show where your notes and quotes come from in the document.
 - **PDF mark-up with the mouse.** Highlight, underline, strike through, sticky notes, text boxes, boxes, arrows and pen. Save a copy of the PDF with your marks, including Hindi (Devanagari) text.
 - **PDF highlights to notes.** Drag a highlight from the page into the notebook or onto the board, or click it and choose Quote into notes. Quoting PDF text also highlights it, and a linked highlight takes you back to its quote.
+- **Connect notes to the document.** Point at a note and drag the dot on its left edge to a sentence in the document, a highlight or another card. Or drag selected text or a highlight onto a note. Lines show each connection when you point at or select a card.
 - **Living quotes.** Grow or trim a quote by a sentence at either end. Rest the pointer on a citation to read the passage around it without leaving your notes. Clicking a citation flashes the exact words in the document.
 - **Fold PDF pages.** Hide everything between two passages, even mid-page, so distant parts of a document sit together. Or show only the pages you have marked.
 - **Link two passages.** Connect a passage to another one in any document; a margin marker opens the other end side by side.

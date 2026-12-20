@@ -165,6 +165,15 @@ body.plinking #tb .plk,body.plinking #ptb .plk{display:flex}
 .ocrb{position:sticky;top:0;z-index:6;display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:10px auto 0;width:min(640px,calc(100% - 24px));padding:10px 12px;background:var(--card);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;box-shadow:0 8px 24px -14px rgba(0,0,0,.45);font:14px/1.4 var(--ui);color:var(--ink)}
 .ocrb>span:first-child{flex:1 1 220px}.ocrbar{flex:1 1 120px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.ocrbar i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .ocrh{padding-bottom:6px;font-weight:600}.ocrl{display:flex;gap:8px 18px;flex-wrap:wrap;padding:0 20px 10px}.ocrl label,.ocra{display:flex;gap:6px;align-items:center;cursor:pointer}.ocra{padding:4px 20px 14px}
+#cxd{position:fixed;z-index:38;width:18px;height:18px;padding:0;border-radius:50%;border:2px solid var(--acc);background:var(--card);display:none;cursor:crosshair;box-shadow:0 1px 5px rgba(0,0,0,.3)}
+#cxd::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--acc);transform:scale(.55);transition:transform .12s}
+#cxd.on{display:block}#cxd:hover::after,#cxd.drag::after{transform:scale(1)}
+#cxo{position:fixed;left:0;top:0;width:100vw;height:100vh;pointer-events:none;z-index:37;overflow:visible}
+#cxo .cxp{fill:none;stroke:var(--acc);stroke-width:1.8;opacity:.8}#cxo .cxp.off{stroke-dasharray:5 4;opacity:.55}#cxo .cxp.live{stroke-dasharray:6 4;opacity:1}
+#cxo .cxc{fill:var(--acc)}#cxo .cxr{fill:var(--acc);fill-opacity:.1;stroke:var(--acc);stroke-width:1;stroke-opacity:.7}#cxo .cxr.t{fill-opacity:.2}
+#ws .card.cxt{outline:2px solid var(--acc);outline-offset:2px;background:var(--card)}
+body.cxdrag,body.cxdrag *{cursor:crosshair!important;user-select:none!important}
+@media (pointer:coarse){#cxd{width:26px;height:26px}}
 .aeq{margin:0;font:14px/1.4 var(--serif);color:var(--mut);max-height:5.6em;overflow:hidden}
 .cml{list-style:none;margin:0;padding:8px 12px}
 .cml button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px}
@@ -795,7 +804,7 @@ docs.addEventListener('contextmenu',e=>{const s=readSel();if(s){e.preventDefault
   const ps=selRects();if(ps){e.preventDefault();$('#ptb').style.display='none';popMenu(pageItems(ps,true),{x:e.clientX,y:e.clientY})}});
 let dragPs=null;
 docs.addEventListener('dragstart',e=>{dragPs=null;let s=readSel();if(!s){const ps=selRects();const r=ps&&mapText(DOC[ps.doc],ps.first,ps.text);if(r){s={r};dragPs=ps}else if(ps){e.preventDefault();toast('This text could not be matched to the document text. Try a shorter selection, or use Text view.',5000);return}}if(!s)return;dragSel=s.r;e.dataTransfer.setData('text/plain',rtext(s.r));$('#ptb').style.display='none';e.dataTransfer.effectAllowed='copy';tb.style.display='none'});
-docs.addEventListener('dragend',()=>{dropLine(null);setTimeout(()=>{dragSel=null;dragPs=null},50)});
+docs.addEventListener('dragend',()=>{dropLine(null);cxMark(null);setTimeout(()=>{dragSel=null;dragPs=null},50)});
 docs.addEventListener('dragover',e=>{if(!dragSel&&[...e.dataTransfer.types].includes('Files')){e.preventDefault();docs.classList.add('over')}});
 docs.addEventListener('dragleave',e=>{if(!docs.contains(e.relatedTarget))docs.classList.remove('over')});
 docs.addEventListener('drop',e=>{docs.classList.remove('over');if(e.dataTransfer.files.length){e.preventDefault();importFiles(e.dataTransfer.files)}});
@@ -815,9 +824,11 @@ function termPop(t,rect){const tm=TERMS.find(x=>x.t===t);if(!tm)return;const use
   $('#tNext').onclick=()=>{const u=uses[termIdx++%uses.length];goSource(u);$('#tNext').textContent=`Next use (${(termIdx-1)%uses.length+1} of ${uses.length})`}}
 
 /* ---------- workspace events ---------- */
-wsEl.addEventListener('dragover',e=>{if(dragSel){e.preventDefault();e.dataTransfer.dropEffect='copy';dropLine(e.clientY)}else if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
+wsEl.addEventListener('dragover',e=>{if(dragSel){e.preventDefault();e.dataTransfer.dropEffect='copy';const nc=cxNoteAt(e.clientX,e.clientY);cxMark(nc);dropLine(nc?null:e.clientY)}else if([...e.dataTransfer.types].includes('Files'))e.preventDefault()});
 wsEl.addEventListener('dragleave',e=>{if(!wsEl.contains(e.relatedTarget))dropLine(null)});
-wsEl.addEventListener('drop',e=>{e.preventDefault();dropLine(null);if(!dragSel){if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files);return}const {pt,where}=dropAt(e.clientX,e.clientY);
+wsEl.addEventListener('drop',e=>{e.preventDefault();dropLine(null);cxMark(null);if(!dragSel){if(e.dataTransfer.files.length)importFiles(e.dataTransfer.files);return}
+  const nc=cxNoteAt(e.clientX,e.clientY);if(nc){const ps=dragPs;cxAttach(nc,dragSel,ps?()=>newHl(ps):null);dragSel=null;dragPs=null;getSelection().removeAllRanges();return}
+  const {pt,where}=dropAt(e.clientX,e.clientY);
   if(dragPs){const ps=dragPs;dragPs=null;quotePdf(ps.doc,ps.first,ps.text,()=>newHl(ps),pt,where)}else makeEx(dragSel,pt,where);dragSel=null;getSelection().removeAllRanges()});
 const ptr=new Map();let act=null;
 wsEl.addEventListener('pointerdown',e=>{if(nbOn())return nbDown(e);if(e.button===2||e.target.closest('button,input,[contenteditable]'))return;ptr.set(e.pointerId,{x:e.clientX,y:e.clientY});
@@ -1410,6 +1421,69 @@ async function ocrIntoPdf(id,pages,font,uni,L){const o=await ocrGet(id);if(!o)re
     ops.push(L.endText(),L.popGraphicsState());page.pushOperators(...ops)}}
 docs.addEventListener('click',e=>{const b=e.target.closest('.ocrb button');if(!b)return;const id=b.closest('.ocrb').dataset.doc;e.stopPropagation();
   if(b.hasAttribute('data-ocr'))ocrDlg(id);else if(b.hasAttribute('data-ocrstop'))ocrStop();else if(b.hasAttribute('data-ocrno')){const d=DOC[id];if(d){d.ocrNo=1;save()}b.closest('.ocrb').remove();toast('You can still recognise text from the ⋯ menu beside the tabs',4000)}});
+/* ---------- connect notes and the document: drag the dot on a card to a passage (or a passage onto a note); a line shows each connection ---------- */
+const cxd=document.createElement('button');cxd.id='cxd';cxd.type='button';cxd.title='Drag to a passage in the document to connect it';cxd.setAttribute('aria-label','Connect to a passage in the document');document.body.appendChild(cxd);
+const cxo=document.createElementNS('http://www.w3.org/2000/svg','svg');cxo.id='cxo';cxo.setAttribute('aria-hidden','true');document.body.appendChild(cxo);
+let cxFor=null,cxHide=0,cxDrag=null,cxHover=null,cxRaf=0;
+const cxDocShown=()=>!!S&&S.spf>0&&S.spf<1&&S.docs.length>0;
+function cxPlace(card){const r=card.getBoundingClientRect(),w=wsEl.getBoundingClientRect(),y=r.top+Math.min(22,r.height/2);if(y<w.top||y>w.bottom){cxd.classList.remove('on');return}cxFor=card.dataset.id;cxd.style.left=(r.left-9)+'px';cxd.style.top=(y-9)+'px';cxd.classList.add('on')}
+function cxOff2(){clearTimeout(cxHide);cxHide=setTimeout(()=>{if(cxDrag)return;cxd.classList.remove('on');cxHover=null;cxLines()},300)}
+wsEl.addEventListener('pointerover',e=>{if(cxDrag||e.pointerType==='touch')return;const c=e.target.closest('.card');if(!c||!cxDocShown())return;clearTimeout(cxHide);cxPlace(c);if(cxHover!==c.dataset.id){cxHover=c.dataset.id;cxLines()}});
+wsEl.addEventListener('pointerleave',e=>{if(e.relatedTarget!==cxd)cxOff2()});
+cxd.addEventListener('pointerenter',()=>clearTimeout(cxHide));cxd.addEventListener('pointerleave',e=>{if(!wsEl.contains(e.relatedTarget))cxOff2()});
+function cxTexts(p){const out=[],w=document.createTreeWalker(p,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode())if(!n.parentElement.closest('[data-mm],.mm,button,.plm'))out.push(n);return out}
+function cxOff(p,x,y){const c=document.caretRangeFromPoint?document.caretRangeFromPoint(x,y):null;if(!c)return 0;let o=0;for(const n of cxTexts(p)){if(n===c.startContainer)return o+c.startOffset;o+=n.length}return 0}
+function cxRects(p,a,b){const rg=document.createRange();let o=0,st=false,en=false;for(const n of cxTexts(p)){const L=n.length;if(!st&&a<=o+L){rg.setStart(n,Math.max(0,a-o));st=true}if(st&&b<=o+L){rg.setEnd(n,Math.max(0,b-o));en=true;break}o+=L}
+  const rs=st&&en?[...rg.getClientRects()].filter(r=>r.width>0):[];return rs.length?rs:[p.getBoundingClientRect()]}
+function cxTarget(x,y){const el=document.elementFromPoint(x,y);if(!el)return null;
+  const card=el.closest('#ws .card');if(card)return cxDrag&&card.dataset.id!==cxDrag.id?{card:card.dataset.id,rects:[card.getBoundingClientRect()]}:null;
+  if(!el.closest('#docs'))return null;const pane=el.closest('.pane');if(!pane)return null;const d=DOC[pane.dataset.doc];if(!d)return null;
+  const g=el.closest('svg.an .a');if(g){const a=(S.ann[d.id]||[]).find(z=>z.id===g.dataset.a);if(a&&QTXT(a)){const r=mapText(d,a.pg,a.text);if(r)return {r,ann:a,rects:[...g.querySelectorAll('rect')].map(z=>z.getBoundingClientRect())}}}
+  const sp=el.closest('.textLayer span');if(sp&&sp.textContent.trim().length>1){const r=mapText(d,+sp.closest('.pg').dataset.pg,sp.textContent);if(r)return {r,rects:[sp.getBoundingClientRect()]}}
+  const p=el.closest('[data-p][data-d]');if(p){const i=+p.dataset.p,t=d.p[i]&&d.p[i].t;if(!t)return null;const off=cxOff(p,x,y),ss=qSents(t),s=ss.find(([a,b])=>off>=a&&off<=b)||ss[0]||[0,t.length];
+    return {r:{doc:d.id,p0:i,o0:s[0],p1:i,o1:s[1]},rects:cxRects(p,s[0],s[1])}}
+  return null}
+function cxPath(x1,y1,x2,y2){const dx=Math.max(40,Math.abs(x2-x1)*.45);return `M${x1} ${y1}C${x1-dx} ${y1} ${x2+dx} ${y2} ${x2} ${y2}`}
+const cxEnds=it=>it.type==='ex'?[it.src]:(it.anchors||[]);
+function cxAnchorRect(r){const d=DOC[r.doc];if(!d||!d.p[r.p0])return null;
+  for(const pane of document.querySelectorAll('#docs .pane')){if(pane.dataset.doc!==r.doc)continue;const sc=pane.querySelector('.sc');if(!sc)continue;const sb=sc.getBoundingClientRect();let rc=null;
+    if(pane._n){const pg=d.p[r.p0].pg,div=pg&&pane.querySelector(`.pg[data-pg="${pg}"]:not(.pfh)`);if(!div)continue;
+      const head=rtext(r).replace(/\s+/g,' ').trim().toLowerCase().slice(0,14);let sp=null;if(head)for(const s of div.querySelectorAll('.textLayer span'))if(s.textContent.replace(/\s+/g,' ').toLowerCase().includes(head)){sp=s;break}
+      if(sp)rc=sp.getBoundingClientRect();else{const b=div.getBoundingClientRect();rc={left:b.left,right:b.right,top:b.top+16,bottom:b.top+36}}}
+    else{const p=pane.querySelector(`[data-d="${r.doc}"][data-p="${r.p0}"]`);if(!p)continue;rc=cxRects(p,r.o0,r.p1===r.p0?r.o1:d.p[r.p0].t.length)[0]}
+    if(rc&&rc.bottom-rc.top>0)return {rc,sb}}
+  return null}
+function cxLines(){if(!cxRaf)cxRaf=requestAnimationFrame(()=>{cxRaf=0;cxDraw()})}
+function cxDraw(){if(!S)return;let h='';const ids=new Set();if(cxDocShown()&&$('#md').style.display!=='grid'){if(cxHover)ids.add(cxHover);if(S.sel)ids.add(S.sel);if(cxDrag)ids.add(cxDrag.id)}
+  const wb=wsEl.getBoundingClientRect(),start=cb=>[cb.left,Math.max(wb.top+4,Math.min(wb.bottom-4,cb.top+Math.min(22,cb.height/2)))];
+  for(const id of ids){const it=S.items.find(i=>i.id===id),card=cardEl(id);if(!it||!card)continue;const cb=card.getBoundingClientRect();if(cb.bottom<wb.top||cb.top>wb.bottom||!cb.width)continue;const [x1,y1]=start(cb);
+    for(const r of cxEnds(it)){const a=r&&cxAnchorRect(r);if(!a)continue;const {rc,sb}=a;let x2=Math.min(rc.right+3,sb.right-6),y2=(rc.top+rc.bottom)/2,off=false;
+      if(y2<sb.top){y2=sb.top+6;off=true}else if(y2>sb.bottom){y2=sb.bottom-6;off=true}
+      if(!off)h+=`<rect class="cxr" x="${rc.left-2}" y="${rc.top-1}" width="${rc.right-rc.left+4}" height="${rc.bottom-rc.top+2}" rx="3"/>`;
+      h+=`<path class="cxp${off?' off':''}" d="${cxPath(x1,y1,x2,y2)}"/><circle class="cxc" cx="${x2}" cy="${y2}" r="3.5"/><circle class="cxc" cx="${x1}" cy="${y1}" r="3.5"/>`}}
+  if(cxDrag&&cxDrag.x!=null){const card=cardEl(cxDrag.id);if(card){const [x1,y1]=start(card.getBoundingClientRect());(cxDrag.t?.rects||[]).forEach(r=>h+=`<rect class="cxr t" x="${r.left-2}" y="${r.top-1}" width="${r.width+4}" height="${r.height+2}" rx="3"/>`);
+    h+=`<path class="cxp live" d="${cxPath(x1,y1,cxDrag.x,cxDrag.y)}"/><circle class="cxc" cx="${cxDrag.x}" cy="${cxDrag.y}" r="5"/>`}}
+  cxo.innerHTML=h}
+['scroll','wheel'].forEach(t=>document.addEventListener(t,cxLines,{capture:true,passive:true}));addEventListener('resize',cxLines);['pointerup','keyup'].forEach(t=>document.addEventListener(t,()=>setTimeout(cxLines,30)));
+document.addEventListener('pointermove',()=>{if(S&&(cxHover||S.sel||cxDrag))cxLines()},{passive:true});
+function cxAuto(x,y){for(const sc of document.querySelectorAll('#docs .pane .sc')){const b=sc.getBoundingClientRect();if(x<b.left||x>b.right)continue;if(y<b.top+40&&y>b.top-30)sc.scrollTop-=16;else if(y>b.bottom-40&&y<b.bottom+30)sc.scrollTop+=16}}
+function cxEnd(){cxDrag=null;cxd.classList.remove('drag');document.body.classList.remove('cxdrag');cxLines()}
+cxd.addEventListener('pointerdown',e=>{if(e.button!==0||!cxFor)return;e.preventDefault();e.stopPropagation();const it=S.items.find(i=>i.id===cxFor);if(!it)return;
+  cxDrag={id:it.id,pid:e.pointerId,x0:e.clientX,y0:e.clientY,t:null};cxd.setPointerCapture(e.pointerId);cxd.classList.add('drag');document.body.classList.add('cxdrag')});
+cxd.addEventListener('pointermove',e=>{if(!cxDrag||e.pointerId!==cxDrag.pid)return;cxDrag.x=e.clientX;cxDrag.y=e.clientY;cxDrag.t=cxTarget(e.clientX,e.clientY);cxAuto(e.clientX,e.clientY);cxLines()});
+cxd.addEventListener('pointerup',e=>{if(!cxDrag||e.pointerId!==cxDrag.pid)return;const d=cxDrag,moved=Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>5,t=moved?cxTarget(e.clientX,e.clientY):null;cxEnd();
+  if(!moved)return toast('Drag the dot to a sentence in the document to connect it to this card',4000);
+  if(t)cxConnect(d.id,t);else toast('Drop the dot on a sentence in the document, or on another card',3500)});
+cxd.addEventListener('pointercancel',cxEnd);
+function cxConnect(id,t){const it=S.items.find(i=>i.id===id);if(!it)return;
+  if(t.card){if(S.links.some(l=>l.includes(id)&&l.includes(t.card)))return toast('These cards are already linked',3000);toggleLink(id,t.card);cxLines();return}
+  snap();if(it.type==='note'){(it.anchors=it.anchors||[]).push(t.r);if(t.ann&&!liveQ(t.ann))t.ann.q=it.id}else (S.plinks=S.plinks||[]).push({id:uid(),a:{...it.src},b:t.r});
+  renderAll();save();flashCard(id);S.sel=id;cxLines();toast((it.type==='note'?'Connected to ':'Quote linked to ')+cite(t.r),5000,['Undo',doUndo])}
+/* dropping a passage or a highlight onto a note connects it to that note */
+function cxNoteAt(x,y){const c=document.elementFromPoint(x,y)?.closest('#ws .card.note');return c?c.dataset.id:null}
+function cxMark(id){document.querySelectorAll('#ws .card.cxt').forEach(c=>{if(c.dataset.id!==id)c.classList.remove('cxt')});if(id)cardEl(id)?.classList.add('cxt')}
+function cxAttach(id,r,mkAnns){const n=S.items.find(i=>i.id===id);cxMark(null);if(!n||!r)return false;snap();(n.anchors=n.anchors||[]).push(r);(mkAnns?mkAnns():[]).forEach(a=>{if(!liveQ(a))a.q=n.id});
+  renderAll();save();flashCard(id);S.sel=id;cxLines();toast('Connected to the note: '+cite(r),5000,['Undo',doUndo]);return true}
 /* ---------- menus, dialogs ---------- */
 /* one small menu for everything: the main menu, document options, cards, selections */
 function popMenu(items,at){const m=$('#menu');if(m.style.display==='block'&&at&&at.nodeType&&m._owner===at){closeMenu();return}
@@ -1455,6 +1529,7 @@ const help=()=>modal('How to use Fluid Reader',`<ul>
 <li><b>Notebook:</b> your notes and quotes read top to bottom like a page. + Heading adds a heading; press Enter in a heading to start a note under it. Drag the ⠿ handle to move an item, or press <kbd class="k">Alt+Shift+↑</kbd> / <kbd class="k">↓</kbd>. New items go just below the one you selected. The numbers in the document's margin show where notes and quotes come from; click one to see them.</li>
 <li><b>Quote:</b> select text and choose Quote, or drag it onto the notes. The quote keeps its citation; click the citation to go back to the source.</li>
 <li><b>PDF highlights to notes:</b> drag a highlight from the page into the notebook or onto the board, or click it and choose Quote into notes. Quoting from a PDF also highlights the passage. A highlight that is in your notes has a dotted outline; click it and choose Show in notes to find the quote.</li>
+<li><b>Connect notes to the document:</b> point at a note and drag the round dot on its left edge to a sentence in the document, a highlight, or another card. Or drag selected text or a highlight onto a note. Point at or select a card to see lines to the passages it is connected to.</li>
 <li><b>Scanned PDFs:</b> if a PDF is a scan, a bar above its pages offers Recognise text (also in the ⋯ menu beside the tabs). It reads the words in English, Hindi or both, on this computer, so you can select, highlight, quote and search them. Save PDF with marks then also makes the scan searchable in other PDF readers.</li>
 <li><b>Living quotes:</b> point at a quote to grow or trim it by a sentence at the start or end. Rest the pointer on its citation to read the passage around it; click the citation to go there and see the quoted words flash.</li>
 <li><b>Board tools:</b> drag the round handle on a card to another card to link them; click a link line to remove it. Shift+drag on empty space (or Ctrl+click cards) to select several, then group, line up or delete them. Press F to show all cards.</li>
@@ -1663,9 +1738,10 @@ docs.addEventListener('pointerdown',e=>{const g=e.target.closest('svg.an .a');if
   e.preventDefault();hd={doc,a,pid:e.pointerId,x0:e.clientX,y0:e.clientY,moved:false}});
 addEventListener('pointermove',e=>{if(!hd||e.pointerId!==hd.pid)return;if(!hd.moved){if(Math.hypot(e.clientX-hd.x0,e.clientY-hd.y0)<6)return;hd.moved=true;closeAE(true);
     const gh=document.createElement('div');gh.id='hdg';gh.textContent=hd.a.text.length>140?hd.a.text.slice(0,140)+'…':hd.a.text;document.body.appendChild(gh);document.body.classList.add('hdrag')}
-  const gh=$('#hdg');gh.style.left=(e.clientX+14)+'px';gh.style.top=(e.clientY+12)+'px';const on=overWs(e.clientX,e.clientY);gh.classList.toggle('ok',on);dropLine(on?e.clientY:null);
+  const gh=$('#hdg');gh.style.left=(e.clientX+14)+'px';gh.style.top=(e.clientY+12)+'px';const on=overWs(e.clientX,e.clientY),nc=on&&cxNoteAt(e.clientX,e.clientY);gh.classList.toggle('ok',on);cxMark(nc||null);dropLine(on&&!nc?e.clientY:null);
   if(on&&nbOn()){const r=nbEl.getBoundingClientRect();if(e.clientY<r.top+50)nbEl.scrollTop-=14;else if(e.clientY>r.bottom-50)nbEl.scrollTop+=14}});
 function hdEnd(e){if(!hd||e.pointerId!==hd.pid)return;const d=hd;hd=null;if(!d.moved)return;hdClick=true;setTimeout(()=>hdClick=false,300);$('#hdg')?.remove();document.body.classList.remove('hdrag');dropLine(null);
+  cxMark(null);const nc=e.type==='pointerup'&&overWs(e.clientX,e.clientY)&&cxNoteAt(e.clientX,e.clientY);if(nc){const r=mapText(DOC[d.doc],d.a.pg,d.a.text);if(r)cxAttach(nc,r,()=>[d.a]);else toast('This text could not be matched to the document text.',4000);return}
   if(e.type==='pointerup'&&overWs(e.clientX,e.clientY)){const {pt,where}=dropAt(e.clientX,e.clientY);if(quotePdf(d.doc,d.a.pg,d.a.text,()=>[d.a],pt,where))toast('Quoted into the notes')}}
 addEventListener('pointerup',hdEnd);addEventListener('pointercancel',hdEnd);
 docs.addEventListener('click',e=>{if(hdClick&&e.target.closest('svg.an')){e.stopPropagation();e.preventDefault();hdClick=false}},true);
