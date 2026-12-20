@@ -1,6 +1,7 @@
 # Builds the Windows app (installer and portable .exe) on GitHub's Windows machines.
 # Every push to main builds it and keeps the files on the run page for 30 days.
-# Pushing a tag such as v0.1.0 also makes a prototype release with the .exe files and a zip of the web version.
+# When the version in desktop/package.json has no release yet, it also makes a prototype release
+# (tag v<version>) with the .exe files and a zip of the web version. Pushing a v* tag does the same.
 name: Windows app
 
 on:
@@ -44,22 +45,35 @@ jobs:
           retention-days: 30
 
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
     needs: windows
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
+      - name: Is this version released yet?
+        id: v
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V=$(node -p "require('./desktop/package.json').version"); fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; echo "v$V is already released"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
       - uses: actions/download-artifact@v7
+        if: steps.v.outputs.new == 'yes'
         with:
           name: windows-app
           path: out
       - name: Zip the web version
-        run: zip -r -q "out/Fluid-Reader-Web-${GITHUB_REF_NAME#v}.zip" index.html vendor fonts README.md
+        if: steps.v.outputs.new == 'yes'
+        run: zip -r -q "out/Fluid-Reader-Web-${{ steps.v.outputs.version }}.zip" index.html vendor fonts README.md
       - name: Make the prototype release
+        if: steps.v.outputs.new == 'yes'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ steps.v.outputs.version }}
         run: |
-          gh release create "$GITHUB_REF_NAME" out/* \
+          gh release create "v$V" out/* \
+            --target "$GITHUB_SHA" \
             --prerelease \
-            --title "Fluid Reader ${GITHUB_REF_NAME} (prototype)" \
+            --title "Fluid Reader $V (prototype)" \
             --notes-file desktop/RELEASE_NOTES.md

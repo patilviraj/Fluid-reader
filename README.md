@@ -38,7 +38,7 @@ Download it from this repository's **Releases** page:
 
 The prototype is not code-signed yet, so the first time Windows may show "Windows protected your PC": click **More info**, then **Run anyway**. Cases save automatically to `Documents\Fluid Reader`, backups to `Documents\Fluid Reader\Backups`. To bring cases over from another copy of the app, use Menu, Back up all cases there and Menu, Restore from a backup here.
 
-The `desktop/` folder holds the small Windows shell around `index.html` (Electron, MIT License). GitHub builds the `.exe` files on every push to `main`; pushing a tag such as `v0.1.0` also makes a prototype release. To build it yourself on Windows: `cd desktop`, `npm ci`, `npm run dist`.
+The `desktop/` folder holds the small Windows shell around `index.html` (Electron, MIT License). GitHub builds the `.exe` files on every push to `main`. When the version in `desktop/package.json` changes, it also makes a new prototype release on the Releases page. To build it yourself on Windows: `cd desktop`, `npm ci`, `npm run dist`.
 
 ## Running it in a browser
 Open `index.html` in a modern web browser, or serve the folder with any static web server. Keep the `vendor` and `fonts` folders next to `index.html`. Text recognition for scanned PDFs runs in the installed app or when the folder is served by a web server; browsers block it when `index.html` is opened straight from a folder.
