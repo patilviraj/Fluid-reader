@@ -1,0 +1,55 @@
+{
+  "name": "fluid-reader-desktop",
+  "productName": "Fluid Reader",
+  "version": "0.1.0",
+  "description": "Read case documents and keep linked notes beside them.",
+  "main": "main.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "scripts": {
+    "prepare-app": "node prepare.js",
+    "start": "node prepare.js && electron .",
+    "dist": "node prepare.js && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "build": {
+    "appId": "app.fluidreader.desktop",
+    "productName": "Fluid Reader",
+    "copyright": "Fluid Reader",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "app/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.png",
+      "artifactName": "Fluid-Reader-${version}-${arch}-${target}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Fluid Reader",
+      "artifactName": "Fluid-Reader-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "Fluid-Reader-Portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.0.0"
+  },
+  "author": "Fluid Reader",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/patilviraj/fluid-reader"
+  }
+}

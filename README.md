@@ -31,13 +31,23 @@ A reading and note-taking app for legal documents. Read a document on one side, 
 - **Projects and history.** Several projects, automatic saving, and restoring an earlier version.
 - **Export.** A DOCX or Markdown outline in notebook order, with every citation.
 
-## Running it
+## Windows app (prototype)
+Download it from this repository's **Releases** page:
+- `Fluid-Reader-Setup-<version>.exe` installs it with a Start menu entry and a desktop shortcut.
+- `Fluid-Reader-Portable-<version>.exe` runs without installing.
+
+The prototype is not code-signed yet, so the first time Windows may show "Windows protected your PC": click **More info**, then **Run anyway**. Cases save automatically to `Documents\Fluid Reader`, backups to `Documents\Fluid Reader\Backups`. To bring cases over from another copy of the app, use Menu, Back up all cases there and Menu, Restore from a backup here.
+
+The `desktop/` folder holds the small Windows shell around `index.html` (Electron, MIT License). GitHub builds the `.exe` files on every push to `main`; pushing a tag such as `v0.1.0` also makes a prototype release. To build it yourself on Windows: `cd desktop`, `npm ci`, `npm run dist`.
+
+## Running it in a browser
 Open `index.html` in a modern web browser, or serve the folder with any static web server. Keep the `vendor` and `fonts` folders next to `index.html`. Text recognition for scanned PDFs runs in the installed app or when the folder is served by a web server; browsers block it when `index.html` is opened straight from a folder.
 
 Everything the app needs is in this folder. It makes no network requests and works without an internet connection. Your documents and notes stay on your computer: projects are kept in the browser's own storage. Use Menu (⋯), Save project to keep a file you can open again later.
 
 ## Files
 - `index.html`: the app.
+- `desktop/`: the Windows app shell (`main.js`, `preload.js`) and its build settings; `.github/workflows/desktop.yml` builds it.
 - `fonts/`: the interface fonts (Instrument Sans, Source Serif 4) and the font used to write Hindi into saved PDFs (Noto Sans Devanagari). All are under the SIL Open Font License; see the `*OFL.txt` files.
 - `vendor/`: open-source libraries used to read and write files: pdf.js and its worker (Apache License 2.0), pdf-lib and fontkit (MIT), mammoth (BSD 2-Clause) and regenerator-runtime (MIT). Their licence texts are in `vendor/LICENSES.txt`.
 - `vendor/ocr/`: text recognition for scanned pages: tesseract.js and tesseract.js-core with English, Hindi and Marathi language data (Apache License 2.0, see `vendor/ocr/LICENSE.txt`).
