@@ -4,6 +4,8 @@ set -u
 APK="$1"; PKG=app.fluidreader.debug
 cd "$(dirname "$0")"
 sleep 20  # let the emulator's home screen settle first
+adb shell settings put global hide_error_dialogs 1  # the slow emulator's own "not responding" boxes would cover screenshots
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true
 adb install -r "$APK" || exit 1
 adb logcat -c
 adb shell am start -W -n $PKG/app.fluidreader.MainActivity
@@ -27,5 +29,6 @@ echo "--- app log"
 adb logcat -d -s FluidReader:* | tail -80
 if adb logcat -d -s FluidReader:* | grep -q "blocked request"; then echo "FAIL the app tried to reach the network"; R=1; fi
 echo "--- screenshot (base64 PNG)"
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS >/dev/null 2>&1 || true; sleep 1
 adb exec-out screencap -p > shot.png && echo "SHOT-BEGIN" && base64 -w 0 shot.png && echo && echo "SHOT-END"
 exit $R

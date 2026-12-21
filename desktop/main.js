@@ -54,7 +54,7 @@ ipcMain.handle('fr', async (e, name, args) => {
 function createWindow() {
   const w = new BrowserWindow({
     width: 1440, height: 900, minWidth: 900, minHeight: 600, show: false, title: 'Fluid Reader', backgroundColor: '#ffffff',
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: process.platform !== 'linux' /* Windows and macOS use the system's own spell checker; on Linux it would download dictionaries */ }
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, nodeIntegration: false, sandbox: true, spellcheck: process.platform === 'win32' || process.platform === 'darwin' }
   });
   w.once('ready-to-show', () => w.show());
   // nothing leaves the app: links to the web open in the browser, other navigation is refused
@@ -78,6 +78,11 @@ else {
       catch (e) { return new Response('Not found', { status: 404 }); }
     });
     const { session } = require('electron');
+    // Windows and macOS check spelling with the system's own checker. Elsewhere it would download dictionaries, so it is off there.
+    if (process.platform !== 'win32' && process.platform !== 'darwin') {
+      session.defaultSession.setSpellCheckerEnabled(false);
+      session.defaultSession.setSpellCheckerDictionaryDownloadURL('app://fluid/no-dictionaries/');
+    }
     session.defaultSession.webRequest.onBeforeRequest((d, cb) => cb({ cancel: !/^(app|data|blob|devtools|chrome-extension):/.test(d.url) }));
     session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(perm === 'clipboard-sanitized-write' || perm === 'clipboard-read' || perm === 'fullscreen'));
     Menu.setApplicationMenu(process.platform === 'darwin' ? Menu.buildFromTemplate([{ role: 'appMenu' }, { role: 'editMenu' }]) : null);

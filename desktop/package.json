@@ -1,7 +1,7 @@
 {
   "name": "fluid-reader-desktop",
   "productName": "Fluid Reader",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Read case documents and keep linked notes beside them.",
   "main": "main.js",
   "private": true,

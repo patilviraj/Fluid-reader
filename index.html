@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
 <title>Fluid Reader</title>
 <script type="application/json" id="claude-artifacts-manifest">{"permissions": ["full-access"]}</script>
 <style>@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-400.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-500.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-600.woff2) format('woff2')}@font-face{font-family:'Instrument Sans';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/instrument-sans-700.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-400.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/source-serif-4-600.woff2) format('woff2')}@font-face{font-family:'Source Serif 4';font-style:italic;font-weight:400;font-display:swap;src:url(fonts/source-serif-4-400-italic.woff2) format('woff2')}</style>
@@ -393,6 +393,59 @@ h3>.dtdot{top:6px}
 @media(min-width:761px) and (max-width:1000px){.top{gap:4px}#proj{width:min(340px,21vw)}.top .sv{display:none}.vw button{padding:0 9px}#q{min-width:80px}}
 /* qa: a narrow notes side (a small window, or the divider moved) gives the dates list the stacked rows too, so an event never shrinks to one letter per line */
 .dtls{container-type:inline-size}@container (max-width:540px){.dtr{grid-template-columns:18px minmax(0,1fr) 30px}.dtn{display:none}.dtd{grid-column:2}.dte,.dts{grid-column:2}.dts{justify-self:start}.dtg{grid-row:1}.dtx{grid-column:3;grid-row:1}}
+/* touch screens (phones and tablets): finger-sized controls, no page zoom or bounce, the connect dot by tap */
+html.tch{-webkit-tap-highlight-color:transparent}
+html.tch body{touch-action:pan-x pan-y;overscroll-behavior:none;height:var(--vvh,100%)}
+html.tch .sc,html.tch .nb,html.tch #mdB{overscroll-behavior:contain}
+html.tch #cxd{touch-action:none}
+html.tch #cxd.tco{display:block}
+html.tch .card,html.tch .tyrow,html.tch svg.an,html.tch .nbh{-webkit-touch-callout:none}
+html.tch .card.ex.sel .qg{opacity:1}
+html.tch .qg button{width:34px;height:34px;border-radius:17px;font-size:16px}
+html.tch .dtg,html.tch .tbx{opacity:1}
+html.tch .split-h::after{content:"";position:absolute;top:0;bottom:0;left:-14px;right:-14px}
+html.tch #tcb{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:36;display:none;align-items:center;gap:10px;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box;padding:8px 8px 8px 14px;background:var(--card);color:var(--ink);border:1.5px solid var(--acc);border-radius:10px;box-shadow:0 12px 30px -12px rgba(0,0,0,.45);font-size:14px}
+html.tch.tph #tcb{bottom:calc(66px + env(safe-area-inset-bottom))}
+html.tch.tccx #docs .sc{cursor:crosshair}
+#phsw,#phq{display:none}
+/* phone: the document and the notes take turns; a switch at the bottom */
+html.tph body{grid-template-rows:auto minmax(0,1fr) auto}
+html.tph #phsw{display:flex;gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));background:var(--bar);border-top:1px solid var(--line)}
+html.tph.kb #phsw{display:none}
+#phsw button{flex:1;position:relative;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:600 15px var(--ui)}
+#phsw button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+#phsw i{display:none;position:absolute;top:9px;right:calc(50% - 38px);width:8px;height:8px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 2px var(--bg)}
+#phsw i.on{display:block}
+html.tph main{grid-template-rows:minmax(0,1fr) 0 0}
+html.tph.phw main{grid-template-rows:0 0 minmax(0,1fr)}
+html.tph #docs,html.tph #ws{overflow:hidden;min-height:0}
+html.tph:not(.phw) #ws,html.tph.phw #docs{visibility:hidden}
+html.tph .pane{border-bottom:0}
+html.tph .top{overflow:hidden;gap:6px;padding:6px 8px}
+html.tph .brand,html.tph #vw,html.tph #bRedo,html.tph #bAddM,html.tph .top>.sp,html.tph #q,html.tph #nbCount{display:none}
+html.tph .pnm{flex:1 1 0;min-width:0;width:auto}
+html.tph #proj{width:100%;min-width:0;box-sizing:border-box}
+html.tph #phq{display:grid}
+html.tph #bAdd{font-size:0;width:40px;padding:0}
+html.tph #bAdd::before{content:"+";font-size:24px;font-weight:400;line-height:1}
+html.tph.phq #q{display:block;flex:1 1 auto;width:auto;min-width:0}
+html.tph.phq .pnm,html.tph.phq #bProj,html.tph.phq #bCases,html.tph.phq #bUndo,html.tph.phq #bAdd,html.tph.phq #bInst{display:none}
+html.tph #md{padding:8px}
+html.tph #md section{max-height:100%;width:100%}
+html.tph #menu{min-width:min(250px,calc(100vw - 16px));max-width:calc(100vw - 16px)}
+html.tph .cpb{width:calc(100vw - 16px)}
+html.tph #tb,html.tph #ptb{max-width:calc(100vw - 16px);flex-wrap:wrap}
+html.tch .top .btn,html.tch .wsbar .btn,html.tch #mdF .btn,html.tch .nbbar .btn,html.tch #q{min-height:40px}
+html.tch .top .ib{min-width:40px}
+html.tch #bAddM{min-width:32px}
+html.tch #menu .mi{min-height:42px}
+html.tch #tb button,html.tch #ptb button{min-height:40px}
+html.tch .tab{height:40px}
+html.tch .wsv button,html.tch .vw button{min-height:36px}
+html.tch .card .more,html.tch .nb .more{min-width:40px;min-height:40px}
+html.tch #cxd{width:26px;height:26px}
+html.tch .tyrow{min-height:38px}
+@media (pointer:coarse) and (min-width:761px) and (max-width:1000px){.top .brand{display:none}.top{gap:4px}#q{min-width:64px}}
 .aeq{margin:0;font:14px/1.4 var(--serif);color:var(--mut);max-height:5.6em;overflow:hidden}
 .cml{list-style:none;margin:0;padding:8px 12px}
 .cml button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:6px}
@@ -3128,6 +3181,116 @@ async function bkGc(all){let l;try{l=await kv.get('gc')}catch(e){return}if(!Arra
   let freed=0;for(const id of cand){if(need.has(id))continue;try{await idbDo('readwrite',st=>{st.delete(id);st.delete('ocr:'+id)})}catch(e){continue}delete mem[id];delete OCR[id];freed++}
   try{const v=await kv.get('gc');await kv.put('gc',(Array.isArray(v)?v:[]).filter(x=>!due.some(d=>d.k===x.k)))}catch(e){}return freed}
 setTimeout(()=>{bkGc(true)},6e3);
+/* ---------- touch screens: phones and tablets. Finger use only: a mouse works exactly as before ----------
+   Coarse pointer (finger) adds the class tch to the page; a narrow screen with a finger adds ph (phone):
+   the document and the notes then take turns on the screen, with a switch at the bottom. */
+const TCQ=matchMedia('(pointer:coarse)'),PHQ=matchMedia('(pointer:coarse) and (max-width:760px)'),tcRoot=document.documentElement,tcVV=window.visualViewport;
+let tcLast='mouse',phSide='d',tcAddId=null,tcAddT=0,tcCx=null,tcLP=null,tcLPAt=0,tcSynth=false,tcEat=0,tcPz=null,tcSelT=0,tcDotRaf=0,tcHmax=0;
+const phIs=()=>PHQ.matches,tchIs=()=>TCQ.matches,tcTouch=()=>tcLast==='touch'||TCQ.matches;
+try{phSide=localStorage.getItem('fluid-reader-side')==='w'?'w':'d'}catch(e){}
+/* the switch at the bottom of a phone screen */
+const phSw=document.createElement('div');phSw.id='phsw';phSw.setAttribute('role','tablist');phSw.setAttribute('aria-label','Show the document or the notes');
+phSw.innerHTML='<button type="button" role="tab" data-ph="d">Document</button><button type="button" role="tab" data-ph="w">Notes<i aria-hidden="true"></i></button>';
+$('#main').after(phSw);
+phSw.addEventListener('click',e=>{const b=e.target.closest('[data-ph]');if(b)phShow(b.dataset.ph)});
+/* search on a phone: a button opens the search box over the top bar */
+const phQ=document.createElement('button');phQ.id='phq';phQ.type='button';phQ.className='btn ib';phQ.setAttribute('aria-label','Search');phQ.title='Search documents and notes';
+phQ.innerHTML='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M13 13l4.5 4.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>';
+$('#q').after(phQ);
+phQ.addEventListener('click',()=>{const on=!tcRoot.classList.contains('phq');tcRoot.classList.toggle('phq',on);phQ.setAttribute('aria-label',on?'Close search':'Search');if(on)$('#q').focus();else{$('#q').blur();$('#sr').style.display='none'}});
+$('#q').addEventListener('blur',()=>{if(phIs()&&!$('#q').value)setTimeout(()=>{if(document.activeElement!==$('#q')){tcRoot.classList.remove('phq');phQ.setAttribute('aria-label','Search')}},150)});
+function phMark(){phSw.querySelectorAll('[data-ph]').forEach(b=>b.setAttribute('aria-selected',b.dataset.ph===phSide));tcRoot.classList.toggle('phw',phSide==='w')}
+function phShow(s){if(!phIs()||!S)return;if(s===phSide){phMark();return}phSide=s;try{localStorage.setItem('fluid-reader-side',s)}catch(e){}phMark();
+  tb.style.display='none';$('#ptb').style.display='none';$('#pop').style.display='none';closeAE();if(s==='w')phSw.querySelector('i').classList.remove('on');
+  requestAnimationFrame(()=>{if(s==='d')document.querySelectorAll('#docs .sc').forEach(sc=>sc.dispatchEvent(new Event('scroll')));
+    else if(!nbOn()&&S.sel){const el=cardEl(S.sel),w=wsEl.getBoundingClientRect(),r=el&&el.getBoundingClientRect();if(r&&(r.right<w.left||r.left>w.right||r.bottom<w.top||r.top>w.bottom))tcPan(S.sel)}
+    cxLines();tcDot()})}
+function tcMode(){const t=tchIs(),p=phIs();tcRoot.classList.toggle('tch',t);tcRoot.classList.toggle('tph',p);if(!p)tcRoot.classList.remove('phw','phq');else phMark();if(S)lay();tcVVset();tcDot()}
+[TCQ,PHQ].forEach(q=>q.addEventListener&&q.addEventListener('change',tcMode));
+/* on a phone the layout buttons (and Alt+1/2/3) choose which side is shown; the split itself stays half and half */
+const tcLay=lay;lay=function(){if(phIs()&&S){const f=S.spf==null?.5:S.spf;if(f>=.62)phSide='d';else if(f<=.38)phSide='w';S.spf=.5;phMark()}return tcLay.apply(this,arguments)};
+/* jumping to a passage shows the document; showing a note shows the notes */
+const tcGo=goSource;goSource=function(){phShow('d');return tcGo.apply(this,arguments)};
+const tcPan=panTo;panTo=function(id){if(!(id===tcAddId&&Date.now()-tcAddT<600))phShow('w');return tcPan.apply(this,arguments)};
+const tcNew=newNote;newNote=function(){phShow('w');return tcNew.apply(this,arguments)};
+const tcSelAct=selAct;selAct=function(a){if(a==='cm'||a==='att')phShow('w');return tcSelAct.apply(this,arguments)};
+const tcAdd=addItem;addItem=function(){const it=tcAdd.apply(this,arguments);tcAddId=it&&it.id;tcAddT=Date.now();if(phIs()&&phSide==='d')phSw.querySelector('i').classList.add('on');return it};
+const tcDraw=cxDraw;cxDraw=function(){if(phIs()){cxo.innerHTML='';return}return tcDraw.apply(this,arguments)};
+/* the main menu on a phone also has Redo and the other ways to add (their buttons are hidden there) */
+const tcPop=popMenu;popMenu=function(items,at){if(phIs()&&at&&at.nodeType){if(at.id==='bFile'&&Array.isArray(items))items=[{label:'Redo',kbd:'Ctrl+Y',dis:!redo.length,fn:doRedo},{label:'More ways to add…',fn:()=>$('#bAddM').click()},0,...items];if(at.id==='bAddM')at=$('#bAdd')}return tcPop.call(this,items,at)};
+
+/* which kind of pointer was used last; long-press opens the same menu as a right-click */
+document.addEventListener('pointerdown',e=>{tcLast=e.pointerType||'mouse';if(e.pointerType!=='touch')return;if(tcLP)clearTimeout(tcLP.t);tcLP=null;
+  const t=e.target.closest&&e.target.closest('#ws .card,#ws .nbh,.tyrow,[data-cpid]');if(!t||e.target.closest('[contenteditable=true],[contenteditable=""],input,textarea,.qg,button:not(.cite)'))return;
+  const x=e.clientX,y=e.clientY,tg=e.target;tcLP={x,y,id:e.pointerId,t:setTimeout(()=>{tcLP=null;tcLong(tg,x,y)},550)}},true);
+document.addEventListener('pointermove',e=>{if(tcLP&&e.pointerId===tcLP.id&&Math.hypot(e.clientX-tcLP.x,e.clientY-tcLP.y)>10){clearTimeout(tcLP.t);tcLP=null}},true);
+['pointerup','pointercancel'].forEach(t=>document.addEventListener(t,e=>{if(tcLP&&e.pointerId===tcLP.id){clearTimeout(tcLP.t);tcLP=null}},true));
+function tcLong(tg,x,y){if(!tg.isConnected)return;tcLPAt=Date.now();tcEat=Date.now();if(act&&act.t==='drag'&&act.moved)return;
+  const c=tg.closest('.card.ex .cite');if(c){qpkShow(c.closest('.card').dataset.id,c);return}
+  const s=getSelection();if(!s.isCollapsed&&tg.closest('#ws'))s.removeAllRanges();
+  tcSynth=true;try{tg.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:x,clientY:y+8}))}finally{tcSynth=false}}
+wsEl.addEventListener('pointerout',e=>{if(e.pointerType==='touch'&&qpk.style.display==='flex')e.stopPropagation()},true);/* a finger lifting is not the pointer leaving: keep the peek open */
+document.addEventListener('contextmenu',e=>{if(tcSynth)return;if(tcLP){clearTimeout(tcLP.t);tcLP=null}if(Date.now()-tcLPAt<1000){e.preventDefault();e.stopImmediatePropagation()}},true);
+document.addEventListener('click',e=>{if(tcEat&&Date.now()-tcEat<800){tcEat=0;e.preventDefault();e.stopImmediatePropagation()}else tcEat=0},true);
+
+/* the selection bar after selecting with a finger: the system handles and menu come first, the bar sits below the selection */
+document.addEventListener('selectionchange',()=>{if(tcLast!=='touch')return;clearTimeout(tcSelT);tcSelT=setTimeout(()=>{const s=getSelection();if(s.isCollapsed||!s.rangeCount)return;
+  const n=s.anchorNode,el=n&&(n.nodeType===1?n:n.parentElement);if(!el||!el.closest('#docs')||el.closest('input,textarea,[contenteditable]'))return;showTb()},350)});
+docs.addEventListener('touchend',()=>setTimeout(()=>{if(tcLast==='touch')tcBarPlace()},45));
+const tcShowTb=showTb;showTb=function(){const r=tcShowTb.apply(this,arguments);if(tcLast==='touch')tcBarPlace();return r};
+function tcBarPlace(){const s=getSelection();if(!s.rangeCount||s.isCollapsed)return;const rc=s.getRangeAt(0).getBoundingClientRect();if(!rc.width&&!rc.height)return;
+  const lim=(tcVV?tcVV.height:innerHeight)-8;
+  [tb,$('#ptb')].forEach(b=>{if(b.style.display!=='flex')return;const w=b.offsetWidth,h=b.offsetHeight;let y=rc.bottom+30;if(y+h>lim)y=rc.top-h-56;if(y<8)y=Math.max(8,Math.min(lim-h,rc.bottom+30));
+    b.style.left=Math.max(8,Math.min(innerWidth-w-8,rc.left+rc.width/2-w/2))+'px';b.style.top=y+'px'})}
+
+/* connect a card to a passage by finger: the dot shows on the selected card; drag it, or tap it and then tap a sentence */
+function tcDot(){if(tcDotRaf)return;tcDotRaf=requestAnimationFrame(()=>{tcDotRaf=0;const off=()=>cxd.classList.remove('tco');
+  if(!tchIs()||!S||!S.sel||tcCx||cxDrag||!S.docs.length||$('#md').style.display==='grid')return off();const el=cardEl(S.sel);if(!el)return off();
+  const r=el.getBoundingClientRect(),w=wsEl.getBoundingClientRect(),y=r.top+Math.min(22,r.height/2);if(!r.width||!w.height||y<w.top+6||y>w.bottom-6||r.left<w.left-4||r.left>w.right-20)return off();
+  cxFor=S.sel;cxd.style.left=Math.max(w.left+1,r.left-13)+'px';cxd.style.top=(y-13)+'px';cxd.classList.add('tco')})}
+['pointerup','click','keyup'].forEach(t=>document.addEventListener(t,()=>setTimeout(tcDot,40)));document.addEventListener('scroll',tcDot,{capture:true,passive:true});let tcW=innerWidth;addEventListener('resize',()=>{if(Math.abs(innerWidth-tcW)>40){tcW=innerWidth;tcHmax=0}tcDot()});
+wsEl.addEventListener('pointermove',()=>{if(act)tcDot()},{passive:true});
+cxd.addEventListener('pointerup',e=>{if(e.pointerType!=='touch'||!cxDrag||e.pointerId!==cxDrag.pid)return;if(Math.hypot(e.clientX-cxDrag.x0,e.clientY-cxDrag.y0)>8)return;
+  const id=cxDrag.id;e.stopImmediatePropagation();cxEnd();tcCxStart(id)},true);
+const tcb=document.createElement('div');tcb.id='tcb';tcb.setAttribute('role','status');document.body.appendChild(tcb);
+function tcCxStart(id){if(!S.items.some(i=>i.id===id))return;const db=cxd.getBoundingClientRect();tcCx={id,t:Date.now(),x:db.left+db.width/2,y:db.top+db.height/2};cxd.classList.remove('tco');
+  tcb.innerHTML='<span>Tap a sentence in the document to connect the card to it'+(nbOn()||phIs()?'':', or tap another card to link it')+'.</span><button type="button" class="btn" data-tcx>Cancel</button>';tcb.style.display='flex';tcRoot.classList.add('tccx');phShow('d')}
+function tcCxEnd(){tcCx=null;tcb.style.display='none';tcRoot.classList.remove('tccx');tcDot()}
+tcb.addEventListener('click',e=>{if(e.target.closest('[data-tcx]')){tcCxEnd();phShow('w')}});
+document.addEventListener('pointerdown',e=>{if(tcCx&&!e.target.closest('#tcb')&&e.target.closest('#docs .pane .sc,#ws .card'))e.stopPropagation()},true);
+document.addEventListener('click',e=>{if(!tcCx||e.target.closest('#tcb'))return;if(!e.target.closest('#docs .pane .sc,#ws .card'))return;e.preventDefault();e.stopPropagation();if(Date.now()-tcCx.t<700&&Math.hypot(e.clientX-tcCx.x,e.clientY-tcCx.y)<24)return;/* the tap on the dot itself */
+  const id=tcCx.id;let t=null;cxDrag={id};try{t=cxTarget(e.clientX,e.clientY)}finally{cxDrag=null}
+  if(!t)return toast('Tap a sentence in the document, or Cancel',2500);tcCxEnd();phShow('w');cxConnect(id,t)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&tcCx)tcCxEnd()});
+
+/* pinch a PDF page to zoom it: the pages scale under the fingers, then are drawn again sharp at the new size */
+docs.addEventListener('touchstart',e=>{if(e.touches.length!==2){if(tcPz&&e.touches.length>2)tcPzEnd(false);return}const pane=e.target.closest('.pane');if(!pane||!pane._n)return;
+  const pg=pane.querySelector('.pages'),sc=pane.querySelector('.sc');if(!pg||!sc)return;const [a,b]=e.touches,mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2,pr=pg.getBoundingClientRect();
+  tcPz={pane,pg,sc,d0:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1,k:1,my};pg.style.transformOrigin=(mx-pr.left)+'px '+(my-pr.top)+'px';tb.style.display='none';$('#ptb').style.display='none'},{passive:true});
+docs.addEventListener('touchmove',e=>{if(!tcPz||e.touches.length!==2)return;const [a,b]=e.touches;tcPz.k=Math.min(3,Math.max(.4,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/tcPz.d0));tcPz.pg.style.transform='scale('+tcPz.k+')'},{passive:true});
+['touchend','touchcancel'].forEach(t=>docs.addEventListener(t,e=>{if(tcPz&&e.touches.length<2)tcPzEnd(t==='touchend')},{passive:true}));
+function tcPzEnd(apply){const z=tcPz;tcPz=null;z.pg.style.transform='';z.pg.style.transformOrigin='';if(!apply||Math.abs(z.k-1)<.04)return;const d=z.pane.dataset.doc;
+  S.zoom[d]=Math.round(Math.min(4,Math.max(.3,(S.zoom[d]||z.pane._z||1)*z.k))*100)/100;z.pane._za=Math.max(0,z.my-z.sc.getBoundingClientRect().top-2);renderDocs();save()}
+
+/* pinch the board with two fingers anywhere, even on a note's text (the card drag or pan begun by the first finger stops) */
+let tcBz=null;
+wsEl.addEventListener('touchstart',e=>{if(e.touches.length!==2||nbOn()){if(e.touches.length<2)tcBz=null;return}const [a,b]=e.touches;tcBz={d:Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)||1};
+  if(act&&act.t!=='pinch'){if(act.t==='drag'&&act.moved){plane.querySelectorAll('.card.drag').forEach(c=>c.classList.remove('drag'));save()}act=null;ptr.clear()}},{passive:true});
+wsEl.addEventListener('touchmove',e=>{if(!tcBz||e.touches.length!==2||nbOn()||act&&act.t==='pinch')return;const [a,b]=e.touches,d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY),r=wsEl.getBoundingClientRect();
+  if(d>0){zoomAt(d/tcBz.d,(a.clientX+b.clientX)/2-r.left,(a.clientY+b.clientY)/2-r.top);tcBz.d=d}},{passive:true});
+['touchend','touchcancel'].forEach(t=>wsEl.addEventListener(t,e=>{if(e.touches.length<2)tcBz=null},{passive:true}));
+/* the on-screen keyboard: keep the note being typed in view */
+function tcVVset(){if(!tcVV)return;if(!tchIs()){tcRoot.style.removeProperty('--vvh');tcRoot.classList.remove('kb');return}const h=Math.round(tcVV.height);tcHmax=Math.max(tcHmax,h,innerHeight);
+  tcRoot.style.setProperty('--vvh',h+'px');const a=document.activeElement,ed=!!(a&&a.closest&&a.closest('[contenteditable],input,textarea'));tcRoot.classList.toggle('kb',ed&&h<tcHmax-120)}
+function tcKeep(){if(!tchIs())return;const a=document.activeElement;if(!a||!a.closest||!a.closest('#ws [contenteditable]'))return;const s=getSelection();
+  let r=s.rangeCount&&a.contains(s.anchorNode)?s.getRangeAt(0).getBoundingClientRect():null;if(!r||!r.height){const b=a.getBoundingClientRect();r={top:b.top,bottom:Math.min(b.bottom,b.top+60)}}
+  const box=(nbOn()?nbEl:wsEl).getBoundingClientRect(),lim=Math.min(box.bottom,tcVV?tcVV.height:innerHeight)-16,top=box.top+(nbOn()?8:56);
+  const dy=r.bottom>lim?r.bottom-lim+24:r.top<top?r.top-top-24:0;if(!dy)return;if(nbOn())nbEl.scrollTop+=dy;else{S.v.y-=dy;applyV()}}
+if(tcVV){tcVV.addEventListener('resize',()=>{tcVVset();setTimeout(tcKeep,60)});tcVV.addEventListener('scroll',()=>{if(tchIs()&&(scrollX||scrollY))scrollTo(0,0)})}
+document.addEventListener('focusin',e=>{if(!tchIs())return;tcVVset();if(e.target.closest&&e.target.closest('#ws [contenteditable]'))setTimeout(tcKeep,350)});
+document.addEventListener('focusout',()=>setTimeout(tcVVset,60));
+wsEl.addEventListener('input',()=>{if(tchIs())requestAnimationFrame(tcKeep)});
+tcMode();
 /* ---------- menus, dialogs ---------- */
 /* one small menu for everything: the main menu, document options, cards, selections */
 function popMenu(items,at){const m=$('#menu');if(m.style.display==='block'&&at&&at.nodeType&&m._owner===at){closeMenu();return}
@@ -3190,6 +3353,7 @@ const help=()=>modal('How to use Fluid Reader',`<div class="hlp" tabindex="0">
 <li><b>Comment:</b> select text and choose Comment to write a note tied to it. To tie a note to more passages, choose Link to… in the note's ⋯ menu, then select text and choose Attach to note.</li>
 <li><b>Formatting:</b> <code>**bold**</code>, <code>*italic*</code>, <code>~~strike~~</code>, <code>==highlight==</code>, <code>- </code> or <code>1. </code> for lists, <code>[ ] </code> for a checklist, <code>&gt; </code> for a quote, <code># </code> for a small heading. <kbd class="k">Ctrl+B</kbd> and <kbd class="k">Ctrl+I</kbd> work too.</li></ul>
 <h4>Projects and saving</h4><ul>
+<li><b>Phone and tablet:</b> on a phone, tap <b>Document</b> or <b>Notes</b> at the bottom to switch. Press and hold a card for its menu, or a citation to peek at the passage; pinch a PDF page to zoom. To connect a card, tap it, tap the round dot on its left edge, then tap a sentence (or drag the dot there).</li>
 <li><b>List of dates:</b> select text and choose Date (or ⋯, Add to dates…); the date is read from the text. Dates, beside Notebook and Board, shows the chronology: edit in place, drag ⠿ to order events on the same day, find dates in a document, save as DOCX.</li>
 <li><b>Paper book:</b> Menu, Make a paper book… joins the case's files into one PDF for the court: a title page with the case details, an index with page numbers, page numbers on every page, bookmarks and exhibit marks. Drag ⠿ to change the order; untick a file to leave it out. A folder's right-click menu makes one from that folder.</li>
 <li><b>Search map:</b> while you search, marks beside the scroll bar show where the words come up in the document; click one to go there. Enter and Shift+Enter in the search box go to the next and previous result. Drag a result into the notes to quote its sentence, or use <b>Quote all</b>.</li><li><b>Marathi:</b> <b>Recognise text</b> reads Marathi scans too (choose English and Marathi). Files named in Marathi or Hindi (आदेश, शपथपत्र, नोटीस…) are sorted into case folders.</li>
