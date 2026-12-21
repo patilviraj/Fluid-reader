@@ -12,6 +12,15 @@ PID=$(adb shell pidof $PKG | tr -d '\r')
 echo "app process: $PID"
 adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
 node smoke.js scan.pdf; R=$?
+echo "--- sharing a PDF to the app from Android"
+ROW=$(adb shell content query --uri content://media/external/downloads --projection _id:_display_name | tr -d '\r' | grep "Shared from phone.pdf" | tail -1)
+echo "$ROW"
+SID=$(echo "$ROW" | sed -n 's/.*_id=\([0-9]*\).*/\1/p')
+if [ -n "$SID" ]; then
+  adb shell am start -a android.intent.action.SEND -t application/pdf --eu android.intent.extra.STREAM "content://media/external/downloads/$SID" -n $PKG/app.fluidreader.MainActivity
+  sleep 8
+  node share.js || R=1
+else echo "FAIL the saved PDF was not found in Downloads"; R=1; fi
 echo "--- files saved by the app"
 adb shell ls -l "/sdcard/Download/Fluid\\ Reader/" || R=1
 echo "--- app log"

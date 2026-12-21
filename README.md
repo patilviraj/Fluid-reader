@@ -40,6 +40,17 @@ The prototype is not code-signed yet, so the first time Windows may show "Window
 
 The `desktop/` folder holds the small Windows shell around `index.html` (Electron, MIT License). GitHub builds the `.exe` files on every push to `main`. When the version in `desktop/package.json` changes, it also makes a new prototype release on the Releases page. To build it yourself on Windows: `cd desktop`, `npm ci`, `npm run dist`.
 
+## Android app (prototype)
+Download `Fluid-Reader-<version>.apk` from the **Releases** page on the phone or tablet and open it. Android asks once to allow installing apps from your browser or file manager: allow it, then tap **Install**. Android 10 or newer is needed.
+
+- Files you save (projects, backups, Word and PDF exports, paper books) go to **Download/Fluid Reader**.
+- To add a PDF from another app (email, a messaging app, the file manager), use **Share** or **Open with** and choose **Fluid Reader**.
+- The Back button closes the open menu or dialog.
+- Cases are kept inside the app. Uninstalling it deletes them, so use Menu, Back up all cases first. The same backup file restores on a computer and the other way round.
+- The app has no internet permission, so nothing leaves the device.
+
+The `android/` folder holds the Android shell (a WebView that serves the app from its own files). GitHub builds the `.apk` and tests it on an Android emulator on every push to `main`. The prototype is signed with the key in `android/prototype.keystore`. Before sharing the app widely, make a private key and store it in the repository's secrets (`ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS`, `ANDROID_KEY_PASSWORD`); the build then uses it instead. Phones that have the prototype key's app must uninstall it before installing one signed with a new key.
+
 ## Running it in a browser
 Open `index.html` in a modern web browser, or serve the folder with any static web server. Keep the `vendor` and `fonts` folders next to `index.html`. Text recognition for scanned PDFs runs in the installed app or when the folder is served by a web server; browsers block it when `index.html` is opened straight from a folder.
 
@@ -47,6 +58,7 @@ Everything the app needs is in this folder. It makes no network requests and wor
 
 ## Files
 - `index.html`: the app.
+- `android/`: the Android app shell (`MainActivity.java`, `android-shim.js`) and its emulator test (`android/ci`).
 - `desktop/`: the Windows app shell (`main.js`, `preload.js`) and its build settings; `.github/workflows/desktop.yml` builds it.
 - `fonts/`: the interface fonts (Instrument Sans, Source Serif 4) and the font used to write Hindi into saved PDFs (Noto Sans Devanagari). All are under the SIL Open Font License; see the `*OFL.txt` files.
 - `vendor/`: open-source libraries used to read and write files: pdf.js and its worker (Apache License 2.0), pdf-lib and fontkit (MIT), mammoth (BSD 2-Clause) and regenerator-runtime (MIT). Their licence texts are in `vendor/LICENSES.txt`.

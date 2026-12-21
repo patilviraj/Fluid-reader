@@ -37,6 +37,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   const words = await ev('[...document.querySelectorAll(".pg .textLayer span")].map(s=>s.textContent).join(" ")');
   ok(/Plaintiff/.test(words || ''), 'recognised English words: ' + String(words).slice(0, 80));
   ok(/साक्षी|बैंक/.test(words || ''), 'recognised Hindi words');
+  // save a PDF into Downloads, so the shell script can share it back to the app from Android itself
+  await ev('(async()=>{const s=atob(' + JSON.stringify(b64) + '),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);await (await window.claude.use("downloads")).save({filename:"Shared from phone.pdf",data:u})})()');
   const ext = await ev('performance.getEntriesByType("resource").map(e=>e.name).filter(u=>!/^(https:\\/\\/appassets\\.androidplatform\\.net\\/|data:|blob:)/.test(u))');
   ok(Array.isArray(ext) && ext.length === 0, 'no outside requests ' + JSON.stringify(ext));
   console.log(fails ? 'FAILED ' + fails : 'ALL PASSED'); ws.close(); process.exit(fails ? 1 : 0);
