@@ -1,0 +1,153 @@
+# Builds the Windows app (installer and portable .exe) and the Android app (.apk), and tests the
+# Android app on an emulator. Every push to main builds them and keeps the files on the run page for 30 days.
+# When the version in desktop/package.json has no release yet, it also makes a prototype release
+# (tag v<version>) with the .exe files, the .apk and a zip of the web version. Pushing a v* tag does the same.
+name: Apps
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: desktop/package-lock.json
+      - name: Set the version from the tag
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        working-directory: desktop
+        run: npm version "${GITHUB_REF_NAME#v}" --no-git-tag-version --allow-same-version
+      - name: Install
+        working-directory: desktop
+        run: npm ci
+      - name: Build the .exe files
+        working-directory: desktop
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+        run: npm run dist
+      - uses: actions/upload-artifact@v6
+        with:
+          name: windows-app
+          path: |
+            desktop/dist/*.exe
+          if-no-files-found: error
+          retention-days: 30
+
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - name: Version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V=$(node -p "require('./desktop/package.json').version"); fi
+          echo "FR_VERSION=$V" >> "$GITHUB_ENV"
+      - name: Build the .apk files
+        working-directory: android
+        env:
+          FR_KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          FR_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          FR_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          FR_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -n "$FR_KEYSTORE_B64" ]; then echo "$FR_KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.keystore"; export FR_KEYSTORE_FILE="$RUNNER_TEMP/release.keystore"; else unset FR_KEYSTORE_PASSWORD FR_KEY_ALIAS FR_KEY_PASSWORD; fi
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleRelease assembleDebug
+          mkdir -p out
+          cp app/build/outputs/apk/release/app-release.apk "out/Fluid-Reader-$FR_VERSION.apk"
+          cp app/build/outputs/apk/debug/app-debug.apk out/app-debug.apk
+          ls -l out
+      - uses: actions/upload-artifact@v6
+        with:
+          name: android-app
+          path: android/out/Fluid-Reader-*.apk
+          if-no-files-found: error
+          retention-days: 30
+      - uses: actions/upload-artifact@v6
+        with:
+          name: android-debug
+          path: android/out/app-debug.apk
+          if-no-files-found: error
+          retention-days: 7
+
+  android-test:
+    needs: android
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: android-debug
+          path: apk
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - name: Allow the emulator to use hardware speed-up
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Test on an Android phone emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: bash android/ci/smoke.sh "$GITHUB_WORKSPACE/apk/app-debug.apk"
+
+  release:
+    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+    needs: [windows, android, android-test]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Is this version released yet?
+        id: v
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then V="${GITHUB_REF_NAME#v}"; else V=$(node -p "require('./desktop/package.json').version"); fi
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; echo "v$V is already released"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/download-artifact@v7
+        if: steps.v.outputs.new == 'yes'
+        with:
+          name: windows-app
+          path: out
+      - uses: actions/download-artifact@v7
+        if: steps.v.outputs.new == 'yes'
+        with:
+          name: android-app
+          path: out
+      - name: Zip the web version
+        if: steps.v.outputs.new == 'yes'
+        run: zip -r -q "out/Fluid-Reader-Web-${{ steps.v.outputs.version }}.zip" index.html vendor fonts README.md
+      - name: Make the prototype release
+        if: steps.v.outputs.new == 'yes'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          V: ${{ steps.v.outputs.version }}
+        run: |
+          gh release create "v$V" out/* \
+            --target "$GITHUB_SHA" \
+            --prerelease \
+            --title "Fluid Reader $V (prototype)" \
+            --notes-file desktop/RELEASE_NOTES.md

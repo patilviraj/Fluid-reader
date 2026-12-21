@@ -1,0 +1,21 @@
+#!/bin/bash
+# Phone test, run on an Android emulator by GitHub: installs the app, opens it and checks it works.
+set -u
+APK="$1"; PKG=app.fluidreader.debug
+cd "$(dirname "$0")"
+adb install -r "$APK" || exit 1
+adb logcat -c
+adb shell am start -W -n $PKG/app.fluidreader.MainActivity
+sleep 20
+PID=$(adb shell pidof $PKG | tr -d '\r')
+echo "app process: $PID"
+adb forward tcp:9222 localabstract:webview_devtools_remote_$PID
+node smoke.js scan.pdf; R=$?
+echo "--- files saved by the app"
+adb shell ls -l "/sdcard/Download/Fluid\\ Reader/" || R=1
+echo "--- app log"
+adb logcat -d -s FluidReader:* | tail -80
+if adb logcat -d -s FluidReader:* | grep -q "blocked request"; then echo "FAIL the app tried to reach the network"; R=1; fi
+echo "--- screenshot (base64 PNG)"
+adb exec-out screencap -p > shot.png && echo "SHOT-BEGIN" && base64 -w 0 shot.png && echo && echo "SHOT-END"
+exit $R

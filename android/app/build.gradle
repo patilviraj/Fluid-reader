@@ -1,0 +1,51 @@
+plugins { id 'com.android.application' }
+
+def appVersion = System.getenv('FR_VERSION') ?: '0.1.0'
+def parts = appVersion.tokenize('.').collect { it.replaceAll('[^0-9]', '') ?: '0' }.collect { it as int }
+def code = parts[0] * 10000 + (parts.size() > 1 ? parts[1] : 0) * 100 + (parts.size() > 2 ? parts[2] : 0)
+
+android {
+    namespace 'app.fluidreader'
+    compileSdk 35
+    defaultConfig {
+        applicationId 'app.fluidreader'
+        minSdk 29
+        targetSdk 35
+        versionCode code
+        versionName appVersion
+    }
+    signingConfigs {
+        release {
+            // A private key from the repository's secrets when one is set; otherwise the prototype key kept here.
+            def ks = System.getenv('FR_KEYSTORE_FILE')
+            storeFile ks ? file(ks) : rootProject.file('prototype.keystore')
+            storePassword System.getenv('FR_KEYSTORE_PASSWORD') ?: 'fluidreader'
+            keyAlias System.getenv('FR_KEY_ALIAS') ?: 'fluidreader'
+            keyPassword System.getenv('FR_KEY_PASSWORD') ?: 'fluidreader'
+        }
+    }
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.release
+        }
+        debug { applicationIdSuffix '.debug' }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    sourceSets { main { assets.srcDirs += layout.buildDirectory.dir('generated/fr-web') } }
+    androidResources { noCompress += ['wasm', 'traineddata', 'gz', 'pdf'] }
+}
+
+// The web app (index.html, vendor, fonts) comes from the repository root, so there is one copy of it.
+def copyWeb = tasks.register('copyWebApp', Copy) {
+    from(rootProject.file('..')) { include 'index.html'; include 'vendor/**'; include 'fonts/**' }
+    into layout.buildDirectory.dir('generated/fr-web')
+}
+tasks.named('preBuild') { dependsOn copyWeb }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
