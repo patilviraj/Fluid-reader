@@ -3,6 +3,7 @@
 set -u
 APK="$1"; PKG=app.fluidreader.debug
 cd "$(dirname "$0")"
+sleep 20  # let the emulator's home screen settle first
 adb install -r "$APK" || exit 1
 adb logcat -c
 adb shell am start -W -n $PKG/app.fluidreader.MainActivity
